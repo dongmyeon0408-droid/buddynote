@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>버디노트 | 국전 버디 프로그램</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--sub:#5d6b7c;--line:#e3e8ef;--pri:#1f5fbf;--pri2:#e8f0fc;--ok:#1a9b5a;--okbg:#e6f6ee;--warn:#c77a00;--warnbg:#fff4e0;--bad:#c8372d;--badbg:#fdecea;--grn:#2e8b57;--grn2:#e9f6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:16px}
+header{background:#14233a;color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+header .logo{font-weight:800;font-size:17px;letter-spacing:-.3px;cursor:pointer}
+header .logo small{font-weight:500;opacity:.65;font-size:12px;margin-left:6px}
+header .sp{flex:1}
+header .hb{background:rgba(255,255,255,.12);border:0;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px}
+#sync{font-size:12px;opacity:.75}
+main{max-width:960px;margin:0 auto;padding:16px 14px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-size:17px;margin-bottom:10px;letter-spacing:-.3px}
+.card h3{font-size:15px;margin:2px 0 8px}
+.muted{color:var(--sub);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+input[type=text],input[type=date],input[type=number],input[type=password],input[type=tel],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:72px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:600;font-size:14px;background:var(--pri);color:#fff}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.red{background:var(--badbg);color:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.big{width:100%;padding:14px;font-size:16px}
+.btn:disabled{opacity:.45}
+.hero{background:linear-gradient(135deg,#14233a,#1f5fbf);color:#fff;border:0}
+.hero h1{font-size:21px;letter-spacing:-.5px;margin-bottom:4px}
+.hero p{opacity:.85;font-size:14px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.person{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center}
+.person:hover,.person:active{border-color:var(--pri);background:#fafcff}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+.av.b{background:var(--pri2);color:var(--pri)}
+.av.n{background:var(--grn2);color:var(--grn)}
+.person b{font-size:16px}
+.person .muted{font-size:12px;line-height:1.35}
+.sect{font-weight:700;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;white-space:nowrap;color:var(--sub)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.kpi .l{font-size:12px;color:var(--sub)}
+.bar{height:8px;background:#e9edf3;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:8px}
+.banner{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.info{background:var(--pri2);color:#123f80}
+.banner.warn{background:var(--warnbg);color:#7a4a00}
+.banner.ok{background:var(--okbg);color:#0e5c35}
+.banner.demo{background:#2b2b2b;color:#ffd87a}
+.banner .sp{flex:1}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.mission:first-of-type{border-top:0}
+.chk{width:30px;height:30px;border-radius:8px;border:2px solid #c3ccd8;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.chk.ro{cursor:default}
+.mission .t{flex:1;min-width:0}
+.mission .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}
+.b-Core{background:#e8f0fc;color:#1f5fbf}.b-Optional{background:#eef1f4;color:#7a8797}.b-Action{background:#fdf0e6;color:#b4520b}
+.cat{font-size:12px;color:var(--sub)}
+.memo{margin-top:6px}.memo input{padding:8px 10px;font-size:14px}
+.done-meta{font-size:12px;color:var(--ok);margin-top:2px}
+.daynav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.dchip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;min-width:64px;text-align:center;color:var(--sub);line-height:1.3}
+.dchip b{display:block;font-size:14px;color:var(--ink)}
+.dchip.on{border-color:var(--pri);background:var(--pri2)}
+.dchip.full b{color:var(--ok)}
+.dchip.today{box-shadow:inset 0 -3px 0 var(--pri)}
+.scale{display:flex;gap:6px}
+.scale button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 0;font-weight:700;color:var(--sub);font-size:15px}
+.scale button.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+.q{margin-bottom:14px}.q .ql{font-weight:600;font-size:14px;margin-bottom:6px}
+.mlog{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.mlog:first-child{border-top:0}
+.mlog .d{width:92px;flex:none;color:var(--sub)}
+.mlog .x{margin-left:auto;border:0;background:none;color:#aab4c0;font-size:16px}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:7px;background:#e9edf3;font-size:11px;display:flex;align-items:center;justify-content:center;color:#8a96a5}
+.dot.on{background:var(--ok);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--sub);font-weight:600;background:#f8fafc;white-space:nowrap}
+table.wide{min-width:680px}
+tr.click{cursor:pointer}tr.click:hover td{background:#fafcff}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 7px;margin:1px 2px 1px 0;font-weight:600;white-space:nowrap}
+.t-bad{background:var(--badbg);color:var(--bad)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-ok{background:var(--okbg);color:var(--ok)}.t-gray{background:#eef1f4;color:#6b7785}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14233a;color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
+.pin{font-size:28px!important;letter-spacing:12px;text-align:center;font-weight:800}
+.lock{background:#f8fafc;border:1px dashed #c9d3df;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--sub)}
+.faq li{margin:6px 0 6px 18px;font-size:14px}
+.spark{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}
+.spark i{width:7px;border-radius:2px}
+.hidden{display:none!important}
+.foot{text-align:center;margin-top:26px}
+.foot button{background:none;border:0;color:#8a96a5;font-size:13px;text-decoration:underline}
+pre.copy{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="goHome()">버디노트<small id="hdCohort"></small></div>
+  <div class="sp"></div><span id="sync"></span>
+  <button class="hb hidden" id="outBtn" onclick="logout()">처음으로</button>
+</header>
+<main id="app"><div class="card">불러오는 중…</div></main>
+<div id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   버디노트 v1.0 — 국전 버디 프로그램 활동 일지
+   ▶ 배포 후 아래 API_URL에 Apps Script 웹앱 주소(…/exec)를 붙여넣으세요.
+   ▶ 비워 두면 '데모 모드': 이 브라우저에만 저장되어 혼자 시험해 볼 수 있습니다.
+   ===================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbygGF14iTcMqrb2iYI5nTwIgCpGqi4xgIFnS0Sv-uW00_bULJeE8PFm9qLZfitzTuKI/exec';
+
+/* ===== CORE : 공용 로직 (Apps Script와 index.html 데모모드가 똑같이 사용) ===== */
+var CORE_VERSION = '1.0';
+var TABLES = {
+  config:   ['key','value','note'],
+  pairs:    ['pairId','cohort','status','buddyName','buddyRank','buddyTeam','buddyPin','newbieName','newbieRank','newbieTeam','newbiePin','start','created','note'],
+  checks:   ['pairId','missionId','done','date','memo','by','ts'],
+  meetings: ['id','pairId','date','min','type','memo','by','ts'],
+  breviews: ['pairId','week','q1','q2','q3','faq','ts'],
+  checkins: ['pairId','week','p1','p2','p3','good','hard','ask','ts']
+};
+var SHEETNAMES = {config:'설정',pairs:'페어',checks:'미션체크',meetings:'미팅기록',breviews:'버디면담',checkins:'입사자체크인'};
+var LABELS = {
+  config:{key:'항목',value:'값',note:'설명'},
+  pairs:{pairId:'페어ID',cohort:'기수',status:'상태(진행/종료)',buddyName:'버디 이름',buddyRank:'버디 직급',buddyTeam:'버디 팀',buddyPin:'버디 PIN',newbieName:'입사자 이름',newbieRank:'입사자 직급',newbieTeam:'입사자 팀',newbiePin:'입사자 PIN',start:'입사일',created:'등록일',note:'메모'},
+  checks:{pairId:'페어ID',missionId:'미션ID',done:'완료(Y)',date:'완료일',memo:'결과/메모',by:'수정자',ts:'수정시각'},
+  meetings:{id:'기록ID',pairId:'페어ID',date:'날짜',min:'시간(분)',type:'형태',memo:'메모',by:'작성자',ts:'작성시각'},
+  breviews:{pairId:'페어ID',week:'주차',q1:'기억에 남았던 것',q2:'아쉬웠던 것/기대하는 것',q3:'기타 의견',faq:'자주 묻는 질문',ts:'작성시각'},
+  checkins:{pairId:'페어ID',week:'주차',p1:'업무 이해(1~5)',p2:'물어볼 사람(1~5)',p3:'생활 적응(1~5)',good:'좋았던 점',hard:'어려운 점/필요한 것',ask:'궁금한 것',ts:'작성시각'}
+};
+var DEFAULT_CONFIG = [
+  ['cohort','26년 1기','기수명 (화면 제목에 표시)'],
+  ['adminPin','0000','관리자 PIN — 반드시 바꾸세요'],
+  ['pinOn','Y','Y: 이름 클릭 후 PIN 4자리 확인 / N: 이름 클릭만으로 입장'],
+  ['riskGap','3','위험 신호: 마지막 미팅 후 공백 영업일 수'],
+  ['riskPulse','2.5','위험 신호: 입사자 적응 점수(5점) 이하']
+];
+
+function _p2(n){return (n<10?'0':'')+n}
+function coreToday(){var d=new Date();return d.getFullYear()+'-'+_p2(d.getMonth()+1)+'-'+_p2(d.getDate())}
+function coreNow(){var d=new Date();return coreToday()+' '+_p2(d.getHours())+':'+_p2(d.getMinutes())}
+function coreNorm(s){s=String(s==null?'':s).trim();return /^\d+$/.test(s)?('0000'+s).slice(-4):s}
+function coreId(prefix){return prefix+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36)}
+function coreTxt(v,max){return String(v==null?'':v).slice(0,max||2000)}
+
+function coreConfig(store){
+  var rows=store.all('config');
+  if(!rows.length){DEFAULT_CONFIG.forEach(function(r){store.upsert('config',function(x){return x.key===r[0]},{key:r[0],value:r[1],note:r[2]})});rows=store.all('config')}
+  var c={};DEFAULT_CONFIG.forEach(function(r){c[r[0]]=r[1]});
+  rows.forEach(function(r){if(r.key)c[r.key]=String(r.value)});
+  c.pinOn=String(c.pinOn).toUpperCase()==='N'?'N':'Y';
+  return c;
+}
+function corePub(p){return {pairId:p.pairId,cohort:p.cohort,status:p.status,start:p.start,
+  buddy:{name:p.buddyName,rank:p.buddyRank,team:p.buddyTeam},newbie:{name:p.newbieName,rank:p.newbieRank,team:p.newbieTeam}}}
+function coreFind(store,id){return store.all('pairs').filter(function(p){return p.pairId===id})[0]}
+function coreOf(store,t,id){return store.all(t).filter(function(r){return r.pairId===id})}
+function coreView(store,pair,role){
+  var ci=coreOf(store,'checkins',pair.pairId);
+  return {pair:corePub(pair),role:role,
+    checks:coreOf(store,'checks',pair.pairId),
+    meetings:coreOf(store,'meetings',pair.pairId),
+    breviews:role==='buddy'?coreOf(store,'breviews',pair.pairId):[],
+    // 입사자 응답은 버디에게 내용 비공개(제출 여부만)
+    checkins:role==='newbie'?ci:ci.map(function(c){return {week:c.week,submitted:true,ts:c.ts}})};
+}
+
+function coreHandle(store,req){
+  try{
+    req=req||{};var a=String(req.action||''),cfg=coreConfig(store);
+    if(a==='bootstrap'){
+      return {ok:true,cohort:cfg.cohort,pinOn:cfg.pinOn==='Y',
+        people:store.all('pairs').filter(function(p){return p.pairId&&p.status!=='종료'}).map(corePub)};
+    }
+    if(a.indexOf('admin')===0){
+      if(coreNorm(req.adminPin)!==coreNorm(cfg.adminPin))return {ok:false,error:'관리자 PIN이 맞지 않습니다',code:'PIN'};
+      return coreAdmin(store,req,cfg);
+    }
+    var role=req.role;if(role!=='buddy'&&role!=='newbie')return {ok:false,error:'역할 정보가 없습니다'};
+    var pair=coreFind(store,req.pairId);if(!pair||pair.status==='종료')return {ok:false,error:'등록된 페어를 찾을 수 없습니다'};
+    if(cfg.pinOn==='Y'){var pin=role==='buddy'?pair.buddyPin:pair.newbiePin;
+      if(coreNorm(pin)!==coreNorm(req.pin))return {ok:false,error:'PIN이 맞지 않습니다',code:'PIN'}}
+    var who=role==='buddy'?pair.buddyName:pair.newbieName,pid=pair.pairId;
+    if(a==='login'||a==='get')return {ok:true,data:coreView(store,pair,role)};
+    if(role==='buddy'){
+      if(a==='check'){
+        var old=store.all('checks').filter(function(r){return r.pairId===pid&&r.missionId===req.missionId})[0]||{};
+        var done=req.done===undefined?old.done==='Y':!!req.done;
+        store.upsert('checks',function(r){return r.pairId===pid&&r.missionId===req.missionId},
+          {pairId:pid,missionId:coreTxt(req.missionId,20),done:done?'Y':'',date:done?(old.date||coreToday()):'',
+           memo:req.memo===undefined?(old.memo||''):coreTxt(req.memo,500),by:who,ts:coreNow()});
+      }else if(a==='addMeeting'){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(String(req.date)))return {ok:false,error:'날짜 형식 오류'};
+        store.upsert('meetings',function(){return false},{id:coreId('M'),pairId:pid,date:req.date,min:String(Math.max(5,Math.min(600,+req.min||60))),
+          type:coreTxt(req.type||'데일리 미팅',30),memo:coreTxt(req.memo,300),by:who,ts:coreNow()});
+      }else if(a==='delMeeting'){
+        store.remove('meetings',function(r){return r.pairId===pid&&r.id===req.id});
+      }else if(a==='saveReview'){
+        var w=String(req.week);
+        store.upsert('breviews',function(r){return r.pairId===pid&&String(r.week)===w},
+          {pairId:pid,week:w,q1:coreTxt(req.q1),q2:coreTxt(req.q2),q3:coreTxt(req.q3),faq:coreTxt(req.faq),ts:coreNow()});
+      }else return {ok:false,error:'알 수 없는 요청'};
+      return {ok:true,data:coreView(store,pair,role)};
+    }
+    if(a==='saveCheckin'){
+      var wk=String(req.week),sc=function(v){v=+v;return v>=1&&v<=5?String(v):''};
+      store.upsert('checkins',function(r){return r.pairId===pid&&String(r.week)===wk},
+        {pairId:pid,week:wk,p1:sc(req.p1),p2:sc(req.p2),p3:sc(req.p3),good:coreTxt(req.good),hard:coreTxt(req.hard),ask:coreTxt(req.ask),ts:coreNow()});
+      return {ok:true,data:coreView(store,pair,role)};
+    }
+    return {ok:false,error:'권한이 없는 요청입니다'};
+  }catch(e){return {ok:false,error:String(e&&e.message||e)}}
+}
+
+function coreAdmin(store,req,cfg){
+  var a=req.action;
+  if(a==='adminSavePair'){
+    var p=req.pair||{},need=['buddyName','newbieName','start'];
+    for(var i=0;i<need.length;i++)if(!String(p[need[i]]||'').trim())return {ok:false,error:'버디 이름·입사자 이름·입사일은 필수입니다'};
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(p.start))return {ok:false,error:'입사일 형식 오류'};
+    var ex=p.pairId?coreFind(store,p.pairId):null;
+    var rec={pairId:ex?ex.pairId:coreId('P'),cohort:coreTxt(p.cohort||(ex&&ex.cohort)||cfg.cohort,30),status:ex?(ex.status||'진행'):'진행',
+      buddyName:coreTxt(p.buddyName,30),buddyRank:coreTxt(p.buddyRank,20),buddyTeam:coreTxt(p.buddyTeam,40),buddyPin:coreNorm(p.buddyPin),
+      newbieName:coreTxt(p.newbieName,30),newbieRank:coreTxt(p.newbieRank,20),newbieTeam:coreTxt(p.newbieTeam,40),newbiePin:coreNorm(p.newbiePin),
+      start:p.start,created:ex?ex.created:coreToday(),note:coreTxt(p.note,300)};
+    if(cfg.pinOn==='Y'&&(!/^\d{4}$/.test(rec.buddyPin)||!/^\d{4}$/.test(rec.newbiePin)))return {ok:false,error:'PIN은 숫자 4자리로 입력해 주세요'};
+    store.upsert('pairs',function(r){return r.pairId===rec.pairId},rec);
+  }else if(a==='adminSetStatus'){
+    var q=coreFind(store,req.pairId);if(!q)return {ok:false,error:'페어 없음'};
+    q.status=req.status==='종료'?'종료':'진행';store.upsert('pairs',function(r){return r.pairId===q.pairId},q);
+  }else if(a!=='adminAll')return {ok:false,error:'알 수 없는 관리자 요청'};
+  var all={config:{cohort:cfg.cohort,pinOn:cfg.pinOn==='Y',riskGap:+cfg.riskGap||3,riskPulse:+cfg.riskPulse||2.5}};
+  ['pairs','checks','meetings','breviews','checkins'].forEach(function(t){all[t]=store.all(t).map(function(r){var o={};TABLES[t].forEach(function(k){o[k]=r[k]});return o})});
+  return {ok:true,all:all};
+}
+/* ===== /CORE ===== */
+
+
+/* ---------- 데모 저장소 (API_URL 비었을 때) ---------- */
+const DEMO_KEY='buddynote_demo_v1';
+function LocalStore(){this.db=JSON.parse(localStorage.getItem(DEMO_KEY)||'{}')}
+LocalStore.prototype.save=function(){localStorage.setItem(DEMO_KEY,JSON.stringify(this.db))};
+LocalStore.prototype.all=function(t){return (this.db[t]||[]).map(r=>Object.assign({},r))};
+LocalStore.prototype.upsert=function(t,match,obj){const a=this.db[t]=this.db[t]||[];const i=a.findIndex(match);
+  if(i>=0)a[i]=Object.assign({},a[i],obj);else{const o={};TABLES[t].forEach(c=>o[c]=obj[c]==null?'':String(obj[c]));a.push(o)}this.save()};
+LocalStore.prototype.remove=function(t,match){this.db[t]=(this.db[t]||[]).filter(r=>!match(r));this.save()};
+function seedDemo(){
+  localStorage.removeItem(DEMO_KEY);const s=new LocalStore();coreConfig(s);
+  const add=(o)=>s.upsert('pairs',()=>false,Object.assign({cohort:'26년 1기',status:'진행',created:coreToday(),note:''},o));
+  add({pairId:'P_demo1',buddyName:'김버디',buddyRank:'책임',buddyTeam:'데모팀',buddyPin:'1111',newbieName:'이신입',newbieRank:'선임',newbieTeam:'데모팀',newbiePin:'2222',start:addBiz(coreToday(),-5)});
+  add({pairId:'P_demo2',buddyName:'이상호',buddyRank:'책임',buddyTeam:'공정개발그룹',buddyPin:'1234',newbieName:'고한솔',newbieRank:'선임',newbieTeam:'공정개발그룹',newbiePin:'5811',start:'2026-12-14'});
+  const st=addBiz(coreToday(),-5);
+  MISSIONS.filter(m=>m.day<=5).forEach(m=>s.upsert('checks',()=>false,{pairId:'P_demo1',missionId:m.id,done:m.id==='d3b'?'':'Y',date:addBiz(st,m.day),memo:m.id==='d4b'?'시험성적서 양식 1건 작성':'',by:'김버디',ts:''}));
+  [1,2,3,5].forEach(i=>s.upsert('meetings',()=>false,{id:'M'+i,pairId:'P_demo1',date:addBiz(st,i),min:'60',type:i===3?'티타임/점심':'데일리 미팅',memo:'',by:'김버디',ts:''}));
+  s.upsert('breviews',()=>false,{pairId:'P_demo1',week:'1',q1:'첫날 커피챗에서 연구소 히스토리를 들은 것',q2:'ERP 권한 발급이 하루 늦음',q3:'',faq:'연차 신청은 어디서 하나요?\n법인카드 사용 기준',ts:addBiz(coreToday(),-1)+' 17:40'});
+  s.upsert('checkins',()=>false,{pairId:'P_demo1',week:'1',p1:'3',p2:'5',p3:'4',good:'버디님이 협업 부서 담당자를 직접 소개해 주셨어요',hard:'실험실 장비 예약 방법을 아직 모르겠어요',ask:'',ts:addBiz(coreToday(),-1)+' 17:55'});
+}
+
+/* ---------- 미션 (002 양식 '개선' 시트 기준) ---------- */
+const MISSIONS=[
+ {id:'d1a',day:1,cat:'관계 형성',type:'Core',txt:'버디 커피챗 진행 (회사 전반 소개 및 조직 스토리 공유)'},
+ {id:'d1b',day:1,cat:'회사 이해',type:'Core',txt:'조직 구조, 주요 부서 역할 및 협업 구조 설명'},
+ {id:'d1c',day:1,cat:'시스템',type:'Core',txt:'그룹웨어, ERP, 스캔/팩스 등 필수 시스템 로그인 및 기본 기능 실습'},
+ {id:'d2a',day:2,cat:'조직문화',type:'Core',txt:'사내 문화, 근무 방식, 복장, 회의 문화 안내'},
+ {id:'d2b',day:2,cat:'업무 이해',type:'Core',txt:'담당 업무 범위, 기대 역할 및 성과 기준 정의'},
+ {id:'d2c',day:2,cat:'업무 흐름',type:'Core',txt:'업무 프로세스 설명 (Input → Process → Output 구조 이해)'},
+ {id:'d3a',day:3,cat:'실무 연결',type:'Core',txt:'실제 진행 중 업무 사례 공유 및 흐름 설명'},
+ {id:'d3b',day:3,cat:'문서 이해',type:'Optional',txt:'보고서, 메일 샘플 리뷰 및 작성 방식 설명'},
+ {id:'d4a',day:4,cat:'협업 이해',type:'Core',txt:'주요 협업 부서 및 담당자 소개 + 협업 방식 안내'},
+ {id:'d4b',day:4,cat:'실무 체험',type:'Action',txt:'간단한 업무 1건 직접 수행 (버디 코칭 포함)'},
+ {id:'d5a',day:5,cat:'점검',type:'Core',txt:'1주차 리뷰 및 Q&A 진행 (이해도 점검)'},
+ {id:'d5b',day:5,cat:'미션 설정',type:'Action',txt:'업무/환경 기반 개선 또는 학습 미션 1개 설정'},
+ {id:'d6a',day:6,cat:'실무 수행',type:'Core',txt:'담당 업무 일부 직접 수행 시작 (버디 리뷰 포함)'},
+ {id:'d6b',day:6,cat:'루틴 정리',type:'Optional',txt:'업무 루틴, 일정 관리 방식, 툴 활용법 공유'},
+ {id:'d7a',day:7,cat:'문제 발견',type:'Action',txt:'업무 수행 중 불편사항/비효율 1건 도출'},
+ {id:'d7b',day:7,cat:'협업',type:'Core',txt:'협업 부서와 실제 커뮤니케이션 수행 (메일/메신저 등)'},
+ {id:'d8a',day:8,cat:'개선 미션',type:'Action',txt:'도출한 문제에 대한 개선 아이디어 설계'},
+ {id:'d8b',day:8,cat:'피드백',type:'Core',txt:'버디 피드백 반영 및 개선안 보완'},
+ {id:'d9a',day:9,cat:'적용',type:'Action',txt:'개선안 실제 업무에 적용 및 테스트'},
+ {id:'d9b',day:9,cat:'노하우',type:'Optional',txt:'버디 업무 팁, 실수 사례, 체크포인트 공유'},
+ {id:'d10a',day:10,cat:'최종 점검',type:'Core',txt:'2주차 리뷰 및 조직/업무 적응도 평가'},
+ {id:'d10b',day:10,cat:'결과 공유',type:'Action',txt:'개선 미션 결과 발표 및 공유'}
+];
+const ACTION_HINT={d4b:'수행한 업무 1건',d5b:'설정한 미션',d7a:'도출한 불편/비효율',d8a:'개선 아이디어 요약',d9a:'적용 결과',d10b:'발표·공유 결과'};
+const PULSE=[{k:'p1',q:'내가 맡을 업무와 기대 역할을 이해하고 있다'},{k:'p2',q:'모르는 것을 편하게 물어볼 사람이 있다'},{k:'p3',q:'회사 생활(시스템·문화)에 적응하고 있다'}];
+
+/* ---------- 유틸 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[a,b,c]=String(s).slice(0,10).split('-').map(Number);return new Date(a,b-1,c)};
+const fd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const isWE=d=>d.getDay()===0||d.getDay()===6;
+function addBiz(start,n){const d=pd(start);if(n<0){let k=0;while(k<-n){d.setDate(d.getDate()-1);if(!isWE(d))k++}return fd(d)}
+  while(isWE(d))d.setDate(d.getDate()+1);let k=1;while(k<n){d.setDate(d.getDate()+1);if(!isWE(d))k++}return fd(d)}
+function bizDayOf(start,date){const s=pd(start),t=pd(date);if(t<s)return 0;let n=0;const d=new Date(s);while(d<=t){if(!isWE(d))n++;d.setDate(d.getDate()+1)}return n}
+const ymd2=s=>s?String(s).slice(5,10).replace('-','/'):'';
+const dday=s=>{const n=Math.round((pd(s)-pd(coreToday()))/864e5);return n>0?`D-${n}`:n===0?'D-day':`D+${-n}`};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000)}
+function sync(s){$('#sync').textContent=s}
+const nm=(n,r)=>`${n}${r?' '+r:''}`;
+
+/* ---------- API ---------- */
+const DEMO=!API_URL;
+async function api(action,data){
+  const body=Object.assign({action},data||{});
+  if(DEMO){await new Promise(r=>setTimeout(r,80));const res=coreHandle(new LocalStore(),JSON.parse(JSON.stringify(body)));if(!res.ok){const e=new Error(res.error);e.code=res.code;throw e}return res}
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok){const e=new Error(j.error);e.code=j.code;throw e}return j;
+}
+
+/* ---------- 상태 ---------- */
+const AUTH_KEY='buddynote_auth';
+let A={cfg:null,people:[],me:null,data:null,admin:null,v:{}};
+const store={get(){try{return JSON.parse(localStorage.getItem(AUTH_KEY))||{}}catch(e){return{}}},set(o){localStorage.setItem(AUTH_KEY,JSON.stringify(o))}};
+
+async function boot(){
+  try{if(DEMO&&!localStorage.getItem(DEMO_KEY))seedDemo();
+    const r=await api('bootstrap');A.cfg={cohort:r.cohort,pinOn:r.pinOn};A.people=r.people;$('#hdCohort').textContent=r.cohort+' 버디 프로그램';
+    const h=location.hash;if(h==='#admin')return openAdmin();
+    render();
+  }catch(e){$('#app').innerHTML=`<div class="card"><h2>연결 오류</h2><p class="muted">${esc(e.message)}</p><p class="muted" style="margin-top:8px">API_URL(웹앱 주소)과 배포 권한(모든 사용자)을 확인해 주세요.</p></div>`}
+}
+function goHome(){A.me=null;A.data=null;A.admin=null;A.v={};history.replaceState(null,'',location.pathname+location.search);render()}
+function logout(){goHome()}
+function render(){
+  $('#outBtn').classList.toggle('hidden',!(A.me||A.admin));
+  if(A.admin)return renderAdmin();
+  if(A.me&&A.data)return A.me.role==='buddy'?renderBuddy():renderNewbie();
+  renderHome();
+}
+
+/* ---------- 홈: 이름 클릭 ---------- */
+function renderHome(){
+  const last=store.get().last;const lp=last&&A.people.find(p=>p.pairId===last.pairId);
+  const ppl=A.people.slice().sort((a,b)=>a.start.localeCompare(b.start));
+  const card=(p,role)=>{const me=p[role],ot=p[role==='buddy'?'newbie':'buddy'];
+    return`<button class="person" onclick="pick('${p.pairId}','${role}')"><div class="av ${role==='buddy'?'b':'n'}">${esc(me.name.slice(-2))}</div>
+    <div><b>${esc(nm(me.name,me.rank))}</b><div class="muted">${esc(me.team||'')}${me.team?' · ':''}${role==='buddy'?`${esc(ot.name)}님의 버디`:`입사 ${ymd2(p.start)} ${dday(p.start)}`}</div></div></button>`};
+  $('#app').innerHTML=`
+  ${DEMO?`<div class="banner demo">🧪 데모 모드 — 이 브라우저에만 저장됩니다. 배포 후 API_URL을 넣으면 실제 운영 모드로 바뀝니다.<span class="sp"></span><button class="btn sm ghost" onclick="if(confirm('데모 데이터를 처음 상태로 되돌릴까요?')){seedDemo();boot()}">데모 초기화</button></div>`:''}
+  <div class="card hero"><h1>${esc(A.cfg.cohort)} 버디 프로그램</h1><p>본인 이름을 눌러 활동 일지를 작성해 주세요.${A.cfg.pinOn?' (처음 한 번만 PIN 4자리 확인)':''}</p></div>
+  ${lp?`<button class="btn big" style="margin-bottom:6px" onclick="pick('${lp.pairId}','${last.role}')">${esc(nm(lp[last.role].name,lp[last.role].rank))}님으로 계속하기 →</button>`:''}
+  ${ppl.length>6?`<input type="text" placeholder="이름 검색" oninput="filterPeople(this.value)" style="margin-top:12px">`:''}
+  <div class="sect">🤝 버디</div><div class="who" id="wB">${ppl.map(p=>card(p,'buddy')).join('')||'<p class="muted">등록된 페어가 없습니다.</p>'}</div>
+  <div class="sect">🌱 신규입사자</div><div class="who" id="wN">${ppl.map(p=>card(p,'newbie')).join('')||'<p class="muted">-</p>'}</div>
+  <div class="foot"><button onclick="openAdmin()">인재문화팀 관리자</button></div>`;
+}
+function filterPeople(q){document.querySelectorAll('.person').forEach(b=>b.style.display=b.textContent.includes(q.trim())?'':'none')}
+async function pick(pairId,role){
+  const saved=(store.get().pins||{})[pairId+'_'+role];
+  if(!A.cfg.pinOn)return login(pairId,role,'');
+  if(saved)return login(pairId,role,saved,true);
+  askPin(pairId,role);
+}
+function askPin(pairId,role,err){
+  const p=A.people.find(x=>x.pairId===pairId),me=p[role];
+  $('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">
+  <div class="av ${role==='buddy'?'b':'n'}" style="margin:0 auto 10px">${esc(me.name.slice(-2))}</div>
+  <h2 style="font-size:18px">${esc(nm(me.name,me.rank))}님</h2><p class="muted" style="margin-bottom:14px">PIN 4자리를 입력해 주세요<br>(인재문화팀 안내 번호)</p>
+  <input type="tel" inputmode="numeric" maxlength="4" class="pin" id="pinIn" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===4)submitPin('${pairId}','${role}')">
+  ${err?`<p style="color:var(--bad);font-size:13px;margin-top:8px">${esc(err)}</p>`:''}
+  <label class="muted" style="display:flex;gap:6px;justify-content:center;margin:12px 0"><input type="checkbox" id="pinKeep" checked> 이 기기에서 기억하기</label>
+  <button class="btn big" onclick="submitPin('${pairId}','${role}')">들어가기</button></div></div>`;
+  setTimeout(()=>$('#pinIn')&&$('#pinIn').focus(),50);
+}
+function closeModal(){$('#modal').innerHTML=''}
+function submitPin(pairId,role){const v=$('#pinIn').value.trim();if(v.length<4)return;const keep=$('#pinKeep').checked;closeModal();login(pairId,role,v,false,keep)}
+async function login(pairId,role,pin,fromSaved,keep=true){
+  sync('불러오는 중…');
+  try{const r=await api('login',{pairId,role,pin});A.me={pairId,role,pin};A.data=r.data;A.v={};
+    const s=store.get();s.last={pairId,role};s.pins=s.pins||{};if(keep&&pin)s.pins[pairId+'_'+role]=pin;store.set(s);sync('');render();window.scrollTo(0,0)}
+  catch(e){sync('');if(e.code==='PIN'){const s=store.get();if(s.pins)delete s.pins[pairId+'_'+role];store.set(s);askPin(pairId,role,fromSaved?'저장된 PIN이 바뀌었습니다. 다시 입력해 주세요.':'PIN이 맞지 않습니다.')}else toast(e.message)}
+}
+async function act(action,data,optimistic){
+  if(optimistic){optimistic();render()}
+  sync('저장 중…');
+  try{const r=await api(action,Object.assign({pairId:A.me.pairId,role:A.me.role,pin:A.me.pin},data));A.data=r.data;sync('저장됨 ✓');setTimeout(()=>sync(''),1500);render();return true}
+  catch(e){sync('');toast('저장 실패: '+e.message);try{const r=await api('get',{pairId:A.me.pairId,role:A.me.role,pin:A.me.pin});A.data=r.data;render()}catch(_){}return false}
+}
+
+/* ---------- 계산 ---------- */
+function stats(D,asOf,risk){
+  asOf=asOf||coreToday();const p=D.pair;const ck={};D.checks.forEach(c=>ck[c.missionId]=c);
+  const day=Math.min(bizDayOf(p.start,asOf),99);
+  const req=MISSIONS.filter(m=>m.type!=='Optional');
+  const reqDone=req.filter(m=>ck[m.id]&&ck[m.id].done==='Y').length;
+  const overdue=req.filter(m=>m.day<=Math.min(day,10)&&!(ck[m.id]&&ck[m.id].done==='Y'));
+  const md=[...new Set(D.meetings.map(m=>m.date))].sort();const last=md[md.length-1];
+  const gap=day<1?0:last?Math.max(0,bizDayOf(last,asOf)-2):Math.max(0,day-1);
+  const ci=(D.checkins||[]).slice().sort((a,b)=>a.week-b.week);
+  const pulses=ci.map(c=>{const v=['p1','p2','p3'].map(k=>+c[k]).filter(Boolean);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}).filter(v=>v!=null);
+  const lastPulse=pulses.length?pulses[pulses.length-1]:null;
+  const minutes=D.meetings.reduce((a,m)=>a+(+m.min||0),0);
+  const week=day<1?0:Math.min(Math.ceil(day/5),2);
+  const st={ck,day,week,reqDone,reqTotal:req.length,overdue,meetCount:md.length,minutes,last,gap,pulses,lastPulse};
+  if(risk){const r=[];
+    if(day>=1&&day<=12&&gap>=risk.riskGap)r.push(['bad',`미팅 공백 ${gap}일`]);
+    if(lastPulse!=null&&lastPulse<=risk.riskPulse)r.push(['bad',`적응 점수 ${lastPulse.toFixed(1)}`]);
+    if(overdue.length>=3&&day<=12)r.push(['warn',`밀린 미션 ${overdue.length}`]);
+    const cw=ci.map(c=>String(c.week)),bw=(D.breviews||[]).map(b=>String(b.week));
+    if(day>=6&&!bw.includes('1'))r.push(['warn','1주 면담 미작성']);
+    if(day>=6&&!cw.includes('1'))r.push(['warn','1주 체크인 없음']);
+    if(day>=11&&!bw.includes('2'))r.push(['warn','2주 면담 미작성']);
+    if(day<1)r.push(['gray','입사 전']);else if(!r.length)r.push(['ok','정상']);
+    st.risks=r}
+  return st;
+}
+function kpi(v,l,r){return`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="bar"><i style="width:${Math.round(Math.max(0,Math.min(1,r||0))*100)}%"></i></div></div>`}
+const tabs=(list,key)=>`<div class="tabs">${list.map(([k,l])=>`<button class="tab ${A.v[key]===k?'on':''}" onclick="A.v.${key}='${k}';render()">${l}</button>`).join('')}</div>`;
+
+/* ---------- 버디 화면 ---------- */
+function renderBuddy(){
+  const D=A.data,p=D.pair,st=stats(D);A.v.tab=A.v.tab||'today';
+  const subW=D.checkins.map(c=>String(c.week));
+  let h=`<div class="card"><div class="muted">버디 · ${esc(p.buddy.team||'')}</div>
+  <h2 style="margin:2px 0">${esc(nm(p.newbie.name,p.newbie.rank))}님의 버디</h2>
+  <div class="muted">입사 ${p.start} · ${st.day<1?`입사 전 (${dday(p.start)})`:st.day>10?'기본 2주 프로그램 종료 — 입사 1년까지 편한 질문 창구 유지':`오늘 <b style="color:var(--pri)">Day ${st.day}</b> · ${st.week}주차`}</div>
+  <div class="grid4" style="margin-top:12px">${kpi(`${st.reqDone}/${st.reqTotal}`,'필수 미션 완료',st.reqDone/st.reqTotal)}${kpi(st.meetCount+'회','버디 미팅',st.meetCount/10)}
+  ${kpi((Math.round(st.minutes/6)/10)+'h','누적 미팅 시간',st.minutes/600)}${kpi(`${subW.length}/2`,'입사자 체크인 제출',subW.length/2)}</div></div>`;
+  const t=coreToday(),metToday=D.meetings.some(m=>m.date===t),dow=new Date().getDay();
+  if(st.day>=1&&st.day<=10&&!metToday)h+=`<div class="banner info">⏰ 오늘 버디 미팅 기록이 아직 없습니다.<span class="sp"></span><button class="btn sm" onclick="quickMeet()">오늘 1시간 기록</button></div>`;
+  if(dow===5&&st.day>=1&&st.day<=12&&!D.breviews.some(b=>String(b.week)===String(st.week)))h+=`<div class="banner warn">📝 금요일입니다. ${st.week}주차 면담 기록을 남겨 주세요.<span class="sp"></span><button class="btn sm" onclick="A.v.tab='review';A.v.rw=${st.week};render()">작성하기</button></div>`;
+  if(st.overdue.length&&st.day<=12)h+=`<div class="banner warn">밀린 필수 미션 ${st.overdue.length}개 — ${st.overdue.slice(0,2).map(m=>`Day${m.day} ${m.cat}`).join(', ')}${st.overdue.length>2?' 외':''}</div>`;
+  h+=tabs([['today','오늘 미션'],['meet','미팅 기록'],['review','주간 면담'],['all','전체 미션']],'tab');
+  if(A.v.tab==='today')h+=bToday(D,st);
+  if(A.v.tab==='all')h+=[1,2].map(w=>`<div class="card"><h2>${w}주차</h2>${MISSIONS.filter(m=>Math.ceil(m.day/5)===w).map(m=>mRow(m,st.ck,true)).join('')}</div>`).join('');
+  if(A.v.tab==='meet')h+=bMeet(D,st);
+  if(A.v.tab==='review')h+=bReview(D,st);
+  $('#app').innerHTML=h;
+}
+function mRow(m,ck,edit){
+  const c=ck[m.id]||{},on=c.done==='Y',need=m.type==='Action';
+  return`<div class="mission"><button class="chk ${on?'on':''} ${edit?'':'ro'}" ${edit?`onclick="toggleM('${m.id}')"`:'disabled'}>${on?'✓':''}</button>
+  <div class="t"><div class="h"><span class="badge b-${m.type}">${m.type}</span><span class="cat">Day ${m.day} · ${m.cat}</span></div>
+  <div>${esc(m.txt)}</div>${on?`<div class="done-meta">완료 ${ymd2(c.date)}</div>`:''}
+  ${edit&&(need||c.memo)?`<div class="memo"><input type="text" placeholder="${need?'결과 한 줄: '+ACTION_HINT[m.id]:'메모'}" value="${esc(c.memo||'')}" onchange="memoM('${m.id}',this.value)"></div>`:(!edit&&c.memo?`<div class="muted">↳ ${esc(c.memo)}</div>`:'')}
+  </div></div>`;
+}
+function bToday(D,st){
+  const d=A.v.day||Math.max(1,Math.min(st.day||1,10));let chips='';
+  for(let i=1;i<=10;i++){const ms=MISSIONS.filter(m=>m.day===i),dn=ms.filter(m=>st.ck[m.id]&&st.ck[m.id].done==='Y').length;
+    chips+=`<button class="dchip ${i===d?'on':''} ${dn===ms.length?'full':''} ${i===st.day?'today':''}" onclick="A.v.day=${i};render()"><b>Day ${i}</b>${dn}/${ms.length}<br>${ymd2(addBiz(D.pair.start,i))}</button>`}
+  return`<div class="card"><div class="daynav">${chips}</div><h3>Day ${d} 미션 <span class="muted">${addBiz(D.pair.start,d)}</span></h3>
+  ${MISSIONS.filter(m=>m.day===d).map(m=>mRow(m,st.ck,true)).join('')}</div>
+  <div class="card"><h3>버디 가이드 한눈에</h3><ul class="faq"><li>매일 1시간(원칙: 퇴근 전) 업무 점검 · 궁금증 해소 · 다음 우선순위</li><li>피드백은 구체적으로: "이런 방식으로 시도해 보면 어떨까요?"</li><li>티타임·점심으로 다른 팀 동료와 연결해 주기</li><li>2주 뒤에도 입사 1년까지 편하게 묻는 창구 유지</li></ul></div>`;
+}
+function toggleM(id){const c=A.data.checks.find(x=>x.missionId===id);const done=!(c&&c.done==='Y');
+  act('check',{missionId:id,done},()=>{if(c){c.done=done?'Y':'';c.date=done?(c.date||coreToday()):''}else A.data.checks.push({missionId:id,done:'Y',date:coreToday(),memo:''})})
+  .then(ok=>{const m=MISSIONS.find(x=>x.id===id);if(ok&&done&&m.type==='Action')toast('Action 미션은 결과 한 줄을 남겨 주세요')})}
+function memoM(id,v){act('check',{missionId:id,memo:v})}
+function quickMeet(){act('addMeeting',{date:coreToday(),min:60,type:'데일리 미팅',memo:''}).then(ok=>ok&&toast('오늘 미팅 60분 기록'))}
+function bMeet(D,st){
+  let dots='';for(let i=1;i<=10;i++){const ds=addBiz(D.pair.start,i);dots+=`<div class="dot ${D.meetings.some(m=>m.date===ds)?'on':''}" title="${ds}">${i}</div>`}
+  const list=D.meetings.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  return`<div class="card"><h3>미팅 추가</h3><div class="grid3">
+  <div><label class="f">날짜</label><input type="date" id="mDate" value="${coreToday()}"></div>
+  <div><label class="f">시간(분)</label><input type="number" id="mMin" value="60" min="10" step="10"></div>
+  <div><label class="f">형태</label><select id="mType"><option>데일리 미팅</option><option>티타임/점심</option><option>업무 코칭</option><option>메신저 Q&A</option></select></div></div>
+  <div style="margin-top:8px"><label class="f">한 줄 메모 (선택)</label><input type="text" id="mMemo" placeholder="예: ERP 전표 조회 실습, QC 담당자 소개"></div>
+  <button class="btn big" style="margin-top:10px" onclick="addMeet()">미팅 기록</button></div>
+  <div class="card"><h3>Day별 만남</h3><div class="dots">${dots}</div><p class="muted" style="margin-top:8px">자주 만날수록 효과가 큽니다 — MS 버디 파일럿에서 90일간 8회 넘게 만난 입사자의 97%가 "빠르게 적응했다"고 답했습니다.</p></div>
+  <div class="card"><h3>기록 ${list.length}건</h3>${list.map(m=>`<div class="mlog"><div class="d">${m.date}</div><div><b>${esc(m.type)}</b> · ${m.min}분<div class="muted">${esc(m.memo)}</div></div><button class="x" onclick="if(confirm('이 기록을 삭제할까요?'))act('delMeeting',{id:'${m.id}'})">✕</button></div>`).join('')||'<p class="muted">아직 기록이 없습니다.</p>'}</div>`;
+}
+function addMeet(){const d=$('#mDate').value;if(!d)return toast('날짜를 선택해 주세요');act('addMeeting',{date:d,min:+$('#mMin').value||60,type:$('#mType').value,memo:$('#mMemo').value.trim()}).then(ok=>ok&&toast('기록했습니다'))}
+function bReview(D,st){
+  const w=A.v.rw||Math.max(1,st.week||1);const r=D.breviews.find(b=>String(b.week)===String(w))||{};const sub=D.checkins.some(c=>String(c.week)===String(w));
+  return`<div class="tabs"><button class="tab ${w==1?'on':''}" onclick="A.v.rw=1;render()">1주차 면담</button><button class="tab ${w==2?'on':''}" onclick="A.v.rw=2;render()">2주차 면담</button></div>
+  <div class="card"><h3>${w}주차 면담 기록</h3>
+  ${[['q1','1. 기억에 남았던 것'],['q2','2. 아쉬웠던 것 / 기대하는 것'],['q3','3. 기타 의견']].map(([k,l])=>`<div class="q"><label class="f">${l}</label><textarea id="rv_${k}">${esc(r[k]||'')}</textarea></div>`).join('')}
+  <div class="q"><label class="f">입사자가 자주 물어본 질문 → 인재문화팀 FAQ로 모읍니다 (한 줄에 하나)</label><textarea id="rv_faq" placeholder="예: 연차 신청은 어디서 하나요?">${esc(r.faq||'')}</textarea></div>
+  <button class="btn big" onclick="saveRev(${w})">${r.ts?'수정 저장':'저장'}</button>${r.ts?`<p class="muted" style="margin-top:6px">저장됨 ${r.ts}</p>`:''}</div>
+  <div class="lock">🔒 입사자 체크인(${w}주차): ${sub?'<b style="color:var(--ok)">제출 완료</b>':'아직 미제출'} — 입사자의 솔직한 답변을 위해 내용은 인재문화팀만 봅니다.</div>`;
+}
+function saveRev(w){const g=k=>$('#rv_'+k).value;act('saveReview',{week:w,q1:g('q1'),q2:g('q2'),q3:g('q3'),faq:g('faq')}).then(ok=>ok&&toast(`${w}주차 면담을 저장했습니다`))}
+
+/* ---------- 신규입사자 화면 ---------- */
+function renderNewbie(){
+  const D=A.data,p=D.pair,st=stats(D);const w=A.v.cw||Math.max(1,st.week||1);
+  const c=D.checkins.find(x=>String(x.week)===String(w))||{};A.v.draft=A.v.draft&&A.v.draft._w===w?A.v.draft:Object.assign({_w:w},c);
+  const dr=A.v.draft;const thisWeek=MISSIONS.filter(m=>Math.ceil(m.day/5)===Math.max(1,st.week||1));
+  let h=`<div class="card hero"><h1>${esc(nm(p.newbie.name,p.newbie.rank))}님, 환영합니다 🎉</h1>
+  <p>나의 버디: <b>${esc(nm(p.buddy.name,p.buddy.rank))}</b> (${esc(p.buddy.team||'')}) · ${st.day<1?`입사 ${dday(p.start)}`:st.day>10?'기본 2주 프로그램 완료':`오늘 Day ${st.day}`}</p></div>`;
+  if(st.day>=4&&!D.checkins.some(x=>String(x.week)===String(Math.max(1,st.week))))h+=`<div class="banner info">📝 ${Math.max(1,st.week)}주차 체크인을 남겨 주세요. 1분이면 됩니다.</div>`;
+  h+=`<div class="card"><div class="row between"><h3>이번 주 버디 활동</h3><span class="muted">${thisWeek.filter(m=>st.ck[m.id]&&st.ck[m.id].done==='Y').length}/${thisWeek.length} 진행</span></div>
+  ${thisWeek.map(m=>mRow(m,st.ck,false)).join('')}<p class="muted" style="margin-top:8px">체크는 버디님이 합니다. 빠진 내용이 있으면 버디님께 편하게 요청하세요.</p></div>
+  <div class="tabs"><button class="tab ${w==1?'on':''}" onclick="A.v.cw=1;render()">1주차 체크인</button><button class="tab ${w==2?'on':''}" onclick="A.v.cw=2;render()">2주차 체크인</button></div>
+  <div class="card"><h3>${w}주차 체크인 ${c.ts?'<span class="tag t-ok">제출 완료</span>':''}</h3>
+  <div class="lock" style="margin-bottom:14px">🔒 이 답변은 버디에게 보이지 않고 <b>인재문화팀만</b> 봅니다. 편하게 적어 주세요.</div>
+  ${PULSE.map(x=>`<div class="q"><div class="ql">${x.q}</div><div class="scale">${[1,2,3,4,5].map(n=>`<button class="${+dr[x.k]===n?'on':''}" onclick="A.v.draft.${x.k}=${n};render()">${n}</button>`).join('')}</div></div>`).join('')}
+  <p class="muted" style="margin:-6px 0 14px">1 전혀 아니다 · 3 보통 · 5 매우 그렇다</p>
+  <div class="q"><label class="f">이번 주 좋았던 점</label><textarea oninput="A.v.draft.good=this.value">${esc(dr.good||'')}</textarea></div>
+  <div class="q"><label class="f">어려운 점 / 회사에 필요한 것</label><textarea oninput="A.v.draft.hard=this.value">${esc(dr.hard||'')}</textarea></div>
+  <div class="q"><label class="f">궁금한 것 (인재문화팀이 답해 드립니다)</label><textarea oninput="A.v.draft.ask=this.value">${esc(dr.ask||'')}</textarea></div>
+  <button class="btn big" onclick="saveCheckin(${w})">${c.ts?'수정 제출':'제출하기'}</button>${c.ts?`<p class="muted" style="margin-top:6px">제출 ${c.ts}</p>`:''}</div>`;
+  $('#app').innerHTML=h;
+}
+function saveCheckin(w){const d=A.v.draft;if(!d.p1||!d.p2||!d.p3)return toast('점수 3개를 모두 선택해 주세요');
+  act('saveCheckin',{week:w,p1:d.p1,p2:d.p2,p3:d.p3,good:d.good||'',hard:d.hard||'',ask:d.ask||''}).then(ok=>{if(ok){A.v.draft=null;toast('제출했습니다. 고맙습니다!')}})}
+
+/* ---------- 관리자 ---------- */
+function openAdmin(){
+  const saved=sessionStorage.getItem('bn_admin');if(saved)return adminLogin(saved);
+  $('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box"><h2 style="font-size:18px">인재문화팀 관리자</h2>
+  <p class="muted" style="margin-bottom:12px">관리자 PIN을 입력해 주세요${DEMO?'<br>(데모: 0000)':''}</p>
+  <input type="password" inputmode="numeric" class="pin" id="admPin" onkeydown="if(event.key==='Enter')adminLogin(this.value)">
+  <button class="btn big" style="margin-top:12px" onclick="adminLogin($('#admPin').value)">들어가기</button></div></div>`;setTimeout(()=>$('#admPin').focus(),50);
+}
+async function adminLogin(pin){
+  closeModal();sync('불러오는 중…');
+  try{const r=await api('adminAll',{adminPin:pin});sessionStorage.setItem('bn_admin',pin);A.admin={pin,all:r.all};A.me=null;A.v={at:'board'};history.replaceState(null,'','#admin');sync('');render()}
+  catch(e){sync('');sessionStorage.removeItem('bn_admin');toast(e.message);if(e.code==='PIN')openAdmin()}
+}
+async function adm(action,data){sync('저장 중…');try{const r=await api(action,Object.assign({adminPin:A.admin.pin},data||{}));A.admin.all=r.all;sync('저장됨 ✓');setTimeout(()=>sync(''),1500);
+  const b=await api('bootstrap');A.people=b.people;render();return true}catch(e){sync('');toast(e.message);return false}}
+function pairData(p){const all=A.admin.all,f=t=>all[t].filter(r=>r.pairId===p.pairId);
+  return{pair:{pairId:p.pairId,start:p.start,buddy:{name:p.buddyName,rank:p.buddyRank,team:p.buddyTeam},newbie:{name:p.newbieName,rank:p.newbieRank,team:p.newbieTeam}},raw:p,checks:f('checks'),meetings:f('meetings'),breviews:f('breviews'),checkins:f('checkins')}}
+function renderAdmin(){
+  const all=A.admin.all;A.v.at=A.v.at||'board';
+  let h=`<div class="row between" style="margin-bottom:10px"><h2 style="font-size:18px">인재문화팀 관리 · ${esc(all.config.cohort)}</h2><div class="row"><button class="btn sm ghost" onclick="adm('adminAll')">새로고침</button><button class="btn sm sec" onclick="exportAll()">📥 전체 엑셀</button></div></div>`;
+  h+=tabs([['board','현황판'],['pairs','페어 등록·관리'],['voice','입사자 의견·FAQ'],['detail','페어 상세']],'at');
+  if(A.v.at==='board')h+=aBoard();if(A.v.at==='pairs')h+=aPairs();if(A.v.at==='voice')h+=aVoice();if(A.v.at==='detail')h+=aDetail();
+  $('#app').innerHTML=h;
+}
+function aBoard(){
+  const all=A.admin.all,risk=all.config,rows=all.pairs.filter(p=>p.status!=='종료').map(p=>{const D=pairData(p);return{p,D,st:stats(D,null,risk)}});
+  const act_=rows.filter(o=>o.st.day>=1&&o.st.day<=10),bad=rows.filter(o=>o.st.risks.some(r=>r[0]==='bad'));
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;const pv=rows.map(o=>o.st.lastPulse).filter(v=>v!=null);
+  const started=rows.filter(o=>o.st.day>=1);
+  rows.sort((a,b)=>(b.st.risks.some(r=>r[0]==='bad')-a.st.risks.some(r=>r[0]==='bad'))||(a.p.start.localeCompare(b.p.start)));
+  return`<div class="card"><div class="grid4">${kpi(rows.length+'쌍','운영 중 페어',1)}${kpi(act_.length+'쌍','2주 프로그램 진행 중',rows.length?act_.length/rows.length:0)}
+  ${kpi(Math.round(avg(started.map(o=>o.st.reqDone/o.st.reqTotal))*100)+'%','필수 미션 평균 완료율',avg(started.map(o=>o.st.reqDone/o.st.reqTotal)))}${kpi(pv.length?avg(pv).toFixed(1):'-','입사자 적응 점수 평균',avg(pv)/5)}</div></div>
+  ${bad.length?`<div class="banner warn">⚠️ 확인이 필요한 페어 ${bad.length}쌍 — 미팅 공백 ${risk.riskGap}영업일 이상 또는 적응 점수 ${risk.riskPulse} 이하</div>`:''}
+  <div class="card" style="overflow-x:auto"><table class="wide"><tr><th>버디 → 입사자</th><th>진행</th><th>필수 미션</th><th>미팅</th><th>적응 점수</th><th>면담/체크인</th><th>상태</th></tr>
+  ${rows.map(({p,D,st})=>`<tr class="click" onclick="A.v.at='detail';A.v.pid='${p.pairId}';render()"><td><b>${esc(nm(p.buddyName,p.buddyRank))}</b> → ${esc(nm(p.newbieName,p.newbieRank))}<div class="muted">${esc(p.newbieTeam)} · 입사 ${p.start}</div></td>
+  <td>${st.day<1?dday(p.start):st.day>10?'종료':'Day '+st.day}</td>
+  <td>${st.reqDone}/${st.reqTotal}<div class="bar" style="width:76px"><i style="width:${st.reqDone/st.reqTotal*100}%"></i></div></td>
+  <td>${st.meetCount}회<div class="muted">${st.last?'최근 '+ymd2(st.last):'-'}</div></td>
+  <td>${st.pulses.length?`<span class="spark">${st.pulses.map(v=>`<i style="height:${v/5*22}px;background:${v<=risk.riskPulse?'var(--bad)':'var(--grn)'}"></i>`).join('')}</span> ${st.lastPulse.toFixed(1)}`:'-'}</td>
+  <td>${['1','2'].map(w=>{const b=D.breviews.some(x=>String(x.week)===w),c=D.checkins.some(x=>String(x.week)===w);return`<div class="muted">${w}주 ${b?'✅':'⬜'}면담 ${c?'✅':'⬜'}체크인</div>`}).join('')}</td>
+  <td>${st.risks.map(([k,l])=>`<span class="tag t-${k}">${l}</span>`).join('')}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">등록된 페어가 없습니다. [페어 등록·관리]에서 추가하세요.</td></tr>'}</table>
+  <p class="muted" style="margin-top:8px">행을 누르면 상세 기록을 봅니다.</p></div>`;
+}
+function aPairs(){
+  const all=A.admin.all,e=A.v.edit||{};const f=(k,l,ph,type='text')=>`<div><label class="f">${l}</label><input type="${type}" id="pf_${k}" value="${esc(e[k]||'')}" placeholder="${ph||''}"></div>`;
+  const link=location.href.split('#')[0];
+  return`<div class="card"><h2>${e.pairId?'페어 수정':'새 페어 등록'}</h2><p class="muted" style="margin-bottom:12px">입사 전에 등록해 두면, 입사 첫날부터 본인 이름을 눌러 바로 쓸 수 있습니다.</p>
+  <h3>🤝 버디</h3><div class="grid4">${f('buddyName','이름*','이상호')}${f('buddyRank','직급','책임')}${f('buddyTeam','팀','공정개발그룹')}${f('buddyPin','PIN','휴대폰 뒷자리 4자리','tel')}</div>
+  <h3 style="margin-top:12px">🌱 신규입사자</h3><div class="grid4">${f('newbieName','이름*','고한솔')}${f('newbieRank','직급','선임')}${f('newbieTeam','팀','공정개발그룹')}${f('newbiePin','PIN','휴대폰 뒷자리 4자리','tel')}</div>
+  <div class="grid2" style="margin-top:12px">${f('start','입사일*','','date')}${f('note','메모','')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="savePairBtn" onclick="savePair()">${e.pairId?'수정 저장':'등록'}</button>${e.pairId?`<button class="btn ghost" onclick="A.v.edit=null;render()">취소</button>`:''}</div></div>
+  <div class="card" style="overflow-x:auto"><h2>등록된 페어 (${all.pairs.length})</h2><table class="wide"><tr><th>버디</th><th>입사자</th><th>입사일</th><th>PIN (버디/입사자)</th><th>상태</th><th></th></tr>
+  ${all.pairs.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(p=>`<tr><td>${esc(nm(p.buddyName,p.buddyRank))}<div class="muted">${esc(p.buddyTeam)}</div></td><td>${esc(nm(p.newbieName,p.newbieRank))}<div class="muted">${esc(p.newbieTeam)}</div></td>
+  <td>${p.start}<div class="muted">${dday(p.start)}</div></td><td>${esc(p.buddyPin)} / ${esc(p.newbiePin)}</td><td><span class="tag ${p.status==='종료'?'t-gray':'t-ok'}">${esc(p.status||'진행')}</span></td>
+  <td class="row" style="gap:4px"><button class="btn sm ghost" onclick='A.v.edit=${JSON.stringify(p).replace(/'/g,"&#39;")};render();scrollTo(0,0)'>수정</button>
+  <button class="btn sm ghost" onclick="A.v.notice='${p.pairId}';render()">안내문</button>
+  <button class="btn sm ${p.status==='종료'?'sec':'red'}" onclick="if(confirm('${p.status==='종료'?'다시 진행 상태로 바꿀까요?':'종료 처리하면 첫 화면 명단에서 빠집니다(기록은 보존). 진행할까요?'}'))adm('adminSetStatus',{pairId:'${p.pairId}',status:'${p.status==='종료'?'진행':'종료'}'})">${p.status==='종료'?'재개':'종료'}</button></td></tr>
+  ${A.v.notice===p.pairId?`<tr><td colspan="6"><pre class="copy" id="nt">${esc(noticeText(p,link))}</pre><button class="btn sm sec" onclick="navigator.clipboard.writeText($('#nt').textContent).then(()=>toast('복사했습니다'))">복사</button></td></tr>`:''}`).join('')}</table></div>`;
+}
+function noticeText(p,link){return`[${A.admin.all.config.cohort} 버디 프로그램 안내]
+${p.buddyName} ${p.buddyRank}님, ${p.newbieName} ${p.newbieRank}님 안녕하세요. 인재문화팀입니다.
+
+${p.start}(입사일)부터 2주간 버디 프로그램이 진행됩니다.
+활동 일지는 아래 링크에서 작성해 주세요. (휴대폰·PC 모두 가능)
+
+▶ 접속: ${link}
+▶ 방법: 본인 이름 클릭 → PIN 4자리(휴대폰 번호 뒷자리) 입력
+▶ 버디: 매일 미션 체크·미팅 기록, 금요일 주간 면담 기록
+▶ 입사자: 주 1회 체크인(1분) — 답변은 인재문화팀만 봅니다
+
+기존 엑셀 일지와 그룹웨어 업로드는 하지 않으셔도 됩니다.
+감사합니다.`}
+function savePair(){const g=k=>($('#pf_'+k).value||'').trim();const p={pairId:(A.v.edit||{}).pairId||'',buddyName:g('buddyName'),buddyRank:g('buddyRank'),buddyTeam:g('buddyTeam'),buddyPin:g('buddyPin'),
+  newbieName:g('newbieName'),newbieRank:g('newbieRank'),newbieTeam:g('newbieTeam'),newbiePin:g('newbiePin'),start:g('start'),note:g('note')};
+  adm('adminSavePair',{pair:p}).then(ok=>{if(ok){A.v.edit=null;render();toast('저장했습니다')}})}
+function aVoice(){
+  const all=A.admin.all,P={};all.pairs.forEach(p=>P[p.pairId]=p);const who=id=>P[id]?nm(P[id].newbieName,P[id].newbieRank):'?';
+  const items=[];all.checkins.forEach(c=>['good','hard','ask'].forEach(k=>{if(String(c[k]).trim())items.push({k,t:c[k],w:c.week,id:c.pairId})}));
+  const faq=[];all.breviews.forEach(b=>String(b.faq||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(q=>faq.push({q,w:b.week,id:b.pairId})));
+  const sec=(k,title)=>`<div class="card"><h2>${title} (${items.filter(i=>i.k===k).length})</h2><ul class="faq">${items.filter(i=>i.k===k).map(i=>`<li>${esc(i.t)} <span class="muted">— ${esc(who(i.id))}, ${i.w}주차</span></li>`).join('')||'<li class="muted">없음</li>'}</ul></div>`;
+  return sec('ask','❓ 입사자 궁금한 것 (회신 필요)')+sec('hard','😓 어려운 점 / 필요한 것')+sec('good','👍 좋았던 점')+
+  `<div class="card"><h2>📚 버디가 모은 FAQ (${faq.length})</h2><p class="muted">온보딩 가이드북·웰컴 부트캠프 자료 보강용</p><ul class="faq">${faq.map(f=>`<li>${esc(f.q)} <span class="muted">— ${esc(who(f.id))}, ${f.w}주차</span></li>`).join('')||'<li class="muted">없음</li>'}</ul></div>`;
+}
+function aDetail(){
+  const all=A.admin.all;const ps=all.pairs.slice().sort((a,b)=>b.start.localeCompare(a.start));if(!ps.length)return'<div class="card muted">페어가 없습니다.</div>';
+  const p=ps.find(x=>x.pairId===A.v.pid)||ps[0];const D=pairData(p),st=stats(D,null,all.config);
+  return`<div class="card"><select onchange="A.v.pid=this.value;render()">${ps.map(x=>`<option value="${x.pairId}" ${x.pairId===p.pairId?'selected':''}>${esc(x.buddyName)} → ${esc(x.newbieName)} (${x.start})</option>`).join('')}</select>
+  <div class="grid4" style="margin-top:12px">${kpi(st.day<1?dday(p.start):st.day>10?'종료':'Day '+st.day,'진행',Math.min(st.day/10,1))}${kpi(`${st.reqDone}/${st.reqTotal}`,'필수 미션',st.reqDone/st.reqTotal)}${kpi(st.meetCount+'회 · '+st.minutes+'분','미팅',st.meetCount/10)}${kpi(st.lastPulse==null?'-':st.lastPulse.toFixed(1),'적응 점수',(st.lastPulse||0)/5)}</div>
+  <div class="row" style="margin-top:10px">${st.risks.map(([k,l])=>`<span class="tag t-${k}">${l}</span>`).join('')}<span class="sp" style="flex:1"></span><button class="btn sm sec" onclick="exportPair('${p.pairId}')">📥 이 페어 일지 엑셀 (그룹웨어 보관용)</button></div></div>
+  ${[1,2].map(w=>{const b=D.breviews.find(x=>String(x.week)==w)||{},c=D.checkins.find(x=>String(x.week)==w)||{};
+   return`<div class="card"><h2>${w}주차</h2>${MISSIONS.filter(m=>Math.ceil(m.day/5)===w).map(m=>mRow(m,st.ck,false)).join('')}
+   <div class="grid2" style="margin-top:14px"><div><h3>버디 면담 기록</h3>${b.week?`<p><b>기억에 남은 것</b> ${esc(b.q1)}</p><p><b>아쉬움/기대</b> ${esc(b.q2)}</p><p><b>기타</b> ${esc(b.q3)}</p><p class="muted">${b.ts}</p>`:'<p class="muted">미작성</p>'}</div>
+   <div><h3>입사자 체크인 🔒</h3>${c.week?`<p>${PULSE.map(x=>`${x.q.slice(0,14)}… <b>${c[x.k]}</b>`).join('<br>')}</p><p><b>좋았던 점</b> ${esc(c.good)}</p><p><b>어려운 점</b> ${esc(c.hard)}</p><p><b>궁금한 것</b> ${esc(c.ask)}</p><p class="muted">${c.ts}</p>`:'<p class="muted">미제출</p>'}</div></div></div>`}).join('')}
+  <div class="card"><h3>미팅 기록 ${D.meetings.length}건</h3>${D.meetings.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<div class="mlog"><div class="d">${m.date}</div><div><b>${esc(m.type)}</b> · ${m.min}분<div class="muted">${esc(m.memo)}</div></div></div>`).join('')||'<p class="muted">없음</p>'}</div>`;
+}
+
+/* ---------- 엑셀 ---------- */
+function needX(){if(typeof XLSX==='undefined'){alert('엑셀 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return false}return true}
+function exportAll(){
+  if(!needX())return;const all=A.admin.all,wb=XLSX.utils.book_new(),t=coreToday();
+  const sum=[['버디','버디 팀','입사자','입사자 팀','입사일','상태','진행 Day','필수 완료','필수 전체','완료율','미팅 횟수','미팅 시간(분)','최근 미팅','적응 점수(최근)','1주 면담','1주 체크인','2주 면담','2주 체크인','위험 신호']];
+  all.pairs.forEach(p=>{const D=pairData(p),st=stats(D,t,all.config);const h=(tb,w)=>D[tb].some(x=>String(x.week)===w)?'O':'';
+    sum.push([nm(p.buddyName,p.buddyRank),p.buddyTeam,nm(p.newbieName,p.newbieRank),p.newbieTeam,p.start,p.status,st.day,st.reqDone,st.reqTotal,+(st.reqDone/st.reqTotal).toFixed(2),st.meetCount,st.minutes,st.last||'',st.lastPulse==null?'':+st.lastPulse.toFixed(1),h('breviews','1'),h('checkins','1'),h('breviews','2'),h('checkins','2'),st.risks.map(r=>r[1]).join(', ')])});
+  const add=(name,aoa,w)=>{const ws=XLSX.utils.aoa_to_sheet(aoa);if(w)ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name)};
+  add('현황',sum,[12,12,12,12,11,6,8,8,8,7,8,10,11,10,7,8,7,8,28]);
+  const P={};all.pairs.forEach(p=>P[p.pairId]=p);const nmP=id=>P[id]?`${P[id].buddyName}→${P[id].newbieName}`:id;const MT={};MISSIONS.forEach(m=>MT[m.id]=m);
+  add('미션체크',[['페어','Day','구분','유형','활동 내용','완료','완료일','결과/메모'],...all.checks.map(c=>{const m=MT[c.missionId]||{};return[nmP(c.pairId),m.day,m.cat,m.type,m.txt,c.done,c.date,c.memo]})],[16,5,10,8,50,5,11,30]);
+  add('미팅기록',[['페어','날짜','형태','시간(분)','메모'],...all.meetings.map(m=>[nmP(m.pairId),m.date,m.type,+m.min,m.memo])],[16,11,12,8,50]);
+  add('버디면담',[['페어','주차','기억에 남았던 것','아쉬웠던 것/기대','기타','FAQ'],...all.breviews.map(b=>[nmP(b.pairId),b.week,b.q1,b.q2,b.q3,b.faq])],[16,5,40,40,30,40]);
+  add('입사자체크인',[['페어','주차','업무 이해','물어볼 사람','생활 적응','좋았던 점','어려운 점','궁금한 것'],...all.checkins.map(c=>[nmP(c.pairId),c.week,+c.p1,+c.p2,+c.p3,c.good,c.hard,c.ask])],[16,5,8,8,8,40,40,40]);
+  XLSX.writeFile(wb,`${t.replace(/-/g,'').slice(2)}_인재문화팀_버디현황_${all.config.cohort.replace(/\s/g,'')}.xlsx`);
+}
+function exportPair(id){
+  if(!needX())return;const p=A.admin.all.pairs.find(x=>x.pairId===id),D=pairData(p),st=stats(D),wb=XLSX.utils.book_new();
+  [1,2].forEach(w=>{const b=D.breviews.find(x=>String(x.week)==w)||{};
+    const aoa=[[`${A.admin.all.config.cohort} 버디(Buddy) 프로그램 ${w}주차 활동 일지`],[`버디: ${nm(p.buddyName,p.buddyRank)}`,`입사자: ${nm(p.newbieName,p.newbieRank)}`,`팀: ${p.newbieTeam}`,`입사일: ${p.start}`],[],['주차','Day','구분','유형','활동 내용','활동체크','완료일','결과/메모'],
+      ...MISSIONS.filter(m=>Math.ceil(m.day/5)===w).map(m=>{const c=st.ck[m.id]||{};return[`${w}주차`,`Day ${m.day}`,m.cat,m.type,m.txt,c.done==='Y'?'[ V ]':'[   ]',c.date||'',c.memo||'']}),[],
+      ['면담기록','1. 기억에 남았던 것',b.q1||''],['','2. 아쉬웠던 것/기대하는 것',b.q2||''],['','3. 기타의견',b.q3||'']];
+    const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:8},{wch:22},{wch:40},{wch:9},{wch:55},{wch:9},{wch:11},{wch:30}];XLSX.utils.book_append_sheet(wb,ws,`${w}주차`)});
+  const ws=XLSX.utils.aoa_to_sheet([['날짜','형태','시간(분)','메모'],...D.meetings.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>[m.date,m.type,+m.min,m.memo])]);XLSX.utils.book_append_sheet(wb,ws,'미팅기록');
+  XLSX.writeFile(wb,`${coreToday().replace(/-/g,'').slice(2)}_${p.newbieTeam||p.buddyTeam}_${p.buddyName}_${p.newbieName}_버디일지.xlsx`);
+}
+
+boot();
+</script>
+</body>
+</html>
