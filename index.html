@@ -547,6 +547,86 @@ button.lrow:hover .grow b{color:var(--pri)}
 .fresult .fres{grid-template-columns:1fr 1fr}
 .fresult .fres>div{background:#fff}
 .fresult .fres .wide{grid-column:1/-1}
+/* ============ v1.6 · 신규입사자 집중형 화면 ============ */
+.content.focus{max-width:920px;margin:0 auto}
+.thead{display:flex;align-items:flex-end;gap:24px;padding:4px 4px 2px}
+.thead h1{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.thead p{font-size:14.5px;margin-top:2px}
+.tprog{min-width:200px;text-align:right}
+.tprog .dn{font-size:13px;color:var(--sub);margin-bottom:6px}.tprog .dn b{font-size:20px;color:var(--ink);font-weight:800}
+.seg10{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.seg10 i{height:6px;border-radius:3px;background:var(--line)}
+.seg10 i.p{background:var(--pri-100)}.seg10 i.c{background:var(--pri)}
+.tnote{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--pri-50);color:var(--pri);font-size:13.5px;font-weight:600;text-align:left}
+.tnote span{flex:1}
+.tcount{display:flex;align-items:center;gap:10px;margin:12px 4px -4px}
+.tcount .tt{font-size:17px;font-weight:800}
+.tcount .cnt{font-size:14px;font-weight:800;color:var(--pri);background:var(--pri-50);border-radius:20px;padding:2px 11px}
+.tcount .cnt.ok{color:var(--ok);background:var(--ok-50)}
+.tcount .sp{flex:1}
+.tstep{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px 22px}
+.tstep.open{border-color:#C9D7E3;box-shadow:0 2px 14px rgba(25,31,40,.05)}
+.tstep.done{border-color:#D6E6DC}
+.tstep .sh{display:flex;align-items:center;gap:8px}
+.tstep .sh .no{font-size:11.5px;font-weight:800;color:#fff;background:var(--pri);border-radius:6px;padding:2px 7px}
+.tstep.done .sh .no{background:var(--ok)}
+.tstep .sh .tt{font-size:16.5px;font-weight:800}
+.tstep .sh .sp{flex:1}
+.tstep .lbl{font-size:12.5px;color:var(--sub);margin-top:8px}
+.tstep .mt{font-size:16px;font-weight:700;margin-top:2px}
+.tstep p.sub{margin-top:4px}
+.tstep .row .btn{min-width:150px}
+.tstep .res{margin-top:8px}
+.okl{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:700;font-size:13px}
+.tnoact{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);padding:2px 6px}
+.tbuddy{padding:2px 6px}
+.tbuddy .l{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ter);font-weight:600;margin-bottom:6px}
+.chips3{display:flex;flex-wrap:wrap;gap:6px}
+.chips3 span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:3px 10px}
+.chips3 span.ok{color:var(--ok);border-color:#D6E6DC}
+.tproj{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;flex-wrap:wrap}
+.mini{display:inline-block;width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ok)}
+.tallsteps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ter);margin-top:8px}
+.tallsteps span.ok{color:var(--ok)}.tallsteps span.cur{color:var(--ink);font-weight:700}.tallsteps .ar{color:#C5CCD3}
+.tinline{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.tinline .aedit,.tremain .aedit{border:0;padding:0;box-shadow:none;background:transparent}
+.tsub{display:flex;gap:14px;font-size:12.5px;color:var(--ter);margin-top:6px}
+.tsub span{display:inline-flex;gap:4px;align-items:center}.tsub .ok{color:var(--ok)}
+.tdone1{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--ok);margin-bottom:12px}
+.tdone1 b{color:var(--ink)}
+.tpre{display:flex;align-items:center;gap:22px}
+.tpre .dday{font-size:30px;font-weight:800;color:var(--pri);letter-spacing:-.03em}
+.tbud{display:flex;gap:10px;align-items:center;padding-left:22px;border-left:1px solid var(--line-2)}
+.tprev{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tprev .pr{display:flex;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line-2)}
+.tprev .pr b{width:46px;flex:none}.tprev .pr .ter{width:66px;flex:none}
+.trest{display:flex;gap:14px;align-items:flex-start;color:var(--sub)}.trest b{color:var(--ink)}
+.tcele{display:flex;gap:14px;align-items:center;background:var(--ok-50);border-color:#D6E6DC;color:var(--ok)}
+.tcele b{color:var(--ink);font-size:16px}
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tstats>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.tstats b{font-size:24px;font-weight:800}.tstats small{font-size:13px;color:var(--ter);margin-left:3px}
+.tremain{padding:12px 0}
+.ocal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.oc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:118px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.oc:hover{border-color:var(--pri-100)}
+.oc.sel{border-color:var(--pri);box-shadow:0 0 0 3px rgba(54,88,117,.08)}
+.oc.today{background:#F6F9FC}
+.oc .dy{font-size:14px;font-weight:800}.oc .dn{font-size:12px;color:var(--sub)}
+.oc .tt{font-size:13px;line-height:1.4;margin-top:6px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oc .st{font-size:12px;font-weight:700;display:inline-flex;gap:3px;align-items:center}
+.oc .st.t{color:var(--pri)}.oc .st.ok{color:var(--ok)}
+.osec{margin-bottom:18px}
+.ol{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 4px 6px}
+.orow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 8px;border-radius:8px}
+.orow:hover:not(:disabled){background:var(--hover)}.orow.on{background:var(--pri-50)}.orow:disabled{opacity:.5;cursor:default}
+.orow .dd{display:flex;flex-direction:column;width:62px;flex:none;font-size:13px;line-height:1.35}
+.ofresh{background:#FBF5EC;border-radius:10px;padding:10px 12px;margin:8px 0 4px}
+.ofresh .row{gap:8px}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tstep .moods{margin-bottom:14px}
+@media(max-width:1100px){.tprev{grid-template-columns:1fr}.tpre{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -555,10 +635,10 @@ button.lrow:hover .grow b{color:var(--pri)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   버디노트 v1.5 (PC 중심 웹 · Day 1~10 활동 가이드 · Fresh Eyes Project) — 국전 버디 프로그램
+   버디노트 v1.6 (PC 중심 웹 · 신규입사자 집중형 화면) — 국전 버디 프로그램
    ▶ 운영: 아래 API_URL에 Apps Script 웹앱 주소(…/exec)를 넣습니다.
    ▶ 비워 두면 '데모 모드' (가상 데이터, 이 브라우저에만 저장)
-   ▶ Code.gs v1.5와 함께 배포해야 합니다 (미션 권한·세션 검증이 서버에 있음).
+   ▶ Code.gs v1.5 이상과 함께 배포해야 합니다 (미션 권한·세션 검증이 서버에 있음).
    ===================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbygGF14iTcMqrb2iYI5nTwIgCpGqi4xgIFnS0Sv-uW00_bULJeE8PFm9qLZfitzTuKI/exec';
 
@@ -1245,7 +1325,7 @@ function journey(c,startStr){
 /* =====================================================================
    UI v1.5 — PC 중심 화면 · Day 1~10 활동 가이드 · Fresh Eyes Project · (신규입사자 '오늘 할 일 2가지' · 온보딩 캘린더 · 데일리 체크인) (사이드바 + 페이지 헤더 + 그리드 / 관리자 드로어·2분할)
    ===================================================================== */
-const UI_VERSION='1.5';
+const UI_VERSION='1.6';
 function renderFatal(e){$('#app').innerHTML=`<div style="min-height:100vh;display:flex;align-items:center;justify-content:center"><div class="panel" style="max-width:420px;text-align:center">${ic('wifi-off','i22')}<div class="b" style="font-size:17px;margin:10px 0 6px">서버에 연결하지 못했어요</div><p class="sub sm" style="margin-bottom:18px">${esc(e.message)}</p><button class="btn" onclick="location.reload()">${ic('refresh-cw','i16')}다시 시도</button></div></div>`;icons()}
 
 /* ---------- 셸 ---------- */
@@ -1259,7 +1339,15 @@ function shell(o){
   <div class="main"><header class="pagehead"><div><div class="t">${o.title}</div></div>${o.sub?`<div class="s">${o.sub}</div>`:''}<span class="sp"></span>${syncPill()}${o.actions||''}</header>
   <div class="content ${o.narrow?'narrow':''}">${o.body}</div></div>`;
 }
-function go(t){A.tab=t;A.v.drawer=null;render();window.scrollTo(0,0)}
+function go(t){
+  if(A.cur&&A.cur.role==='newbie'&&!A.admin&&A.data){const c=calc(A.data,HOL());
+    if(t==='daily')return goDaily(A.v.dd&&A.v.dd<=c.T?A.v.dd:c.T);
+    if(t==='checkin'){const w=A.v.cw||Math.max(1,c.week||1);if(c.todayDay===w*5){A.tab='today';A.v.open='c'}else{A.tab='onb';A.v.sel={t:'week',w}}}
+    else if(t==='journey'){A.tab='onb';if(!A.v.sel||A.v.sel.t==='day')A.v.ov='rec'}
+    else if(t==='cal'){A.tab='onb';A.v.ov='cal'}
+    else A.tab=NB_ALIAS[t]||t;
+  }else A.tab=t;
+  A.v.drawer=null;render();window.scrollTo(0,0)}
 function openSheet(h,wide){$('#sheet').innerHTML=`<div class="sheet-bg" onclick="if(event.target===this)closeSheet()"><div class="sheet ${wide?'wide':''}" role="dialog" aria-modal="true">${h}</div></div>`;icons()}
 function closeSheet(){$('#sheet').innerHTML=''}
 function confirmLogout(){
@@ -1340,7 +1428,7 @@ function saveAction(id,done){const f='act_'+id,dr=A.v['dr_'+f]||{},o={};(ACTION_
   const cf=coreFields(id,o);if(done&&cf.miss.length)return toast(cf.miss[0]+'을(를) 적어 주세요','alert-triangle');if(!done&&!Object.keys(o).length)return toast('한 항목 이상 적어 주세요','alert-triangle');
   const b=$('#ab_'+id);if(b){if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy','true')}
   send('check',{missionId:id,done,fields:o},D=>{const x=D.checks.find(c=>c.missionId===id),fj=JSON.stringify(cf.f);if(x){x.memo=cf.memo;x.fields=fj;if(done){x.done='Y';x.date=x.date||todayStr()}}else D.checks.push({missionId:id,done:done?'Y':'',date:done?todayStr():'',memo:cf.memo,fields:fj,by:A.cur.pair.newbie.name})})
-  .then(ok=>{if(ok){clearDraft(f);A.v.aedit=null;const fi=FRESH.findIndex(s=>s.id===id);toast(done?(fi===4?'Fresh Eyes Project를 마쳤어요. 정말 수고 많으셨어요!':'완료했어요. 잘하셨어요!'):'내용을 저장했어요');render()}else{const x=$('#ab_'+id);x&&x.removeAttribute('aria-busy')}})}
+  .then(ok=>{if(ok){clearDraft(f);A.v.aedit=null;if(done&&(A.v.open==='m'||A.v.open==='m:'+id))A.v.open=null;const fi=FRESH.findIndex(s=>s.id===id);toast(done?(fi===4?'Fresh Eyes Project를 마쳤어요. 정말 수고 많으셨어요!':'완료했어요. 잘하셨어요!'):'내용을 저장했어요');render()}else{const x=$('#ab_'+id);x&&x.removeAttribute('aria-busy')}})}
 function undoAction(id){send('check',{missionId:id,done:false},D=>{const x=D.checks.find(c=>c.missionId===id);if(x){x.done='';x.date=''}}).then(ok=>ok&&toast('완료를 취소했어요'))}
 function dayList(ms,c,viewer,start,hol){return [...new Set(ms.map(m=>m.day))].map(d=>`<div class="dayhead"><span class="${d===c.day?'today':''}">Day ${d}</span><span class="dt">${DAYS[d].t}</span><span class="ter">${md(dayDateOf(start,d,hol))}${d===c.day?' · 오늘':''}</span></div><div class="list">${ms.filter(m=>m.day===d).map(m=>missionRow(m,c,viewer)).join('')}</div>`).join('')}
 function meetTable(ms,del){return ms.length?`<table class="tbl"><thead><tr><th style="top:0">날짜</th><th style="top:0">형태</th><th style="top:0">시간</th><th style="top:0">메모</th>${del?'<th style="top:0"></th>':''}</tr></thead><tbody>${ms.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<tr><td class="num">${md(m.date)}</td><td>${esc(m.type||'데일리 미팅')}</td><td class="num">${m.min}분</td><td class="sub">${esc(m.memo)}</td>${del?`<td style="width:44px"><button class="iconbtn" title="삭제" onclick="delMeet('${m.id}')">${ic('trash-2','i16')}</button></td>`:''}</tr>`).join('')}</tbody></table>`:`<div class="empty">${ic('calendar-x')}<div>아직 미팅 기록이 없어요</div></div>`}
@@ -1453,19 +1541,17 @@ function saveRev(w){const f='rev'+w,d=A.v['dr_'+f];if(!d||!String(d.q1||'').trim
 
 /* ===== 신규입사자 ===== */
 function seenReply(t){return ST().getItem(PFX+'seen_'+t.id)===t.updated}
+/* v1.6 신규입사자 메뉴 3개: 오늘 할 일 · 나의 온보딩 · 인재문화팀 문의 (기존 화면 주소는 통합 화면으로 연결) */
 function newbieNav(){const n=(A.data&&A.data.tickets||[]).filter(t=>t.reply&&!seenReply(t)).length;
-  return [{k:'home',t:'홈',i:'house'},{k:'cal',t:'온보딩 캘린더',i:'calendar-days'},{k:'journey',t:'나의 미션',i:'map'},{k:'daily',t:'데일리 체크인',i:'smile'},{k:'checkin',t:'주간 체크인',i:'clipboard-list'},{k:'ask',t:'인재문화팀 문의',i:'message-circle-question',cnt:n||''}]}
+  return [{k:'today',t:'오늘 할 일',i:'circle-check-big'},{k:'onb',t:'나의 온보딩',i:'calendar-days'},{k:'ask',t:'인재문화팀 문의',i:'message-circle-question',cnt:n||''}]}
 function renderNewbie(){
   const D=A.data,hol=HOL(),c=calc(D,hol),p=D.pair;
-  const sub=`나의 버디 ${esc(nm(p.buddy.name,p.buddy.rank))} · 입사 ${md(p.start)}${c.phase==='active'?' · Day '+c.day:''}`;
-  let title,body,actions='';
-  if(A.tab==='journey'){title='나의 미션';body=nJourney(D,c,hol)}
-  else if(A.tab==='cal'){title='온보딩 캘린더';body=calView(D,c,hol,'newbie')}
-  else if(A.tab==='daily'){title='데일리 체크인';body=nDaily(D,c,hol);actions=`<span class="xs ter"><kbd>Ctrl</kbd> + <kbd>S</kbd> 제출</span>`}
-  else if(A.tab==='checkin'){title='주간 체크인';body=nCheckin(D,c,hol)}
+  if(NB_ALIAS[A.tab])A.tab=NB_ALIAS[A.tab];if(!['today','onb','ask'].includes(A.tab))A.tab='today';
+  let title,body,sub='',narrow=false;
+  if(A.tab==='onb'){title='나의 온보딩';sub=`입사 ${md(p.start)} · 회사 근무일 기준 10일`;body=nOnb(D,c,hol)}
   else if(A.tab==='ask'){title='인재문화팀 문의';body=nAsk(D)}
-  else{title='홈';body=nHome(D,c,hol)}
-  $('#app').innerHTML=shell({nav:newbieNav(),title,sub,actions,body,me:meBox(),ctx:`<div class="l">나의 버디</div><div class="row"><span class="av sm">${esc(initials(p.buddy.name))}</span><span class="grow"><b class="sm">${esc(nm(p.buddy.name,p.buddy.rank))}</b><div class="xs sub">${esc(p.buddy.team||'')}</div></span></div>`});
+  else{title='오늘 할 일';body=nToday(D,c,hol)}
+  $('#app').innerHTML=shell({nav:newbieNav(),title,sub,actions:'',body,me:meBox(),ctx:`<div class="l">나의 버디</div><div class="row"><span class="av sm">${esc(initials(p.buddy.name))}</span><span class="grow"><b class="sm">${esc(nm(p.buddy.name,p.buddy.rank))}</b><div class="xs sub">${esc(p.buddy.team||'')}</div></span></div>`}).replace('<div class="content ','<div class="content '+(A.tab==='today'?'focus ':''));
 }
 /* 신규입사자 홈: 오늘 할 일 = STEP 01 오늘의 미션(있을 때) + STEP 02 데일리 체크인 */
 function nHome(D,c,hol){
@@ -1553,7 +1639,7 @@ function nAsk(D){
   <div class="lock">${ic('smile','i16')}<span>데일리 체크인의 '어려운 점'과 '궁금한 점'도 여기에 함께 모여요.</span></div></div></div>`;
 }
 function saveCheckin(w){const f='ci'+w,d=A.v['dr_'+f];if(!d||CHECK5.some(q=>!+d[q.k]))return;const b=$('#ciBtn');if(b)b.setAttribute('aria-busy','true');
-  send('saveCheckin',{week:w,a1:d.a1,a2:d.a2,a3:d.a3,a4:d.a4,a5:d.a5,opinion:d.opinion||''}).then(ok=>{if(ok){clearDraft(f);toast(`${w}주차 주간 체크인을 제출했어요. 고마워요!`)}})}
+  send('saveCheckin',{week:w,a1:d.a1,a2:d.a2,a3:d.a3,a4:d.a4,a5:d.a5,opinion:d.opinion||''}).then(ok=>{if(ok){clearDraft(f);A.v.wedit=null;if(A.tab==='today'&&A.v.open==='c')A.v.open=null;if(typeof A.v.open==='string'&&A.v.open==='w:'+w)A.v.open=null;render();toast(`${w}주차 주간 체크인을 제출했어요. 고마워요!`)}})}
 function sendAsk(){const d=A.v.dr_ask,t=String(d&&d.text||'').trim();if(t.length<2)return toast('문의 내용을 입력해 주세요','alert-triangle');
   const b=$('#qaBtn');b.setAttribute('aria-busy','true');const id=d.id||(d.id=rid());setDraft('ask','id',id);
   send('newInquiry',{id,text:t}).then(ok=>{if(ok){clearDraft('ask');toast('문의를 보냈어요')}})}
@@ -1636,8 +1722,9 @@ function stepCheckin(D,c,hol){
 
 function pickMood(v){const T=todayStr(),f='dl_'+T;draft(f,{});setDraft(f,'mood',v);goDaily(T)}
 
-function goDaily(d){A.v.dd=d;A.v.dedit=null;go('daily');setTimeout(()=>{const e=$('#dnote');e&&!e.value&&e.focus({preventScroll:true})},30)}
-
+function goDaily(d){const c=calc(A.data,HOL());A.v.dd=d;A.v.dedit=null;
+  if(d===c.T&&c.todayDay){A.tab='today';A.v.open='c'}else{A.tab='onb';A.v.sel={t:'daily',d}}
+  render();window.scrollTo(0,0);setTimeout(()=>{const e=$('#dnote');e&&!e.value&&e.focus({preventScroll:true})},30)}
 /* 데일리 체크인: 출석체크 = 하루 소감 제출 (별도 출석 버튼 없음) */
 function nDaily(D,c,hol){
   const p=D.pair;
@@ -1688,7 +1775,7 @@ function saveDaily(date){const f='dl_'+date,d=A.v['dr_'+f]||{};
   const was=!!(A.data.dailies||[]).find(x=>x.date===date);
   // 서버 저장 성공 응답을 받은 뒤에만 '완료'로 표시 (낙관적 표시 없음)
   send('saveDaily',{date,mood:+d.mood,note:String(d.note).trim(),hard:String(d.hard||'').trim(),ask:String(d.ask||'').trim()}).then(ok=>{
-    if(ok){clearDraft(f);A.v.dedit=null;render();const c=calc(A.data,HOL()),day=c.pdates.indexOf(date)+1;
+    if(ok){clearDraft(f);A.v.dedit=null;{const cc=calc(A.data,HOL()),dd=cc.pdates.indexOf(date)+1;if(A.cur.role==='newbie'&&A.tab==='today')A.v.open=(dd===5||dd===10)&&date===cc.T&&!cc.ci[dd/5]?'c':null}render();const c=calc(A.data,HOL()),day=c.pdates.indexOf(date)+1;
       toast(was?'체크인을 수정했어요':(day===5||day===10)&&!c.ci[day/5]?'체크인 완료! 주간 체크인도 이어서 남겨 주세요':'오늘의 체크인을 마쳤어요. 고마워요!')}
     else{const x=$('#dlBtn');x&&x.removeAttribute('aria-busy');if(A.outbox.length)toast('연결이 불안정해 아직 저장되지 않았어요. 작성 내용은 보관 중이고, 연결되면 다시 보내요','wifi-off')}})}
 
@@ -1827,8 +1914,9 @@ function actSummary(x,id,short){
 
 const linkHtml=v=>/^https?:\/\/[^\s"'<>]+$/i.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v);
 
-function goMission(id){A.v.am=id;A.v.aedit=null;go('journey');setTimeout(()=>{const el=document.querySelector('.aedit');if(el)el.scrollIntoView({block:'nearest'})},30)}
-
+function goMission(id){const c=calc(A.data,HOL()),m=MISSIONS.find(x=>x.id===id);A.v.am=id;A.v.aedit=null;
+  if(m&&c.todayDay===m.day){A.tab='today';A.v.open='m'}else{A.tab='onb';A.v.sel={t:'act',id}}
+  render();window.scrollTo(0,0)}
 /* Day 10 결과 공유: 앞 단계 내용을 불러와 초안으로 (같은 내용 재작성 없음) */
 function d10Prefill(D){const F=id=>{const x=D.checks.find(k=>k.missionId===id);return x?{f:fieldsOf(x),m:x.memo||''}:{f:{},m:''}};
   const a=F('d5b'),b=F('d7a'),c=F('d8a'),d=F('d9a');
@@ -1871,6 +1959,183 @@ function actBtn(id){const miss=coreFields(id,A.v['dr_act_'+id]||{}).miss,b=$('#a
 /* 이날 함께 안내할 생활·제도 (세부 활동 가이드, 체크 강제 없음) */
 function dayExtra(day,role){const X=DAYS[day];if(!X||!X.extra)return '';
   return `<div class="gsec"><div class="gl">${role==='newbie'?'이날 버디가 함께 안내해 줄 생활·제도':'이날 함께 안내할 생활·제도'} <span class="xs ter" style="font-weight:500">· 체크 없이 참고만</span></div><ul>${X.extra.map(x=>`<li>${esc(x.t)}${srcChip(x.s)}</li>`).join('')}</ul>${X.ex?`<div class="chips2" style="margin-top:6px">${X.ex.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<p class="xs ter" style="margin-top:6px">사업장·직무에 맞지 않으면 생략하고, 이날 어려우면 다른 날 진행해도 돼요.</p></div>`}
+
+const NB_ALIAS={home:'today',daily:'today',checkin:'today',cal:'onb',journey:'onb'};
+
+/* 오늘 할 일 — 로그인 직후 화면. 입사 단계별로 필요한 것만 보여 줌 (Progressive Disclosure) */
+function nToday(D,c,hol){
+  const p=D.pair,me=p.newbie,T=c.T,dt=pd(T);
+  const newR=(D.tickets||[]).filter(t=>t.reply&&!seenReply(t)).length;
+  const alert=newR?`<button class="tnote" onclick="go('ask')">${ic('message-circle','i16')}<span>인재문화팀 답변이 ${newR}건 도착했어요</span>${ic('chevron-right','i14')}</button>`:'';
+  const prog=c.phase==='active'?`<div class="tprog" title="근무일 기준 Day ${c.day} / 10"><div class="dn"><b>Day ${c.day}</b> / 10</div><div class="seg10">${Array.from({length:10},(_,i)=>`<i class="${i+1<c.day?'p':i+1===c.day?'c':''}"></i>`).join('')}</div></div>`:'';
+  const greet=c.phase==='pre'?'곧 만나요. 첫날 버디가 반갑게 기다리고 있어요.':c.phase==='done'?(c.complete?'2주 온보딩을 모두 마쳤어요.':'2주 온보딩 기간이 끝났어요.'):!c.workToday?'오늘은 쉬는 날이에요. 푹 쉬고 다음 근무일에 만나요.':'오늘 할 일만 마치면 돼요.';
+  const head=`<div class="thead"><div class="grow"><div class="eyebrow">${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일</div><h1>${esc(me.name)}님, 반가워요</h1><p class="sub">${greet}</p></div>${prog}</div>`;
+  if(c.phase==='pre')return `<div class="stack">${head}${tPre(D,c,hol)}</div>`;
+  if(c.phase==='done')return `<div class="stack">${alert}${head}${tDone(D,c,hol)}</div>`;
+  if(!c.todayDay){const missed=c.dPast.filter(d=>!c.dl[d]).length;
+    return `<div class="stack">${alert}${head}<div class="panel tight trest">${ic('moon','i22')}<div><b>오늘은 쉬는 날이라 할 일이 없어요</b><p class="sm sub">근무일에만 체크인과 미션이 있어요.${missed?` 작성하지 않은 지난 체크인 ${missed}일은 <button class="link" onclick="A.tab='onb';A.v.ov='rec';render()">나의 온보딩</button>에서 남길 수 있어요.`:''}</p></div></div></div>`}
+  const act=MISSIONS.find(m=>m.type==='Action'&&m.day===c.todayDay),wk=c.todayDay===5||c.todayDay===10?c.todayDay/5:0;
+  const ciDone=!!c.dl[T]&&(!wk||!!c.ci[wk]),aDone=act?!!c.ck[act.id]:true,total=act?2:1,done=(act&&aDone?1:0)+(ciDone?1:0),all=done===total;
+  const buddyT=MISSIONS.filter(m=>m.type!=='Action'&&m.day===c.todayDay);
+  const withBuddy=`<div class="tbuddy"><div class="l">${ic('users','i14')}오늘 버디와 함께 · ${esc(DAYS[c.todayDay].t)}</div><div class="chips3">${buddyT.map(m=>`<span class="${c.ck[m.id]?'ok':''}">${c.ck[m.id]?ic('check','i14'):''}${m.cat}</span>`).join('')}</div></div>`;
+  const top=`<div class="tcount"><span class="tt">오늘 할 일</span><span class="cnt ${all?'ok':''}">${done} / ${total}</span><span class="sp"></span>${all?`<span class="alldone">${ic('party-popper','i16')}오늘 할 일을 모두 마쳤어요. 수고하셨습니다!</span>`:''}</div>`;
+  const s1=act?tStepMission(D,c,hol,act):`<div class="tnoact">${ic('coffee','i16')}<span>오늘 직접 수행할 미션은 없어요. 버디와 함께하는 활동에 집중해 주세요.</span></div>`;
+  const s2=tStepCheckin(D,c,hol,wk,!!act);
+  const past=MISSIONS.filter(m=>m.type==='Action'&&m.day<c.todayDay&&!c.ck[m.id]).length;
+  const foot=past?`<p class="xs ter" style="text-align:center">지난 직접 수행 미션 ${past}개는 <button class="link xs" onclick="A.tab='onb';A.v.ov='rec';render()">나의 온보딩</button>에서 마저 할 수 있어요.</p>`:'';
+  return `<div class="stack">${alert}${head}${top}${act?s1+s2:s2+s1}${withBuddy}${foot}</div>`;
+}
+
+function tStepMission(D,c,hol,m){
+  const d=c.ck[m.id],x=D.checks.find(k=>k.missionId===m.id),fi=FRESH.findIndex(s=>s.id===m.id),open=A.v.open==='m',G=GUIDE[m.id];
+  const x5=D.checks.find(k=>k.missionId==='d5b'),topic=fi>0&&x5?actFirst(x5,'d5b'):'',fd=FRESH.filter(s=>c.ck[s.id]).length;
+  const label=fi>=0?`Fresh Eyes Project · ${fi+1}단계 ${FRESH[fi].step}`:'나의 첫 번째 실무 경험';
+  const fk='tf_all';
+  const proj=fi>=0?`<div class="tproj">${topic?`<span><b>주제</b> ${esc(topic)}</span>`:''}<span class="mini"><i style="width:${fd*20}%"></i></span><span class="xs ter">${fd}/5 단계</span><button class="link xs" onclick="tg('${fk}')">${isOpen(fk)?'단계 접기':'전체 단계 보기'}</button></div>
+    ${isOpen(fk)?`<div class="tallsteps">${FRESH.map((s,i)=>`<span class="${c.ck[s.id]?'ok':i===fi?'cur':''}">${c.ck[s.id]?ic('check','i14'):i+1+'.'} ${s.step}</span>`).join('<span class="ar">›</span>')}</div>`:''}`:'';
+  return `<div class="tstep ${d?'done':''} ${open?'open':''}"><div class="sh"><span class="no">STEP 01</span><span class="tt">오늘의 미션</span><span class="sp"></span>${d?`<span class="okl">${ic('circle-check','i16')}완료</span>`:''}</div>
+    <div class="lbl">${label}</div><div class="mt">${esc(m.txt.replace(/^Fresh Eyes — /,'').replace(/^나의 첫 번째 실무 경험 — /,''))}</div>
+    ${proj}
+    ${open?`<div class="tinline">${actEditor(D,c,hol,m.id)}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="link xs" onclick="A.v.open=null;A.v.aedit=null;render()">접기</button></div></div>`
+    :`${d?`<div class="res">${esc(actFirst(x,m.id))}</div>`:`<p class="sm sub">${esc(G.why)}</p>`}<div class="row" style="margin-top:12px"><button class="btn ${d?'ghost':''}" id="stepBtn" onclick="A.v.open='m';A.v.am='${m.id}';A.v.aedit=null;render()">${ic(d?'eye':'pencil-line','i16')}${d?'보기·수정':'미션 수행하기'}</button></div>`}</div>`;
+}
+
+function tStepCheckin(D,c,hol,wk,hasAct){
+  const T=c.T,x=c.dl[T],wDone=wk&&c.ci[wk],open=A.v.open==='c',done=!!x&&(!wk||wDone);
+  const lbl=wk?`데일리 체크인 + ${wk}주차 주간 체크인 · 약 2분`:'하루를 돌아보는 체크인 · 약 1분';
+  let inner='';
+  if(open){A.v.dd=T;
+    if(!x||A.v.dedit===T)inner=dailyBox(D,c,T,true);
+    else if(wk&&(!wDone||A.v.wedit)){inner=`<div class="tdone1">${ic('circle-check','i16')}데일리 체크인 완료 · 이어서 <b>${wk}주차 주간 체크인</b> 5문항만 남았어요</div>`+weeklyBox(D,c,wk,true)}
+    else inner=dailyBox(D,c,T,true)+(wk?`<div class="tdone1" style="margin-top:12px">${ic('circle-check','i16')}${wk}주차 주간 체크인 제출 완료 <button class="link xs" onclick="A.v.wedit=1;render()">수정</button></div>`:'');
+  }
+  const st=wk?`<div class="tsub"><span class="${x?'ok':''}">${ic(x?'circle-check':'circle','i14')}데일리</span><span class="${wDone?'ok':''}">${ic(wDone?'circle-check':'circle','i14')}${wk}주차 주간</span></div>`:'';
+  return `<div class="tstep ${done?'done':''} ${open?'open':''} ${hasAct?'':'main1'}"><div class="sh">${hasAct?'<span class="no">STEP 02</span>':''}<span class="tt">오늘의 체크인</span><span class="sp"></span>${done?`<span class="okl">${ic('circle-check','i16')}제출 완료</span>`:''}</div>
+    <div class="lbl">${lbl}</div>${st}
+    ${open?`<div class="tinline">${inner}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="link xs" onclick="A.v.open=null;A.v.dedit=null;A.v.wedit=null;render()">접기</button></div></div>`
+    :`<div class="row" style="margin-top:12px"><button class="btn ${done?'ghost':''}" id="goDailyBtn" onclick="A.v.open='c';A.v.dedit=null;A.v.wedit=null;render();setTimeout(()=>{const e=$('#dnote');e&&!e.value&&e.focus({preventScroll:true})},30)">${ic(done?'eye':'pencil-line','i16')}${done?'보기·수정':x&&wk?'주간 체크인 이어서 작성':'체크인 작성하기'}</button>${done?'':`<span class="xs ter">버디에게는 제출 여부만 보여요</span>`}</div>`}</div>`;
+}
+
+function tPre(D,c,hol){
+  const p=D.pair,b=p.buddy,d1=dayDateOf(p.start,1,hol),bm=MISSIONS.filter(m=>m.day===1);
+  return `<div class="panel tpre"><div class="dday">${dday(p.start)}</div><div class="grow"><b>입사일 ${md(d1)}</b><p class="sm sub">아직 작성할 것은 없어요. 일정을 가볍게 둘러보세요.</p></div>
+    <div class="tbud"><span class="av">${esc(initials(b.name))}</span><span><div class="xs ter">담당 버디</div><b>${esc(nm(b.name,b.rank))}</b><div class="xs sub">${esc(b.team||'')}</div></span></div></div>
+  <div class="panel tight"><div class="ph"><span class="tt">첫날 예정 활동</span><span class="meta">${md(d1)} · Day 1</span></div><p class="sm" style="margin:-6px 0 10px"><b>${DAYS[1].t}</b> — ${DAYS[1].goal}</p>
+    <div class="chips3">${bm.map(m=>`<span>${m.cat} · ${esc(m.txt.split(' (')[0])}</span>`).join('')}</div></div>
+  <div class="panel tight"><div class="ph"><span class="tt">2주 일정 미리보기</span><span class="sp"></span><button class="link" onclick="A.tab='onb';render()">자세히 ${ic('chevron-right','i14')}</button></div>
+    <div class="tprev">${[1,2].map(w=>`<div><div class="xs ter" style="margin-bottom:6px">${w}주차 · ${WEEK[w].aim}</div>${c.pdates.slice((w-1)*5,w*5).map((d,i)=>`<div class="pr"><b>Day ${(w-1)*5+i+1}</b><span class="ter">${md(d)}</span><span>${DAYS[(w-1)*5+i+1].t}</span></div>`).join('')}</div>`).join('')}</div></div>`;
+}
+
+function tDone(D,c,hol){
+  const acts=MISSIONS.filter(m=>m.type==='Action'),aDone=acts.filter(m=>c.ck[m.id]).length,wDone=[1,2].filter(w=>c.ci[w]).length;
+  const stat=`<div class="tstats"><div><span class="xs ter">직접 수행 미션</span><b>${aDone}<small>/ 6</small></b></div><div><span class="xs ter">데일리 체크인</span><b>${c.dDone}<small>/ 10일</small></b></div><div><span class="xs ter">주간 체크인</span><b>${wDone}<small>/ 2</small></b></div></div>`;
+  const f10=fieldsOf(D.checks.find(k=>k.missionId==='d10b')),x5=D.checks.find(k=>k.missionId==='d5b');
+  const proj=f10.topic||x5?`<div class="panel tight"><div class="ph"><span class="tt">나의 개선 프로젝트</span><span class="meta">Fresh Eyes · ${FRESH.filter(s=>c.ck[s.id]).length}/5</span></div><p class="b">${esc(f10.topic||actFirst(x5,'d5b'))}</p>${f10.final?`<p class="sm sub" style="margin-top:4px">결과물: ${esc(f10.final)}</p>`:''}${f10.effActual?`<p class="sm" style="margin-top:4px;color:var(--ok)">실제 효과: ${esc(f10.effActual)}</p>`:''}${f10.effExpected?`<p class="sm" style="margin-top:4px;color:#8A5A1F">기대효과: ${esc(f10.effExpected)}</p>`:''}</div>`:'';
+  const btns=`<div class="row" style="gap:10px"><button class="btn ghost" onclick="A.tab='onb';A.v.ov='rec';render()">${ic('history','i16')}전체 활동 기록</button><button class="btn ghost" onclick="go('ask')">${ic('message-circle-question','i16')}인재문화팀 문의</button></div>`;
+  if(c.complete)return `<div class="panel tcele">${ic('party-popper','i22')}<div><b>2주 온보딩을 모두 마쳤어요. 정말 수고 많으셨어요!</b><p class="sm sub">앞으로도 궁금한 건 버디와 인재문화팀에 편하게 물어보세요.</p></div></div>${stat}${proj}${btns}`;
+  const remA=acts.filter(m=>!c.ck[m.id]),remW=[1,2].filter(w=>!c.ci[w]),remB=REQ.filter(m=>m.type!=='Action'&&!c.ck[m.id]).length,o=A.v.open||'';
+  const items=[...remA.map(m=>({k:'m:'+m.id,t:`Day ${m.day} · ${m.id==='d4b'?'첫 실무 경험':'Fresh Eyes '+FRESH.find(s=>s.id===m.id).step}`,body:()=>actEditor(D,c,hol,m.id)})),
+    ...remW.map(w=>({k:'w:'+w,t:`${w}주차 주간 체크인 (5문항)`,body:()=>weeklyBox(D,c,w,true)}))];
+  return `<div class="panel"><div class="ph"><span class="tt">온보딩 기간 종료 · 남은 활동 확인</span><span class="meta">${items.length}개</span></div>
+    ${items.length?`<div class="list">${items.map(it=>`<div class="tremain ${o===it.k?'open':''}"><div class="row"><span class="grow sm"><b>${it.t}</b></span><button class="btn sm ${o===it.k?'ghost':''}" onclick="A.v.open=${o===it.k?'null':`'${it.k}'`};A.v.aedit=null;render()">${o===it.k?'접기':'작성하기'}</button></div>${o===it.k?`<div class="tinline">${it.body()}</div>`:''}</div>`).join('')}</div>`:'<p class="sm sub">내가 할 활동은 모두 마쳤어요.</p>'}
+    ${remB?`<p class="xs ter" style="margin-top:10px">버디가 체크할 활동 ${remB}개가 남아 있어요. 버디와 함께 마무리해 주세요.</p>`:''}</div>${stat}${proj}${btns}`;
+}
+
+/* 데일리 체크인 입력·확인 (오늘 할 일 인라인 / 나의 온보딩 우측 패널 공용) */
+function dailyBox(D,c,sel,inline){
+  const p=D.pair,i=c.pdates.indexOf(sel),day=i+1,x=c.dl[sel],f='dl_'+sel,dt=pd(sel),edit=!x||A.v.dedit===sel;A.v.dd=sel;
+  const tk=k=>(D.tickets||[]).find(t=>t.id===p.pairId+'-d'+sel+'-'+k);
+  const head=inline?'':`<div class="ph"><div><div class="eyebrow">${sel===c.T?'오늘':'지난 근무일'} · Day ${day}</div><div class="b" style="font-size:18px;margin-top:2px">${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일 데일리 체크인</div></div><span class="sp"></span>${x?`<span class="okl">${ic('circle-check','i16')}제출 완료</span>`:`<span class="tag t-gray">작성 전</span>`}</div>`;
+  if(!edit){const mo=moodOf(x.mood),th=tk('hard'),ta=tk('ask');
+    return `${head}<div class="row" style="gap:12px;margin-bottom:12px"><span class="mface m${x.mood}">${ic(mo.i)}</span><b>${mo.t}</b><span class="sp" style="flex:1"></span><button class="btn sm ghost" onclick="A.v.dedit='${sel}';render()">${ic('pencil','i14')}수정</button></div>
+    <div class="rd"><div class="l">소감</div><div class="t">${esc(x.note)}</div></div>
+    ${x.hard?`<div class="rd"><div class="l">어려운 점 · 필요한 지원 ${th?`<span class="tag ${tagSt(th.status)}">${th.status}</span>`:''}</div><div class="t">${esc(x.hard)}</div>${th&&th.reply?`<div class="reply"><div class="who">인재문화팀 답변</div>${esc(th.reply)}</div>`:''}</div>`:''}
+    ${x.ask?`<div class="rd"><div class="l">인재문화팀에 궁금한 점 ${ta?`<span class="tag ${tagSt(ta.status)}">${ta.status}</span>`:''}</div><div class="t">${esc(x.ask)}</div>${ta&&ta.reply?`<div class="reply"><div class="who">인재문화팀 답변</div>${esc(ta.reply)}</div>`:''}</div>`:''}
+    <p class="xs ter" style="margin-top:8px">최초 제출 ${esc(x.created||x.ts)} · 마지막 수정 ${esc(x.ts)}</p>`;
+  }
+  const dr=draft(f,x?{mood:x.mood,note:x.note,hard:x.hard,ask:x.ask}:{}),ok=+dr.mood&&String(dr.note||'').trim(),ok2=!!(dr.hard||dr.ask),gk='dx_'+sel;
+  const more=isOpen(gk)||ok2;
+  return `${head}${dr._restored&&dr._dirty?`<div class="notice info" style="margin-bottom:12px">${ic('history')}작성 중이던 내용을 불러왔어요.</div>`:''}
+    <div class="qlbl"><b>오늘 하루는 어떠셨나요?</b><span class="req">필수</span></div>
+    <div class="moods" role="radiogroup" aria-label="오늘의 적응 상태">${MOODS.map(o=>`<button class="mo m${o.v} ${+dr.mood===o.v?'on':''}" role="radio" aria-checked="${+dr.mood===o.v}" onclick="setDraft('${f}','mood',${o.v});render()">${ic(o.i)}<span>${o.t}</span></button>`).join('')}</div>
+    <div class="qlbl"><label for="dnote"><b>오늘의 소감</b></label><span class="req">필수</span><span class="xs ter">한 줄이면 충분해요</span></div>
+    <textarea class="inp" id="dnote" rows="2" placeholder="오늘 배운 것, 좋았던 점, 기억에 남는 일" oninput="setDraft('${f}','note',this.value);dailyBtn()">${esc(dr.note||'')}</textarea>
+    ${more?`<div class="formgrid" style="margin-top:14px"><div class="field"><label for="dhard">어려운 점 · 필요한 지원 <span class="opt">(선택)</span></label><textarea class="inp" id="dhard" rows="2" placeholder="업무·회사 생활·시스템 등" oninput="setDraft('${f}','hard',this.value)">${esc(dr.hard||'')}</textarea></div>
+    <div class="field"><label for="dask">인재문화팀에 궁금한 점 <span class="opt">(선택 · 답변드려요)</span></label><textarea class="inp" id="dask" rows="2" placeholder="인사제도·복리후생·근태 등" oninput="setDraft('${f}','ask',this.value)">${esc(dr.ask||'')}</textarea></div></div>`
+    :`<button class="link xs" style="margin-top:10px" onclick="tg('${gk}')">${ic('plus','i14')}어려운 점이나 인재문화팀에 궁금한 점도 남기기 (선택)</button>`}
+    <div class="row" style="margin-top:14px"><span class="grow xs ter">${ic('lock','i14')} 나와 인재문화팀만 봐요 · 근태·평가에 쓰이지 않아요 · <span id="dmsg_${f}">${dr._dirty?'임시저장됨':'자동 임시저장'}</span></span>${x?`<button class="btn ghost" onclick="A.v.dedit=null;clearDraft('${f}');render()">취소</button>`:''}<button class="btn" id="dlBtn" ${ok?'':'disabled'} onclick="saveDaily('${sel}')">${ic('check','i16')}${x?'수정 저장':'체크인 완료'}</button></div>`;
+}
+
+function weeklyBox(D,c,w,inline){
+  A.v.cw=w;const f='ci'+w,ex=D.checkins.find(x=>String(x.week)===String(w))||{},dr=draft(f,ex.v==='5'?{a1:ex.a1,a2:ex.a2,a3:ex.a3,a4:ex.a4,a5:ex.a5,opinion:ex.opinion||''}:{opinion:''});
+  const filled=CHECK5.filter(q=>+dr[q.k]).length,legacy=ex.good||ex.hard||ex.ask;
+  return `${inline?'':`<div class="ph"><div><div class="eyebrow">Day ${w*5} · ${w}주차</div><div class="b" style="font-size:18px;margin-top:2px">${w}주차 주간 체크인</div></div><span class="sp"></span>${ex.v==='5'?`<span class="okl">${ic('circle-check','i16')}제출 완료</span>`:''}</div>`}
+  ${ex.ts&&ex.v!=='5'?`<div class="notice info" style="margin-bottom:12px">${ic('info')}이전 버전(3문항)으로 제출한 기록이 있어요. 새 5문항으로 남기면 함께 보관돼요.</div>`:''}
+  <p class="sm sub" style="margin-bottom:10px">한 주를 돌아보는 적응도 점검이에요 · 1 전혀 아니다 ~ 5 매우 그렇다</p>
+  <table class="survey"><tbody>${CHECK5.map(q=>`<tr role="radiogroup" aria-label="${q.t}"><td class="q"><b>${q.t}</b>${q.q}</td>${[1,2,3,4,5].map(n=>`<td class="o"><button class="rb ${+dr[q.k]===n?'on':''}" role="radio" aria-checked="${+dr[q.k]===n}" aria-label="${q.t} ${n}점" onclick="setDraft('${f}','${q.k}',${n});render()">${n}</button></td>`).join('')}</tr>`).join('')}</tbody></table>
+  <div class="field" style="margin-top:14px"><label for="cop">이번 주 추가로 전하고 싶은 의견 <span class="opt">(선택)</span></label><textarea class="inp" id="cop" rows="2" placeholder="데일리 체크인에 쓴 내용은 다시 적지 않아도 돼요" oninput="setDraft('${f}','opinion',this.value)">${esc(dr.opinion||'')}</textarea></div>
+  ${legacy?`<p class="xs ter" style="margin-bottom:8px">이전에 남긴 서술형 의견은 그대로 보관돼요.</p>`:''}
+  <div class="row"><span class="grow xs ter">${ic('lock','i14')} 인재문화팀만 봐요 · ${filled}/5 응답 · <span id="dmsg_${f}">${dr._dirty?'임시저장됨':'자동 임시저장'}</span></span><button class="btn" id="ciBtn" onclick="saveCheckin(${w})" ${filled<5?'disabled':''}>${ex.v==='5'?'수정 제출':'제출하기'}</button></div>`;
+}
+
+/* 나의 온보딩 — 10일 일정(기본) · 나의 기록 · 월간. 오른쪽 상세 패널 하나로 조회·작성 */
+function nOnb(D,c,hol){
+  const ov=A.v.ov||'cal';
+  if(!A.v.sel){const d=c.pdates.includes(c.T)?c.T:c.phase==='pre'?c.pdates[0]:c.pdates.filter(x=>x<=c.T).pop()||c.pdates[0];A.v.sel={t:'day',d}}
+  const S=A.v.sel,selD=S.t==='day'?S.d:S.t==='daily'?S.d:null;
+  const tabs=`<div class="seg">${[['cal','10일 일정'],['rec','나의 기록'],['month','월간']].map(([k,l])=>`<button class="${ov===k?'on':''}" onclick="A.v.ov='${k}';render()">${l}</button>`).join('')}</div>`;
+  let left;
+  if(ov==='rec')left=onbRecords(D,c,hol);
+  else if(ov==='month')left=onbMonth(D,c,selD);
+  else left=[1,2].map(w=>`<div class="wkl"><b>${w}주차</b> <span class="ter">· ${WEEK[w].aim}</span></div><div class="ocal">${c.pdates.slice((w-1)*5,w*5).map(d=>{const f=dayInfo(D,c,d),isT=d===c.T,dn=f.st==='done';
+      return `<button class="oc ${isT?'today':''} ${dn?'done':''} ${selD===d&&S.t==='day'?'sel':''}" onclick="A.v.sel={t:'day',d:'${d}'};render()"><span class="dy">Day ${f.day}</span><span class="dn">${md(d)}</span><span class="tt">${DAYS[f.day].t}</span>${isT?'<span class="st t">오늘</span>':dn?`<span class="st ok">${ic('check','i14')}완료</span>`:''}</button>`}).join('')}</div>`).join('');
+  return `<div class="g-main"><div class="panel">${`<div class="row" style="margin-bottom:14px">${tabs}</div>`}${left}</div><div class="stack sticky">${onbDetail(D,c,hol)}</div></div>`;
+}
+
+function onbMonth(D,c,sel){
+  sel=sel||c.T;const allH=(A.me&&A.me.holidays)||[],hmap={};allH.forEach(h=>hmap[h.date]=h);
+  const ym=A.v.cym||(sel||c.pdates[0]).slice(0,7),[y,mo]=ym.split('-').map(Number),first=new Date(y,mo-1,1),startD=new Date(first);startD.setDate(1-first.getDay());
+  const prev=fd(new Date(y,mo-2,1)).slice(0,7),next=fd(new Date(y,mo,1)).slice(0,7),days=[];for(let k=0;k<42;k++){const d=new Date(startD);d.setDate(startD.getDate()+k);days.push(d)}
+  const rowsN=days[35].getMonth()===mo-1?6:5;
+  return `<div class="row" style="margin-bottom:10px"><button class="iconbtn" aria-label="이전 달" onclick="A.v.cym='${prev}';render()">${ic('chevron-left')}</button><b style="font-size:16px">${y}년 ${mo}월</b><button class="iconbtn" aria-label="다음 달" onclick="A.v.cym='${next}';render()">${ic('chevron-right')}</button></div>
+  <div class="calm"><div class="wh">${[...WD].map((w,k)=>`<span class="${k===0?'sun':k===6?'sat':''}">${w}</span>`).join('')}</div><div class="mg">${days.slice(0,rowsN*7).map(d=>{const s=fd(d),i=c.pdates.indexOf(s),h=hmap[s],we=d.getDay()===0||d.getDay()===6,off=we||(h&&h.status==='확정');
+    return `<button class="mc ${d.getMonth()!==mo-1?'other':''} ${off?'off':''} ${s===c.T?'today':''} ${s===sel?'sel':''} ${i>=0?'prog':''}" onclick="A.v.sel={t:'day',d:'${s}'};render()"><span class="n">${d.getDate()}</span>${i>=0?`<span class="dy">Day ${i+1}</span><span class="mi2">${DAYS[i+1].t}</span>`:''}${h&&!we?`<span class="hn ${h.status==='확정'?'':'pend'}">${esc(h.name)}${h.status==='확정'?'':' (미확정)'}</span>`:''}</button>`}).join('')}</div></div>`;
+}
+
+function onbRecords(D,c,hol){
+  const S=A.v.sel||{},x5=D.checks.find(k=>k.missionId==='d5b'),topic=x5?actFirst(x5,'d5b'):'',fd=FRESH.filter(s=>c.ck[s.id]).length;
+  const arow=(id,label)=>{const m=MISSIONS.find(k=>k.id===id),x=D.checks.find(k=>k.missionId===id),d=c.ck[id];
+    return `<button class="orow ${S.t==='act'&&S.id===id?'on':''}" onclick="A.v.sel={t:'act',id:'${id}'};A.v.aedit=null;render()"><span class="dd"><b>Day ${m.day}</b><span class="xs ter">${md(dayDateOf(D.pair.start,m.day,hol))}</span></span><span class="grow"><span class="sm">${label}</span>${x&&x.memo?`<div class="xs sub ell">${esc(actFirst(x,id))}</div>`:''}</span>${d?`<span class="okl">${ic('check','i14')}</span>`:x&&x.memo?'<span class="xs ter">작성 중</span>':''}</button>`};
+  return `<div class="osec"><div class="ol">직접 수행 미션</div>${arow('d4b','첫 번째 실무 경험')}
+    <div class="ofresh"><div class="row"><b class="sm">Fresh Eyes Project</b><span class="xs ter">${FRESH_SLOGAN}</span><span class="sp" style="flex:1"></span><span class="mini"><i style="width:${fd*20}%"></i></span><span class="xs ter">${fd}/5</span></div>${topic?`<div class="xs sub" style="margin-top:2px">주제 · ${esc(topic)}</div>`:''}</div>
+    ${FRESH.map((s,i)=>arow(s.id,`${i+1}. ${s.step}`)).join('')}</div>
+  <div class="osec"><div class="ol">데일리 체크인 <span class="ter">· ${c.dDone}/${c.dDue.length}일</span></div>${c.pdates.map((d,k)=>{const r=c.dl[d],fut=d>c.T,mo=r&&moodOf(r.mood);
+    return `<button class="orow ${S.t==='daily'&&S.d===d?'on':''}" ${fut?'disabled':`onclick="A.v.sel={t:'daily',d:'${d}'};A.v.dedit=null;render()"`}><span class="dd"><b>Day ${k+1}</b><span class="xs ter">${md(d)}</span></span>${r?`<span class="mface sm m${r.mood}" title="${mo.t}">${ic(mo.i,'i16')}</span><span class="grow sm ell">${esc(r.note)}</span>`:`<span class="grow xs ter">${fut?'예정':'작성 전 · 지금 남길 수 있어요'}</span>`}</button>`}).join('')}</div>
+  <div class="osec"><div class="ol">주간 체크인</div>${[1,2].map(w=>{const ok=c.ci[w],can=c.phase!=='pre'&&(w===1||(c.day||0)>=6||c.phase==='done');return `<button class="orow ${S.t==='week'&&S.w===w?'on':''}" ${can?`onclick="A.v.sel={t:'week',w:${w}};render()"`:'disabled'}><span class="dd"><b>${w}주차</b><span class="xs ter">Day ${w*5}</span></span><span class="grow sm">${ok?'제출 완료':can?'작성 전':'예정'}</span>${ok?`<span class="okl">${ic('check','i14')}</span>`:''}</button>`}).join('')}</div>`;
+}
+
+function onbDetail(D,c,hol){
+  const S=A.v.sel,back=d=>d?`<button class="link xs" style="margin-bottom:10px" onclick="A.v.sel={t:'day',d:'${d}'};A.v.ov='cal';render()">${ic('chevron-left','i14')}Day ${c.pdates.indexOf(d)+1} 일정으로</button>`:'';
+  if(S.t==='act'){const m=MISSIONS.find(k=>k.id===S.id),fi=FRESH.findIndex(s=>s.id===S.id),ak='o_ai',ek='o_ex';
+    return `<div>${back(c.pdates[m.day-1])}${actEditor(D,c,hol,S.id)}${fi>=0?`<div class="panel tight" style="margin-top:12px"><button class="gbtn inline ${isOpen(ek)?'on':''}" onclick="tg('${ek}')">${ic('lightbulb','i14')}직무별 개선 프로젝트 예시${ic(isOpen(ek)?'chevron-up':'chevron-down','i14')}</button>${isOpen(ek)?`<div class="jobex">${JOB_EX.map(([j,l])=>`<div><b class="sm">${j}</b><div class="chips2">${l.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>`:''}
+      <div class="divider" style="margin:10px 0"></div><button class="gbtn inline ${isOpen(ak)?'on':''}" onclick="tg('${ak}')">${ic('shield-check','i14')}AI 활용 및 보안 가이드${ic(isOpen(ak)?'chevron-up':'chevron-down','i14')}</button>${isOpen(ak)?`<ul class="aisafe">${AI_SAFE.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="xs ter">AI 활용은 권장 사항이고 필수 평가 항목이 아니에요.</p>`:''}</div>`:''}</div>`}
+  if(S.t==='daily'){if(S.d>c.T||!c.pdates.includes(S.d))return `<div class="panel tight"><p class="sm sub">그날 작성할 수 있어요.</p></div>`;return `<div>${back(S.d)}<div class="panel">${dailyBox(D,c,S.d,false)}</div></div>`}
+  if(S.t==='week'){const can=c.phase!=='pre'&&(S.w===1||(c.day||0)>=6||c.phase==='done');return `<div>${back(c.pdates[S.w*5-1])}<div class="panel">${can?weeklyBox(D,c,S.w,false):`<p class="sm sub">Day ${S.w*5}부터 작성할 수 있어요.</p>`}</div></div>`}
+  const date=S.d,dt=pd(date),f=dayInfo(D,c,date),allH=(A.me&&A.me.holidays)||[],h=allH.find(x=>x.date===date),we=dt.getDay()===0||dt.getDay()===6;
+  const head=`<div class="ph"><div><div class="eyebrow">${f?`Day ${f.day} · ${f.day<=5?'1주차':'2주차'}`:we?'주말':h?'휴무일':'일정 밖'}</div><div class="b" style="font-size:18px;margin-top:2px">${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일</div></div><span class="sp"></span>${f&&date===c.T?'<span class="tag t-pri">오늘</span>':f&&f.st==='done'?`<span class="okl">${ic('circle-check','i16')}완료</span>`:''}</div>`;
+  if(!f)return `<div class="panel tight caldet">${head}<p class="sm sub">${h?`${esc(h.name)} · ${h.status==='확정'?'회사 휴무일이라 일정에서 빠져요.':'휴무 여부가 확정되지 않아 지금은 근무일로 계산돼요.'}`:we?'주말에는 온보딩 일정이 없어요.':'2주 온보딩(Day 1~10) 기간이 아니에요.'}</p></div>`;
+  const X=DAYS[f.day],a=f.am[0],ax=a&&D.checks.find(k=>k.missionId===a.id),gk='og_'+f.day,hk='oh_'+f.day,x=f.x,canW=date<=c.T&&c.phase!=='pre';
+  return `<div class="panel tight caldet">${head}
+    <div class="goal"><div class="l">${esc(X.t)}</div><p>${esc(X.goal)}</p></div>
+    <div class="sec"><div class="l">버디와 함께하는 활동</div>${f.bm.map(m=>`<div class="cm ${c.ck[m.id]?'done':''}"><span class="box">${c.ck[m.id]?ic('check','i14'):''}</span><span class="grow sm">${esc(m.txt)}</span></div>`).join('')}</div>
+    <div class="sec"><div class="l">나의 직접 수행 미션</div>${a?`<div class="row"><span class="grow"><span class="sm">${a.id==='d4b'?'첫 번째 실무 경험':'Fresh Eyes · '+FRESH.find(s=>s.id===a.id).step}</span>${ax&&ax.memo?`<div class="xs sub ell">${esc(actFirst(ax,a.id))}</div>`:''}</span>${c.ck[a.id]?`<span class="okl">${ic('check','i14')}</span>`:''}${canW?`<button class="btn sm ${c.ck[a.id]?'ghost':''}" onclick="goMission('${a.id}')">${c.ck[a.id]?'보기':'수행하기'}</button>`:''}</div>
+      <button class="gbtn inline ${isOpen(hk)?'on':''}" style="margin-top:8px" onclick="tg('${hk}')">${ic('book-open','i14')}수행 방법 · 작성 예시${ic(isOpen(hk)?'chevron-up':'chevron-down','i14')}</button>${isOpen(hk)?guideBody(a,'newbie'):''}`
+      :`<p class="sm ter">${f.day===6?esc(DAYS[6].fresh):'이날은 직접 수행 미션이 없어요'}</p>`}</div>
+    <div class="sec"><button class="gbtn inline ${isOpen(gk)?'on':''}" onclick="tg('${gk}')" aria-expanded="${isOpen(gk)}">${ic('book-open','i14')}상세 활동 가이드${ic(isOpen(gk)?'chevron-up':'chevron-down','i14')}</button>
+      ${isOpen(gk)?`<div class="gbox">${f.bm.map(m=>`<div class="gsec"><div class="gl">${m.cat}</div><ul>${(GUIDE[m.id].g||[]).map(g=>`<li>${esc(g.t)}${srcChip(g.s)}</li>`).join('')}</ul></div>`).join('')}${dayExtra(f.day,'newbie')}</div>`:''}</div>
+    <div class="sec"><div class="l">체크인</div><div class="row"><span class="grow sm">${x?`데일리 · 제출 완료`:date>c.T?'데일리 · 그날 작성':'데일리 · 작성 전'}</span>${canW?`<button class="btn sm ghost" onclick="${date===c.T&&c.todayDay?`goDaily('${date}')`:`A.v.sel={t:'daily',d:'${date}'};A.v.dedit=null;render()`}">${x?'보기':'작성'}</button>`:''}</div>
+      ${f.wk?`<div class="row" style="margin-top:6px"><span class="grow sm">${f.wk}주차 주간 · ${c.ci[f.wk]?'제출 완료':date>c.T?'그날 작성':'작성 전'}</span>${canW?`<button class="btn sm ghost" onclick="A.v.sel={t:'week',w:${f.wk}};render()">${c.ci[f.wk]?'보기':'작성'}</button>`:''}</div>`:''}</div></div>`;
+}
 
 /* ===== 관리자 ===== */
 function renderAdminLogin(){
@@ -2047,8 +2312,8 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
     if(A.admin&&A.tab==='voice'&&A.v.tsel){e.preventDefault();saveTk(A.v.tsel)}
     else if(A.cur&&A.cur.role==='buddy'&&A.tab==='review'){e.preventDefault();const c=calc(A.data,HOL());saveRev(A.v.rw||Math.max(1,c.week||1))}
-    else if(A.cur&&A.cur.role==='newbie'&&A.tab==='daily'&&A.v.dd&&$('#dlBtn')&&!$('#dlBtn[disabled]')){e.preventDefault();saveDaily(A.v.dd)}
-    else if(A.cur&&A.cur.role==='newbie'&&A.tab==='checkin'){e.preventDefault();const c=calc(A.data,HOL()),w=A.v.cw||Math.max(1,c.week||1);if(!$('#ciBtn[disabled]'))saveCheckin(w)}
+    else if(A.cur&&A.cur.role==='newbie'&&$('#dlBtn')){e.preventDefault();if(!$('#dlBtn[disabled]'))saveDaily(A.v.dd)}
+    else if(A.cur&&A.cur.role==='newbie'&&$('#ciBtn')){e.preventDefault();if(!$('#ciBtn[disabled]'))saveCheckin(A.v.cw)}
   }
 });
 
