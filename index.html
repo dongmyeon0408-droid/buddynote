@@ -431,7 +431,7 @@ button.lrow:hover .grow b{color:var(--pri)}
 .cc .cf{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--ter);font-weight:600;border-top:1px solid var(--line-2);padding-top:6px}
 .cc .cf span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .cc .cf .ok{color:var(--ok)}
-.cc .wk{font-size:11px;font-weight:700;color:var(--pri);background:var(--pri-50);border-radius:6px;padding:3px 6px;display:flex;gap:4px;align-items:center;white-space:nowrap;overflow:hidden}
+.cc .wk{font-size:11px;font-weight:700;color:var(--pri);background:var(--pri-50);border-radius:6px;padding:3px 6px;display:flex;gap:4px;align-items:flex-start;line-height:1.3}
 .calm .wh{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;font-weight:700;color:var(--ter);text-align:center;padding-bottom:6px}
 .calm .wh .sun{color:var(--bad)}.calm .wh .sat{color:var(--pri)}
 .calm .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -478,6 +478,75 @@ button.lrow:hover .grow b{color:var(--pri)}
 @media(max-width:1360px){.cc{min-height:170px;padding:9px 8px}.calleg .xs{display:none}}
 @media(max-width:1100px){.steps{grid-template-columns:1fr}.hero{flex-wrap:wrap}.kpis.k8{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1360px){.tbl th,.tbl td{padding-left:9px;padding-right:9px}.tbl td.wrap{min-width:150px}}
+/* ============ v1.5 · 활동 가이드 · Fresh Eyes 타임라인 ============ */
+.mrow{position:relative}
+.mrow .mi{padding-right:100px}
+.gbtn{position:absolute;top:10px;right:2px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--sub);padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface)}
+.gbtn:hover,.gbtn.on{color:var(--pri);border-color:var(--pri-100);background:var(--pri-50)}
+.gbtn.inline{position:static}
+.gbox{margin:4px 0 10px 34px;padding:12px 14px;border-radius:10px;background:#F8F9F6;border:1px solid #E6EAE1;font-size:13.5px}
+.caldet .gbox,.step .gbox,.aedit .gbox{margin-left:0}
+.gwhy{display:flex;gap:6px;align-items:flex-start;color:var(--ink);font-size:13.5px}
+.gwhy svg{color:var(--ok);margin-top:3px;flex:none}
+.gsec{margin-top:10px}
+.gsec .gl{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.gsec ul,.gsec ol{padding-left:18px;line-height:1.75}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--ink)}
+.sample{display:grid;gap:8px;background:var(--surface);border:1px dashed #CBD3C3;border-radius:8px;padding:10px 12px}
+.src{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#7B8794;background:#EEF1F4;border-radius:4px;padding:0 5px;vertical-align:1px;cursor:help}
+.dayhead .dt{color:var(--ink);font-weight:700}
+.goal{background:var(--ok-50);border-radius:10px;padding:10px 14px;margin-bottom:6px}
+.goal .l{font-size:12px;font-weight:700;color:var(--ok)}
+.goal p{font-size:14px;margin-top:2px}
+.wrole{display:flex;align-items:center;gap:12px;border-radius:var(--r);padding:12px 18px;background:var(--pri-50);font-size:14px;border:1px solid #DCE5EE}
+.wrole.w2{background:#FBF5EC;border-color:#EEDFC8}
+.wrole .wn{font-size:12px;font-weight:800;color:#fff;background:var(--pri);border-radius:6px;padding:3px 8px;flex:none}
+.wrole.w2 .wn{background:#B07A33}
+.memo label{display:block;margin:0 0 4px 34px}
+.memo .inp{margin-left:34px;width:calc(100% - 34px)}
+.res{font-size:13.5px;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;white-space:pre-wrap}
+.fres{display:grid;gap:8px;margin-top:6px}
+.fres>div{background:var(--bg);border-radius:8px;padding:8px 11px}
+.fres dt{font-size:11.5px;font-weight:700;color:var(--ter)}
+.fres dd{font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.fres .eff.a{background:var(--ok-50)}.fres .eff.a dt{color:var(--ok)}
+.fres .eff.e{background:#FBF5EC}.fres .eff.e dt{color:#8A5A1F}
+.ftopic{display:flex;gap:6px;align-items:center;background:#FBF5EC;border-radius:8px;padding:8px 12px;font-size:13.5px;margin-bottom:12px;color:#5E4320}
+.tline{position:relative;display:flex;flex-direction:column;gap:2px}
+.tl{display:flex;gap:12px;position:relative;padding:10px 8px;border-radius:10px}
+.tl::before{content:"";position:absolute;left:21px;top:36px;bottom:-12px;width:2px;background:var(--line)}
+.tline .tl:last-child::before{display:none}
+.tl .dotn{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--sub);flex:none;position:relative;z-index:1}
+.tl.done .dotn{background:var(--ok);border-color:var(--ok);color:#fff}
+.tl.done .dotn svg{stroke-width:3}
+.tl.wip .dotn{border-color:#C9944F;color:#8A5A1F}
+.tl.sel{background:var(--pri-50)}
+.tl.obs{padding-top:4px;padding-bottom:4px}
+.tl.obs .dotn{width:28px;height:28px;border-style:dashed;color:var(--ter)}
+.tlb{flex:1;min-width:0}
+.bsup{font-size:12px;color:var(--pri);margin-top:6px;display:flex;gap:5px;align-items:flex-start}
+.selp{box-shadow:0 0 0 2px var(--pri-100)}
+.aform{margin-top:14px}
+.aform .field{margin-bottom:12px}
+.aform textarea.inp{min-height:62px}
+.aform{display:flex;flex-wrap:wrap;column-gap:12px}
+.aform>.field{flex:1 1 100%}
+.aform>.field.half{flex:1 1 calc(50% - 6px)}
+.effhead{flex:1 1 100%;font-size:12.5px;color:var(--sub);display:flex;gap:6px;align-items:center;margin:2px 0 8px}
+.field .req{font-size:11px;font-weight:700;color:var(--pri);background:var(--pri-50);border-radius:5px;padding:1px 6px;margin-left:4px}
+.jobex{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.aisafe{padding-left:18px;line-height:1.8;font-size:13.5px;margin:10px 0 6px}
+.ctitle{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35;flex:1}
+.cact{display:flex;gap:4px;align-items:flex-start;font-size:11.5px;color:#8A5A1F;font-weight:600;line-height:1.3}
+.cact svg{flex:none;margin-top:1px}.cact.ok{color:var(--ok)}.cact.obs{color:var(--ter)}
+.cc{min-height:190px}
+.cm .link.xs{font-size:12px;margin-top:2px}
+.aedit .prev{margin-top:10px}
+.fresult{border:1px solid #E6EAE1;background:#F8F9F6;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.fresult .fres{grid-template-columns:1fr 1fr}
+.fresult .fres>div{background:#fff}
+.fresult .fres .wide{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -486,20 +555,20 @@ button.lrow:hover .grow b{color:var(--pri)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =====================================================================
-   버디노트 v1.4 (PC 중심 웹 · 신규입사자 데일리 체크인 · 온보딩 캘린더) — 국전 버디 프로그램
+   버디노트 v1.5 (PC 중심 웹 · Day 1~10 활동 가이드 · Fresh Eyes Project) — 국전 버디 프로그램
    ▶ 운영: 아래 API_URL에 Apps Script 웹앱 주소(…/exec)를 넣습니다.
    ▶ 비워 두면 '데모 모드' (가상 데이터, 이 브라우저에만 저장)
-   ▶ Code.gs v1.4와 함께 배포해야 합니다 (미션 권한·세션 검증이 서버에 있음).
+   ▶ Code.gs v1.5와 함께 배포해야 합니다 (미션 권한·세션 검증이 서버에 있음).
    ===================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbygGF14iTcMqrb2iYI5nTwIgCpGqi4xgIFnS0Sv-uW00_bULJeE8PFm9qLZfitzTuKI/exec';
 
 /* ===== CORE v1.1 : 공용 로직 (Apps Script · index.html 데모모드 공용) ===== */
-var CORE_VERSION = '1.4';
+var CORE_VERSION = '1.5';
 /* 컬럼은 '뒤에만' 추가 — v1.0 시트와 하위호환 */
 var TABLES = {
   config:   ['key','value','note'],
   pairs:    ['pairId','cohort','status','buddyName','buddyRank','buddyTeam','buddyPin','newbieName','newbieRank','newbieTeam','newbiePin','start','created','note'],
-  checks:   ['pairId','missionId','done','date','memo','by','ts'],
+  checks:   ['pairId','missionId','done','date','memo','by','ts','fields'],
   meetings: ['id','pairId','date','min','type','memo','by','ts'],
   breviews: ['pairId','week','q1','q2','q3','faq','ts'],
   checkins: ['pairId','week','p1','p2','p3','good','hard','ask','ts','v','a1','a2','a3','a4','a5','opinion'],
@@ -515,7 +584,7 @@ var HIDDEN = {sessions:1,attempts:1};
 var LABELS = {
   config:{key:'항목',value:'값',note:'설명'},
   pairs:{pairId:'페어ID',cohort:'기수',status:'상태(진행/종료)',buddyName:'버디 이름',buddyRank:'버디 직급',buddyTeam:'버디 팀',buddyPin:'버디 PIN',newbieName:'입사자 이름',newbieRank:'입사자 직급',newbieTeam:'입사자 팀',newbiePin:'입사자 PIN',start:'입사일',created:'등록일',note:'메모'},
-  checks:{pairId:'페어ID',missionId:'미션ID',done:'완료(Y)',date:'완료일',memo:'결과/메모',by:'수정자',ts:'수정시각'},
+  checks:{pairId:'페어ID',missionId:'미션ID',done:'완료(Y)',date:'완료일',memo:'결과/메모',by:'수정자',ts:'수정시각',fields:'직접 수행 입력 항목(v1.5)'},
   meetings:{id:'기록ID',pairId:'페어ID',date:'날짜',min:'시간(분)',type:'형태',memo:'메모',by:'작성자',ts:'작성시각'},
   breviews:{pairId:'페어ID',week:'주차',q1:'기억에 남았던 것',q2:'아쉬웠던 것/기대하는 것',q3:'기타 의견',faq:'자주 묻는 질문',ts:'작성시각'},
   checkins:{pairId:'페어ID',week:'주차',p1:'[v1.0] 업무 이해',p2:'[v1.0] 물어볼 사람',p3:'[v1.0] 생활 적응',good:'[~v1.3] 좋았던 점',hard:'[~v1.3] 어려운 점/필요한 지원',ask:'[~v1.3] 궁금한 점',ts:'작성시각',
@@ -548,6 +617,25 @@ var TICKET_STATUS = ['미확인','확인 중','해결 완료'];
 var ACTION_IDS = {d4b:1,d5b:1,d7a:1,d8a:1,d9a:1,d10b:1};
 var MISSION_IDS = ['d1a','d1b','d1c','d2a','d2b','d2c','d3a','d3b','d4a','d4b','d5a','d5b','d6a','d6b','d7a','d7b','d8a','d8b','d9a','d9b','d10a','d10b'];
 function coreMissionOwner(id){return ACTION_IDS[id]?'newbie':'buddy'}
+/* v1.5 직접 수행(Action) 미션 입력 항목 — [키, 항목명, 필수(1)]. 화면과 서버가 같은 정의를 사용.
+   d10b는 effActual(실제 효과)·effExpected(기대효과) 중 하나 이상 필수 */
+var ACTION_FIELDS = {
+  d4b:[['work','직접 수행한 업무',1],['learned','수행 결과 또는 배운 점',0]],
+  d5b:[['topic','관심 업무 또는 개선 프로젝트 주제',1],['reason','선정 이유',0]],
+  d7a:[['problem','발견한 문제 또는 불편사항',1],['why','개선이 필요한 이유',0]],
+  d8a:[['method','개선 방법',1],['tool','사용할 도구 또는 AI',0],['output','만들고자 하는 결과물',0]],
+  d9a:[['made','제작한 결과물',1],['test','테스트 또는 검토 내용',0],['next','개선할 부분',0]],
+  d10b:[['topic','개선 프로젝트 주제',1],['problem','기존 문제점',1],['ai','개선 방법 및 AI 활용 내용',1],['final','최종 결과물',1],['effActual','실제 효과 (확인된 것)',0],['effExpected','기대효과 (예상)',0],['learned','프로젝트를 통해 배운 점',1],['link','결과물 링크 또는 사내 저장 경로',0]]
+};
+/* 입력 항목 정리: 허용된 키만, 글자 수 제한. 반환 {f:객체, memo:읽기용 요약, miss:빠진 필수 항목명} */
+function coreFields(id,raw){
+  var def=ACTION_FIELDS[id],o={},memo=[],miss=[];if(!def)return null;
+  if(typeof raw==='string'){try{raw=JSON.parse(raw)}catch(e){raw={}}}
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))raw={};
+  def.forEach(function(d){var v=String(raw[d[0]]==null?'':raw[d[0]]).trim();v=coreTxt(v,d[0]==='link'?300:1000);if(v){o[d[0]]=v;memo.push(d[1]+': '+v)}else if(d[2])miss.push(d[1])});
+  if(id==='d10b'&&!o.effActual&&!o.effExpected)miss.push('실제 효과 또는 기대효과');
+  return {f:o,memo:memo.join('\n'),miss:miss};
+}
 var WEAK_PINS = /^(\d)\1{3}$|^(0123|1234|2345|3456|4567|5678|6789|7890|9876|8765|7654|6543|5432|4321|3210|0987)$/;
 var ADMIN_TTL = 2*3600*1000, USER_SHORT_TTL = 12*3600*1000, LOCK_FAILS = 5, LOCK_MIN = 15;
 
@@ -705,10 +793,15 @@ function coreHandle(store,req){
       if(coreMissionOwner(req.missionId)!==role)return coreErr(role==='buddy'?'직접 수행 미션은 신규입사자가 작성해요.':'이 미션은 버디가 작성해요.','FORBIDDEN');
       var old=coreFirst(store,'checks',function(r){return r.pairId===pid&&r.missionId===req.missionId})||{};
       var done=req.done===undefined?old.done==='Y':!!req.done;
-      var memo=req.memo===undefined?(old.memo||''):coreTxt(String(req.memo).trim(),1000);
+      var memo=req.memo===undefined?(old.memo||''):coreTxt(String(req.memo).trim(),1000),fields=req.memo===undefined?(old.fields||''):''; // 메모만 바꾸는 이전 방식 요청이면 항목 값은 비움(불일치 방지)
+      if(req.fields!==undefined&&role==='newbie'&&ACTION_FIELDS[req.missionId]){ // v1.5 항목형 입력 → 서버가 요약(memo)을 만들어 기존 화면·엑셀과 호환
+        var cf=coreFields(req.missionId,req.fields);
+        if(done&&cf.miss.length)return coreErr(cf.miss[0]+'을(를) 적은 뒤 완료해 주세요.','INPUT');
+        memo=coreTxt(cf.memo,4000);fields=JSON.stringify(cf.f);
+      }
       if(role==='newbie'&&done&&!String(memo).trim())return coreErr('수행 결과를 한 줄 이상 적은 뒤 완료해 주세요.','INPUT');
       store.upsert('checks',function(r){return r.pairId===pid&&r.missionId===req.missionId},
-        {pairId:pid,missionId:req.missionId,done:done?'Y':'',date:done?(old.date||coreToday()):'',memo:memo,by:(old.done==='Y'&&done&&old.by)?old.by:who,ts:coreNow()}); // 기존 완료 기록의 작성자 유지
+        {pairId:pid,missionId:req.missionId,done:done?'Y':'',date:done?(old.date||coreToday()):'',memo:memo,by:(old.done==='Y'&&done&&old.by)?old.by:who,ts:coreNow(),fields:fields}); // 기존 완료 기록의 작성자 유지
       return {ok:true,data:coreView(store,pair,role)};
     }
     if(role==='buddy'){
@@ -813,7 +906,7 @@ function coreAdmin(store,req,cfg){
 
 
 /* ---------- 데모 저장소 ---------- */
-const DEMO=!API_URL, DEMO_KEY='buddynote_demo_v14';
+const DEMO=!API_URL, DEMO_KEY='buddynote_demo_v15';
 function LocalStore(){this.db=JSON.parse(localStorage.getItem(DEMO_KEY)||'{}')}
 LocalStore.prototype.uuid=function(){return (crypto.randomUUID?crypto.randomUUID()+crypto.randomUUID():String(Math.random())+Date.now()).replace(/[-.]/g,'')};
 LocalStore.prototype.save=function(){localStorage.setItem(DEMO_KEY,JSON.stringify(this.db))};
@@ -835,9 +928,25 @@ function seedDemo(){
   const MEMO={d4b:'시험성적서 양식 1건 작성 (버디 검토 완료)',d5b:'시약 재고 확인 절차가 복잡해 보여 간소화 방법 찾아보기',d7a:'재고를 엑셀과 ERP에 이중 입력 (주 3회, 회당 20분)'};
   const ck=(pid,st,ids,b,n)=>ids.forEach(id=>{const m=MISSIONS.find(x=>x.id===id);s.upsert('checks',()=>false,{pairId:pid,missionId:id,done:'Y',date:dayDateOf(st,m.day,hol),memo:MEMO[id]||'',by:m.type==='Action'?n:b,ts:''})});
   ck('P_demo1',st1,MISSIONS.filter(m=>m.day<=6&&m.id!=='d3b').map(m=>m.id),'정다운','한새봄');
+  /* v1.5 항목형 입력 (가상) — P_demo3의 d4b·d5b·d7a는 이전 형식(한 줄) 그대로 두어 하위호환 확인용 */
+  const FX=(pid,id,f,done)=>{const c=coreFields(id,f),x=s.first?null:null;s.upsert('checks',r=>r.pairId===pid&&r.missionId===id,{pairId:pid,missionId:id,done:done?'Y':'',date:done?dayDateOf(pid==='P_demo1'?st1:st5,MISSIONS.find(m=>m.id===id).day,hol):'',memo:c.memo,fields:JSON.stringify(c.f),by:pid==='P_demo1'?'한새봄':'백서윤',ts:''})};
+  FX('P_demo1','d4b',{work:'시험성적서 양식 1건 작성 (버디 검토 완료)',learned:'성적서 항목마다 근거 문서가 정해져 있다는 걸 배웠어요'},1);
+  FX('P_demo1','d5b',{topic:'시약 재고 확인 절차 간소화',reason:'재고 확인 절차가 복잡해 보여 간소화 방법을 찾아보고 싶어요'},1);
+  const st5=shiftWork(T,-14,hol);
+  P('P_demo5',{buddyName:'서지우',buddyRank:'선임',buddyTeam:'합성연구그룹',buddyPin:'4826',newbieName:'백서윤',newbieRank:'연구원',newbieTeam:'합성연구그룹',newbiePin:'8352',start:st5});
+  ck('P_demo5',st5,MISSIONS.filter(m=>m.type!=='Action').map(m=>m.id),'서지우','백서윤');
+  FX('P_demo5','d4b',{work:'지난달 시험 의뢰 목록 엑셀 정리',learned:'의뢰서 양식이 부서마다 달라 정리에 시간이 걸린다는 걸 알았어요'},1);
+  FX('P_demo5','d5b',{topic:'주간 실적 데이터 취합 업무 효율화',reason:'매주 반복되는 엑셀 취합 업무를 더 빠르게 하고 싶어요'},1);
+  FX('P_demo5','d7a',{problem:'각 부서 실적을 매주 수기로 취합해 같은 데이터를 반복 입력해요',why:'입력 오류 가능성이 있고 매주 약 2시간이 들어요'},1);
+  FX('P_demo5','d8a',{method:'부서별 입력 양식을 통일하고 자동으로 합치는 엑셀 제작',tool:'엑셀 함수 + 회사 승인 AI 도구(수식 작성 도움)',output:'자동 취합 엑셀 양식'},1);
+  FX('P_demo5','d9a',{made:'자동 취합 엑셀 양식 (가상 데이터 3개 부서분)',test:'가상 값으로 지난달 실적을 재현해 수기 결과와 합계 비교 — 일치',next:'부서별 입력 칸 이름 통일 필요'},1);
+  FX('P_demo5','d10b',{topic:'주간 실적 데이터 취합 업무 효율화',problem:'각 부서 실적을 매주 수기로 취합해 같은 데이터를 반복 입력해요',ai:'부서별 양식 통일 + 자동 취합 엑셀 / 도구·AI: 엑셀 함수 + 회사 승인 AI 도구',final:'자동 취합 엑셀 양식 (팀 공용폴더 보관 예정)',effActual:'가상 데이터 테스트에서 취합 시간 20분 → 5분',effExpected:'실제 적용 시 주 2시간 → 30분 예상 (팀장 승인 후 적용 검토)',learned:'작은 반복 업무도 정리하면 팀 전체 시간이 줄어든다는 걸 배웠어요',link:'https://example.com/demo-fresh-eyes'},1);
+  for(let d=1;d<=10;d++){const dd=dayDateOf(st5,d,hol);s.upsert('dailies',()=>false,{pairId:'P_demo5',date:dd,day:String(d),mood:String(d<3?3:4+(d%2)),note:'Day '+d+' 소감 (가상)',hard:'',ask:'',created:dd+' 18:00',ts:dd+' 18:00'})}
+  [1,2].forEach(w=>{s.upsert('checkins',()=>false,{pairId:'P_demo5',week:String(w),v:'5',a1:'4',a2:'4',a3:'4',a4:'5',a5:'4',opinion:'',ts:dayDateOf(st5,w*5,hol)+' 18:30'});s.upsert('breviews',()=>false,{pairId:'P_demo5',week:String(w),q1:w===1?'첫 주에 협업 부서 담당자들과 빠르게 인사했어요':'Fresh Eyes 프로젝트를 끝까지 스스로 해냈어요',q2:'',q3:'',faq:'',ts:dayDateOf(st5,w*5,hol)+' 18:40'})});
+  [1,2,3,4,5,6,7,8].forEach(i=>s.upsert('meetings',()=>false,{id:'Md5x'+i,pairId:'P_demo5',date:dayDateOf(st5,i,hol),min:'60',type:'데일리 미팅',memo:'',by:'서지우',ts:''}));
   ck('P_demo4',st4,['d1a','d1b'],'정다운','강이음');
   ck('P_demo3',st3,MISSIONS.filter(m=>m.day<=7&&m.type!=='Optional').map(m=>m.id),'서지우','민도윤');
-  try{localStorage.removeItem('buddynote_demo_v11')}catch(e){}
+  try{['buddynote_demo_v11','buddynote_demo_v14'].forEach(k=>localStorage.removeItem(k))}catch(e){}
   [1,2,3,4,5,6].forEach(i=>s.upsert('meetings',()=>false,{id:'Md1x'+i,pairId:'P_demo1',date:dayDateOf(st1,i,hol),min:i===3?'30':'60',type:i===3?'티타임·점심':'데일리 미팅',memo:i===1?'커피챗, 연구소 히스토리 공유':'',by:'정다운',ts:''}));
   s.upsert('meetings',()=>false,{id:'Md4x1',pairId:'P_demo4',date:st4,min:'60',type:'데일리 미팅',memo:'첫날 커피챗',by:'정다운',ts:''});
   [1,2,3].forEach(i=>s.upsert('meetings',()=>false,{id:'Md3x'+i,pairId:'P_demo3',date:dayDateOf(st3,i,hol),min:'60',type:'데일리 미팅',memo:'',by:'서지우',ts:''}));
@@ -856,14 +965,16 @@ function seedDemo(){
   DL('P_demo1',st1,4,3,'처음 시험성적서를 써 봤는데 생각보다 오래 걸렸어요');
   const d5=DL('P_demo1',st1,5,4,'1주차 리뷰에서 궁금한 걸 많이 물어봤어요','','사내 동호회는 어떻게 가입하나요?');
   DL('P_demo1',st1,6,5,'직접 업무를 맡아 해 보니 재미있었어요');
-  s.upsert('tickets',()=>false,{id:'P_demo1-d'+d5+'-ask',pairId:'P_demo1',week:'1',kind:'ask',text:'사내 동호회는 어떻게 가입하나요?',status:'해결 완료',owner:'온보딩 담당',reply:'그룹웨어 > 커뮤니티 > 동호회에서 신청할 수 있어요. 매월 첫째 주에 신규 회원을 받아요.',memo:'',doneDate:T,ts:d5+' 18:05',updated:T+' 09:10',date:d5,day:'5',recheck:'',prevText:''});
+  s.upsert('tickets',()=>false,{id:'P_demo1-d'+d5+'-ask',pairId:'P_demo1',week:'1',kind:'ask',text:'사내 동호회는 어떻게 가입하나요?',status:'해결 완료',owner:'온보딩 담당',reply:'동호회 담당자 연락처를 메신저로 보내 드렸어요. (데모 답변)',memo:'',doneDate:T,ts:d5+' 18:05',updated:T+' 09:10',date:d5,day:'5',recheck:'',prevText:''});
   DL('P_demo4',st4,1,4,'첫날이라 긴장했는데 버디님이 편하게 대해 주셨어요');
   [[1,3,'시스템 계정이 아직 다 나오지 않았어요'],[2,3,'업무 설명을 들었는데 아직 막막해요'],[3,2,'회의에서 오가는 용어를 거의 못 알아들었어요'],[6,3,'실무를 조금 해 봤어요'],[7,2,'혼자 해결해야 할 것 같은 부담이 커요'],[8,2,'질문할 타이밍을 잘 모르겠어요','실험 장비 사용 교육을 한 번 더 받고 싶어요']].forEach(x=>{const d=DL('P_demo3',st3,x[0],x[1],x[2],x[3]||'');
     if(x[3])s.upsert('tickets',()=>false,{id:'P_demo3-d'+d+'-hard',pairId:'P_demo3',week:'2',kind:'hard',text:x[3],status:'미확인',owner:'',reply:'',memo:'',doneDate:'',ts:d+' 18:08',updated:d+' 18:08',date:d,day:String(x[0]),recheck:'',prevText:''})});
 }
 /* ---------- 미션 · 단계 · 문항 ---------- */
+/* 핵심 미션 22개 — ID·유형·필수 19개 기준은 v1.0과 동일. txt = v1.5 문구, t0 = v1.0~v1.4 문구(버전 구분 보존) */
+const MISSION_VER='v1.5 (2026-12)';
 const MISSIONS=[
- {id:'d1a',day:1,cat:'관계 형성',type:'Core',txt:'버디 커피챗 진행 (회사 전반 소개 및 조직 스토리 공유)'},
+ {id:'d1a',day:1,cat:'관계 형성',type:'Core',txt:'버디 커피챗 진행 (서로 소개하고 회사 이야기 나누기)',t0:'버디 커피챗 진행 (회사 전반 소개 및 조직 스토리 공유)'},
  {id:'d1b',day:1,cat:'회사 이해',type:'Core',txt:'조직 구조, 주요 부서 역할 및 협업 구조 설명'},
  {id:'d1c',day:1,cat:'시스템',type:'Core',txt:'그룹웨어, ERP, 스캔/팩스 등 필수 시스템 로그인 및 기본 기능 실습'},
  {id:'d2a',day:2,cat:'조직문화',type:'Core',txt:'사내 문화, 근무 방식, 복장, 회의 문화 안내'},
@@ -872,32 +983,77 @@ const MISSIONS=[
  {id:'d3a',day:3,cat:'실무 연결',type:'Core',txt:'실제 진행 중 업무 사례 공유 및 흐름 설명'},
  {id:'d3b',day:3,cat:'문서 이해',type:'Optional',txt:'보고서, 메일 샘플 리뷰 및 작성 방식 설명'},
  {id:'d4a',day:4,cat:'협업 이해',type:'Core',txt:'주요 협업 부서 및 담당자 소개 + 협업 방식 안내'},
- {id:'d4b',day:4,cat:'실무 체험',type:'Action',txt:'간단한 업무 1건 직접 수행 (버디 코칭 포함)'},
+ {id:'d4b',day:4,cat:'첫 실무 경험',type:'Action',txt:'나의 첫 번째 실무 경험 — 간단한 업무 1건 직접 수행 (버디 코칭 포함)',t0:'간단한 업무 1건 직접 수행 (버디 코칭 포함)'},
  {id:'d5a',day:5,cat:'점검',type:'Core',txt:'1주차 리뷰 및 Q&A 진행 (이해도 점검)'},
- {id:'d5b',day:5,cat:'미션 설정',type:'Action',txt:'업무/환경 기반 개선 또는 학습 미션 1개 설정'},
+ {id:'d5b',day:5,cat:'주제 선정',type:'Action',txt:'Fresh Eyes Project 주제 선정 (관심 업무 또는 개선·학습 주제)',t0:'업무/환경 기반 개선 또는 학습 미션 1개 설정'},
  {id:'d6a',day:6,cat:'실무 수행',type:'Core',txt:'담당 업무 일부 직접 수행 시작 (버디 리뷰 포함)'},
  {id:'d6b',day:6,cat:'루틴 정리',type:'Optional',txt:'업무 루틴, 일정 관리 방식, 툴 활용법 공유'},
- {id:'d7a',day:7,cat:'문제 발견',type:'Action',txt:'업무 수행 중 불편사항/비효율 1건 도출'},
+ {id:'d7a',day:7,cat:'문제 발견',type:'Action',txt:'Fresh Eyes — 업무상 불편사항 또는 비효율 1건 발견',t0:'업무 수행 중 불편사항/비효율 1건 도출'},
  {id:'d7b',day:7,cat:'협업',type:'Core',txt:'협업 부서와 실제 커뮤니케이션 수행 (메일/메신저 등)'},
- {id:'d8a',day:8,cat:'개선 미션',type:'Action',txt:'도출한 문제에 대한 개선 아이디어 설계'},
+ {id:'d8a',day:8,cat:'해결방안 설계',type:'Action',txt:'Fresh Eyes — AI 등을 활용한 해결방안 설계',t0:'도출한 문제에 대한 개선 아이디어 설계'},
  {id:'d8b',day:8,cat:'피드백',type:'Core',txt:'버디 피드백 반영 및 개선안 보완'},
- {id:'d9a',day:9,cat:'적용',type:'Action',txt:'개선안 실제 업무에 적용 및 테스트'},
- {id:'d9b',day:9,cat:'노하우',type:'Optional',txt:'버디 업무 팁, 실수 사례, 체크포인트 공유'},
- {id:'d10a',day:10,cat:'최종 점검',type:'Core',txt:'2주차 리뷰 및 조직/업무 적응도 평가'},
- {id:'d10b',day:10,cat:'결과 공유',type:'Action',txt:'개선 미션 결과 발표 및 공유'}
+ {id:'d9a',day:9,cat:'제작·테스트',type:'Action',txt:'Fresh Eyes — 개선 결과물 제작 및 테스트 (프로토타입·제안서 가능)',t0:'개선안 실제 업무에 적용 및 테스트'},
+ {id:'d9b',day:9,cat:'노하우',type:'Optional',txt:'업무 노하우 및 실수 방지 팁 공유',t0:'버디 업무 팁, 실수 사례, 체크포인트 공유'},
+ {id:'d10a',day:10,cat:'최종 점검',type:'Core',txt:'2주차 최종 리뷰 및 조직 적응 점검',t0:'2주차 리뷰 및 조직/업무 적응도 평가'},
+ {id:'d10b',day:10,cat:'결과 공유',type:'Action',txt:'Fresh Eyes — 개선 결과 공유',t0:'개선 미션 결과 발표 및 공유'}
 ];
 const REQ=MISSIONS.filter(m=>m.type!=='Optional'); // 필수 19개 (Core 13 + Action 6)
-const ACTION_HINT={d4b:'수행한 업무 1건',d5b:'설정한 미션',d7a:'도출한 불편·비효율',d8a:'개선 아이디어 요약',d9a:'적용 결과',d10b:'발표·공유 결과'};
 const STAGES=[{k:'pre',t:'입사 준비'},{k:'w1',t:'1주차 · 연결',en:'Welcome & Connect'},{k:'w2',t:'2주차 · 성장',en:'Learn & Grow'},{k:'done',t:'프로그램 마무리'}];
-/* 미션 유형 표시 (한글 중심) · 작성 주체 */
 const TYPE_KO={Core:'필수 활동',Action:'직접 수행',Optional:'선택 활동'},TYPE_CLS={Core:'t-core',Action:'t-action',Optional:'t-opt'};
 const ownerOf=m=>m.type==='Action'?'newbie':'buddy';
-/* Fresh Eyes Project: 기존 Action 미션(Day 5·7·8·9·10)을 하나의 프로젝트로 묶어 보여 줌 — 데이터는 기존 미션체크 그대로 */
-const FRESH=[{id:'d5b',step:'미션 설정',q:'신입의 눈으로 바꿔 보고 싶은 것, 또는 배우고 싶은 것 하나를 정해 주세요',ph:'예: 시약 재고 확인 절차가 복잡해 보여서 간소화 방법을 찾아보기'},
- {id:'d7a',step:'문제 발견',q:'업무를 해 보며 느낀 불편·비효율을 구체적으로 적어 주세요',ph:'예: 같은 내용을 엑셀과 ERP에 두 번 입력하고 있음 (주 3회, 회당 20분)'},
- {id:'d8a',step:'개선 아이디어',q:'어떻게 바꾸면 좋을지 아이디어를 적어 주세요',ph:'예: ERP 조회 화면에서 바로 내려받아 엑셀 입력 생략'},
- {id:'d9a',step:'적용 · 테스트',q:'실제로 적용해 본 결과를 적어 주세요. 적용이 어렵다면 검토 결과나 기대효과를 적어도 돼요',ph:'예: 버디와 1회 시험 적용 → 20분→5분. 정식 적용은 팀장 승인 후 진행 예정',note:'실제 적용은 회사의 안전·보안·품질 절차와 담당자 승인 범위 안에서 진행해요'},
- {id:'d10b',step:'결과 공유',q:'누구에게, 어떻게 공유했는지와 받은 피드백을 적어 주세요',ph:'예: 팀 주간회의에서 5분 발표, 다음 달부터 팀 전체 적용 검토'}];
+/* 기존 엑셀 '참조양식' 상세 활동 20개 (세부 가이드의 출처 표시용) */
+const EXCEL20={A1:'입사자와 친목 다지기 (커피 한잔하며 회사 이야기)',A2:'필수 시설 안내 (복사기, 회의실, 탕비실 등)',A3:'사내 시스템(그룹웨어, ERP, 스캔&팩스 등) 사용법 시연 및 안내',A4:'조직 및 사내문화 설명 (회의문화, 복장, 근무 방식 등)',A5:'팀원 소개 및 주요 협업 부서 연결',
+ B1:'업무지원 및 신청 안내 (명함, 경조신청, 법인&사용인감 사용, 자원예약 등)',B2:'각종 개인 증명서 발급 (급여 명세서(조인스페이), 원천징수 영수증, 재직증명서(ERP) 등)',B3:'복지몰, 건강검진 등 각종 사용방법 안내',B4:'PC 유지보수 신청방법 및 이용 안내',B5:'각종 생활 팁 소개 (주변 맛집, 출퇴근 팁, 택배, 등기, 주차정산 등)',
+ C1:'입사자가 맡게 될 업무 설명 및 기대사항 공유',C2:'팀 회의 시 사용되는 툴 & 시스템 안내 (협업툴, 일정관리 툴 등)',C3:'보고 양식 및 문서 작성 팁 공유 (이메일, 보고서, 회의록 등)',C4:'팀원들이 자주 하는 실수 & 해결법 공유',C5:'사내 자료 찾는 법 안내 (공용폴더, 전자결재, 전자대장, 매뉴얼, 내규 등)',
+ D1:'직무별 유용한 연락처 및 담당자 안내',D2:'업무 루틴 & 생산성 팁 공유 (아침 일정 정리, 우선순위 설정 등)',D3:'개인 업무 현황 확인 및 고충 청취',D4:'개인 지식 및 노하우 공유',D5:'자주 묻는 질문(FAQ) 정리 및 인재문화팀 공유'};
+const EXCEL20_GROUP={A:'1주차 · 회사 및 조직 이해',B:'1주차 · 생활 적응력 향상',C:'2주차 · 업무 역량 강화',D:'2주차 · 업무 역량 강화(2)'};
+/* Day 1~10 — 오늘의 목표 · 핵심 활동명 · 이날 함께 안내할 생활·제도(세부 가이드, 체크 없음) */
+const DAYS={
+ 1:{t:'환영 및 회사 생활의 시작',goal:'회사 생활을 시작하는 데 필요한 기본 환경을 이해하고 버디와 친밀감을 형성해요'},
+ 2:{t:'조직문화 및 업무 방식 이해',goal:'우리 회사와 팀이 어떤 방식으로 일하는지 이해해요',extra:[{t:'명함 신청, 경조 신청, 법인인감·사용인감 사용, 자원예약 안내',s:'B1'}]},
+ 3:{t:'사내 제도 및 실무 환경 이해',goal:'기본적인 사내 제도와 업무 지원 서비스를 스스로 이용할 수 있어요',extra:[{t:'급여명세서(조인스페이) 확인 방법',s:'B2'},{t:'원천징수영수증 및 재직증명서 발급 절차',s:'B2'},{t:'복지몰 및 건강검진 이용 방법',s:'B3'},{t:'PC 유지보수 및 전산 지원 신청 방법',s:'B4'}]},
+ 4:{t:'협업 관계 형성 및 첫 실무 경험',goal:'주요 협업 관계를 이해하고 간단한 실무를 직접 경험해요',extra:[{t:'주변 식당 및 출퇴근 경로 소개',s:'B5'},{t:'택배·등기 발송, 주차정산 등 생활 팁 안내',s:'B5'}]},
+ 5:{t:'1주차 회고 및 개선 미션 준비',goal:'1주차 적응 상태를 점검하고 2주차에 진행할 개선 프로젝트를 준비해요'},
+ 6:{t:'실무 수행 및 업무 프로세스 관찰',goal:'실제 업무를 경험하며 업무의 흐름과 개선 가능성을 이해해요',extra:[{t:'사내 공용폴더, 전자결재, 전자대장, 내규 및 매뉴얼 검색 방법',s:'C5'}],ex:['사내 자료를 직접 검색하고 필요한 문서를 찾는 실습'],fresh:'관찰·준비 단계 — 따로 작성할 것은 없어요. 일하면서 시간이 많이 드는 일, 반복되는 일을 눈여겨봐 두세요.'},
+ 7:{t:'업무상 비효율 및 개선 포인트 발견',goal:'실제 업무에서 발생하는 불편함과 비효율을 발견하고 개선할 문제를 정의해요',extra:[{t:'팀원들이 자주 하는 실수 및 해결 방법 공유',s:'C4'}]},
+ 8:{t:'AI 활용 개선방안 설계',goal:'발견한 문제를 해결하기 위한 구체적인 방법과 결과물을 설계해요'},
+ 9:{t:'개선 결과물 제작 및 테스트',goal:'설계한 개선 아이디어를 실제 결과물로 만들고 활용 가능성을 검토해요'},
+ 10:{t:'개선 결과 공유 및 최종 회고',goal:'2주간의 업무 학습과 개선 경험을 정리하고 앞으로의 성장 방향을 설정해요'}
+};
+/* 미션별 가이드 — why 목적 · g 오늘 안내할 내용(s=엑셀 출처) · ex 활동 예시 · how/sample/buddy 직접 수행 미션 */
+const GUIDE={
+ d1a:{why:'첫날의 긴장을 풀고, 모르는 것을 편하게 물어볼 수 있는 관계를 만들어요',g:[{t:'커피를 마시며 서로의 경력, 관심사, 회사 이야기 나누기',s:'A1'}],ex:['신규입사자와 커피챗 진행']},
+ d1b:{why:'회사가 무엇을 하고, 누가 어떤 일을 하는지 큰 그림을 그려요',g:[{t:'회사의 주요 사업, 제품, 조직 및 부서별 역할 소개'},{t:'팀원 소개 및 간단한 인사',s:'A5'},{t:'복사기, 회의실, 탕비실, 화장실 등 주요 시설 안내',s:'A2'}],ex:['사내 시설 투어','조직도를 함께 보며 부서별 역할 설명']},
+ d1c:{why:'첫날부터 업무 도구 때문에 막히지 않도록 해요',g:[{t:'그룹웨어, ERP, 이메일, 스캔·팩스 사용법 안내',s:'A3'},{t:'PC 및 업무 계정 정상 작동 여부 확인'}],ex:['그룹웨어 로그인 및 기본 메뉴 실습']},
+ d2a:{why:'일하는 방식과 문화를 알면 실수가 줄고 적응이 빨라져요',g:[{t:'출퇴근, 근태, 복장, 호칭, 회의문화 안내',s:'A4'},{t:'팀 내 의사소통 및 업무 공유 방식 설명'}],ex:['팀에서 업무를 공유하는 실제 방식(회의·메신저 등)을 보여 주기']},
+ d2b:{why:'무엇을 기대받는지 알아야 우선순위를 정할 수 있어요',g:[{t:'담당 업무 범위 및 기대사항 공유',s:'C1'},{t:'성과 기준 — 무엇을 잘하면 되는지 함께 정리'}],ex:['맡게 될 업무 목록을 함께 적어 보기']},
+ d2c:{why:'일이 어디서 들어와 어디로 나가는지 알면 업무 전체가 보여요',g:[{t:'업무 프로세스를 Input → Process → Output으로 설명'},{t:'보고 및 결재 절차 기본 안내'}],ex:['업무가 어떤 경로로 요청되고 처리되는지 실제 사례로 설명','그룹웨어에서 자원예약 및 결재 메뉴 확인']},
+ d3a:{why:'실제 사례를 보면 업무 흐름이 훨씬 빨리 이해돼요',g:[{t:'현재 진행 중인 주요 업무 사례 공유'}],ex:['진행 중인 업무 1건을 처음부터 끝까지 따라가며 설명']},
+ d3b:{why:'회사 문서 스타일을 익히면 첫 보고가 편해져요',g:[{t:'이메일, 보고서, 회의록 작성 사례 안내',s:'C3'}],ex:['기존 보고서 샘플을 보며 작성 방식 설명']},
+ d4a:{why:'누구에게 무엇을 물어야 하는지 알면 혼자 헤매지 않아요',g:[{t:'자주 협업하는 부서 및 담당자 소개',s:'A5'},{t:'협업 요청 및 커뮤니케이션 방법 설명'},{t:'직무별 주요 연락처 및 문의처 공유',s:'D1'}],ex:['협업 부서에 함께 찾아가 인사하기','자주 연락하는 담당자 목록 공유']},
+ d4b:{why:'작은 실무라도 직접 해 보며 자신감을 얻어요',how:['버디가 골라 준 부담 없는 실무 1건을 직접 해 봐요','막히면 바로 버디에게 물어봐요','한 일과 결과 또는 배운 점을 짧게 적어요'],ex:['간단한 자료 정리','보고서 초안 작성','업무 시스템 실습','엑셀 데이터 정리','기존 업무 문서 검토'],sample:{work:'지난달 시험 의뢰 목록을 엑셀로 정리',learned:'의뢰 부서별 건수를 처음 파악했고, 의뢰서 양식이 부서마다 달라 정리에 시간이 걸린다는 걸 알았어요'},buddy:['신규입사자가 부담 없이 수행할 수 있는 실무 과제 1건 선정','수행 중 막힌 부분 코칭']},
+ d5a:{why:'1주를 돌아보고 부족했던 부분을 채워 2주차를 준비해요',g:[{t:'1주간 학습한 내용 및 업무 이해도 점검'},{t:'안내하지 못한 세부 활동 확인 및 보완'},{t:'회사 생활과 업무 적응 과정의 어려움 청취'},{t:'자주 발생한 질문 정리',s:'D5'},{t:'2주차에 개선해 볼 업무 영역 함께 탐색'},{t:'버디 1주차 면담 작성 · 신규입사자 주간 체크인 안내'}],ex:['캘린더에서 1주차 미완료 활동을 확인하고 보완 일정 잡기']},
+ d5b:{why:'2주차 개선 프로젝트의 출발점을 정해요. 거창하지 않아도 괜찮아요',how:['반복적이거나 시간이 많이 든다고 느낀 업무를 떠올려요','아직 문제를 못 찾았다면 관심 업무나 배우고 싶은 영역만 정해도 돼요','버디와 주제가 적절한지 짧게 이야기해요'],sample:{topic:'주간 실적 데이터 취합 업무 효율화',reason:'반복적으로 진행되는 엑셀 데이터 취합 업무를 보다 효율적으로 수행할 수 있는 방법을 찾아보고 싶습니다.'},buddy:['주제 선정이 어려우면 팀의 반복 업무 2~3개를 제안','주제의 범위가 2주 안에 해 볼 만한지 확인']},
+ d6a:{why:'직접 해 봐야 업무 흐름과 개선 포인트가 보여요',g:[{t:'담당 업무 범위 및 기대사항 재확인',s:'C1'},{t:'실제 업무 프로세스 관찰'},{t:'반복 업무, 수작업, 정보 검색 등 시간이 많이 드는 업무 탐색'}],ex:['실제 업무를 버디와 함께 수행하며 업무 단계 정리']},
+ d6b:{why:'선배의 일하는 방식을 빨리 가져다 쓰게 해요',g:[{t:'팀 회의에서 사용하는 협업툴 및 일정관리 도구 안내',s:'C2'},{t:'기존 팀원의 업무 루틴과 우선순위 설정 방법 공유',s:'D2'}],ex:['버디의 아침 일정 정리 방식 보여 주기']},
+ d7a:{why:'신입의 눈에만 보이는 작은 불편을 구체적인 문제로 적어요',how:['반복 입력·취합, 불필요한 절차, 중복 업무를 찾아봐요','정보 검색이나 자료 관리가 어려웠던 순간을 떠올려요','얼마나 자주, 시간이 얼마나 드는지 함께 적으면 좋아요'],sample:{problem:'각 부서의 실적을 매주 수기로 취합하고 있어 동일한 데이터를 반복 입력하게 돼요',why:'입력 오류가 생길 가능성이 있고, 매주 약 2시간이 들어요'},buddy:['개선 후보가 적절한지 함께 검토','민감한 업무·데이터라면 다른 주제를 권하기']},
+ d7b:{why:'실제 협업을 해 보며 요청하는 방법을 익혀요',g:[{t:'협업 부서에 실제 메일이나 메신저로 업무 요청'},{t:'보내기 전 요청 내용을 버디와 함께 점검'}],ex:['협업 부서 담당자에게 자료 요청 메일 보내기']},
+ d8a:{why:'문제를 풀 방법과 만들 결과물을 구체적으로 정해요',how:['기존 업무 방식과 문제 원인을 정리해요','회사에서 허용된 AI 도구로 아이디어를 찾아봐요 (AI 활용은 권장, 필수 아님)','엑셀·매뉴얼·웹 도구·체크리스트 중 결과물 형태를 정해요'],sample:{method:'부서별 데이터를 한 양식으로 받아 자동으로 합치는 엑셀을 만들어요',tool:'엑셀 함수 + 회사 승인 AI 도구',output:'자동 취합 엑셀 양식'},buddy:['실제 구현 가능성 검토','개선 효과와 필요한 검증 절차 논의']},
+ d8b:{why:'버디의 경험으로 개선안을 현실적으로 다듬어요',g:[{t:'버디와 실제 구현 가능성 검토'},{t:'개선 효과와 필요한 검증 절차 논의'},{t:'회사에서 허용된 AI 도구 활용 가능성 확인'}],ex:['"현실적으로 가능한가, 누구 승인이 필요한가"를 함께 점검']},
+ d9a:{why:'아이디어를 작게라도 실제 결과물로 만들어 봐요',how:['AI 또는 기존 업무 도구로 결과물을 만들어요','승인된 데이터 또는 가상 데이터로 테스트해요','기존 방식과 비교하고 정확성·사용 편의성을 확인해요','실제 적용이 어려우면 프로토타입이나 개선 제안서로 대체해도 돼요'],ex:['업무 자동화 엑셀','간단한 웹앱','반복 업무용 계산기','보고서 작성 템플릿','업무 매뉴얼','직무별 체크리스트','AI 프롬프트 템플릿','업무 프로세스 개선안'],sample:{made:'자동 취합 엑셀 양식 (가상 데이터 3개 부서분)',test:'지난달 실적을 가상 값으로 바꿔 넣어 기존 수기 결과와 비교 — 합계 일치',next:'부서별 입력 칸 이름을 통일해야 해요'},buddy:['결과물이 정확한지 함께 확인','운영 시스템에 바로 적용하지 않도록 안내']},
+ d9b:{why:'경험에서 나온 노하우로 실수를 줄여요',g:[{t:'버디의 개인 지식과 직무 노하우 공유',s:'D4'},{t:'자주 발생하는 실수와 예방 방법 안내',s:'C4'},{t:'피드백을 반영해 결과물을 보완하도록 지원'}],ex:['버디가 겪은 실수 사례와 체크포인트 공유']},
+ d10a:{why:'2주를 정리하고 앞으로의 성장 방향을 함께 그려요',g:[{t:'2주 동안 배운 내용과 업무 수행 경험 확인'},{t:'개인 업무 현황 점검 및 고충 청취',s:'D3'},{t:'업무 이해도와 필요한 추가 지원사항 확인'},{t:'자주 묻는 질문(FAQ) 정리 및 인재문화팀 공유',s:'D5'},{t:'버디와 신규입사자 상호 피드백'},{t:'앞으로의 학습 및 성장 방향 논의'},{t:'버디 2주차 면담 작성 · 신규입사자 최종 주간 체크인 안내'}],ex:['2주 캘린더를 함께 보며 가장 기억에 남는 순간 나누기']},
+ d10b:{why:'개선 경험을 정리해 팀과 나눠요. 완성도보다 경험 자체가 중요해요',how:['앞 단계에서 쓴 내용이 자동으로 채워져요 — 다듬기만 하면 돼요','실제로 확인된 효과와 예상 효과를 나눠 적어요','결과물 링크나 사내 저장 경로는 선택이에요','별도 PPT 발표자료는 필요 없어요'],sample:{effActual:'가상 데이터 테스트에서 취합 시간 20분 → 5분',effExpected:'실제 적용 시 주 2시간 → 30분 예상',learned:'작은 반복 업무도 정리하면 팀 전체 시간이 줄어든다는 걸 배웠어요'},buddy:['결과를 팀에 공유할 자리를 마련','상호 피드백']}
+};
+/* Fresh Eyes Project — 기존 직접 수행 미션 5개(Day 5·7·8·9·10)를 하나의 프로젝트로 연결. 저장은 기존 미션체크 행 그대로 */
+const FRESH=[{id:'d5b',step:'주제 선정'},{id:'d7a',step:'문제 발견'},{id:'d8a',step:'해결방안 설계'},{id:'d9a',step:'결과물 제작·테스트'},{id:'d10b',step:'개선 결과 공유'}];
+const FRESH_SLOGAN='새로운 시각, 더 나은 일하는 방식';
+const AI_SAFE=['회사에서 승인한 AI 도구와 데이터만 활용해요','외부 AI에 사내 기밀자료를 입력하지 않아요','개인정보, 거래처 정보, 연구자료 및 시험 데이터를 보호해요','승인되지 않은 시스템에 접근하거나 데이터를 바꾸지 않아요','테스트는 가상 데이터 또는 승인된 데이터로 해요','AI가 만든 결과는 사람이 직접 정확성과 오류를 확인해요','생산·연구·품질 및 GMP 관련 업무의 실제 적용은 공식 검토·승인 절차를 따라요','만든 결과물을 운영 시스템에 임의로 적용하지 않아요 — 프로토타입·검증·개선 제안만으로도 완료할 수 있어요'];
+const JOB_EX=[['연구개발',['실험 데이터 정리용 엑셀','기술자료 및 논문 요약 템플릿','연구 업무 체크리스트']],['생산',['반복 작업일지 작성 보조 양식','업무 인수인계 체크리스트','생산 현황 시각화 프로토타입']],['QA·QC',['문서 검색 가이드','시험 데이터 정리용 템플릿','업무 실수 예방 체크리스트']],['영업',['시장 및 경쟁사 조사 템플릿','거래처 문의 대응 초안','영업 현황 정리 도구']],['구매·SCM',['견적 비교 양식','재고관리 보조 도구','발주 및 입고 현황 정리']],['경영지원',['반복 보고서 작성 템플릿','업무 자동화 엑셀','간단한 업무용 웹앱','사내 FAQ 및 업무 매뉴얼']]];
+/* 주차별 역할 — 1주차: 회사에 적응 · 버디는 안내자 / 2주차: 회사에 기여 · 버디는 실무 코치 */
+const WEEK={1:{t:'Welcome & Connect',ko:'회사와 사람을 알아가는 시간',aim:'회사에 적응하는 시간',role:'안내자',rd:'회사·사람·제도를 안내하고 연결해 주세요',rv:'회사 생활 적응, 관계 형성, 시스템·제도 이해를 중심으로 적어 주세요'},
+ 2:{t:'Learn & Grow',ko:'직접 경험하고 개선하는 시간',aim:'회사에 기여하는 시간',role:'실무 코치',rd:'직접 해 보게 하고 피드백·검증을 도와주세요. Fresh Eyes Project는 입사자가 수행하고 버디는 주제 선정·피드백·검증을 지원해요',rv:'실무 경험, 업무 역량, 개선 프로젝트, 추가 지원이 필요한 점을 중심으로 적어 주세요'}};
+const fieldsOf=x=>{try{return x&&x.fields?JSON.parse(x.fields):{}}catch(e){return {}}};
 const CHECK5=[{k:'a1',t:'업무환경',q:'업무에 필요한 시스템과 환경이 준비되어 있다'},{k:'a2',t:'역할 이해',q:'내가 맡은 역할과 기대되는 업무를 이해하고 있다'},
   {k:'a3',t:'조직문화',q:'회사의 문화와 일하는 방식을 이해하고 있다'},{k:'a4',t:'관계 형성',q:'업무상 도움을 요청할 동료가 있다'},{k:'a5',t:'심리적 안정감',q:'모르는 것을 부담 없이 질문할 수 있다'}];
 /* 데일리 체크인: 오늘의 적응 상태 5단계 (표정 아이콘 + 텍스트) — 주간 체크인 5문항과 별도 지표 */
@@ -1087,9 +1243,9 @@ function journey(c,startStr){
 
 
 /* =====================================================================
-   UI v1.4 — PC 중심 화면 (신규입사자 '오늘 할 일 2가지' · 온보딩 캘린더 · 데일리 체크인) (사이드바 + 페이지 헤더 + 그리드 / 관리자 드로어·2분할)
+   UI v1.5 — PC 중심 화면 · Day 1~10 활동 가이드 · Fresh Eyes Project · (신규입사자 '오늘 할 일 2가지' · 온보딩 캘린더 · 데일리 체크인) (사이드바 + 페이지 헤더 + 그리드 / 관리자 드로어·2분할)
    ===================================================================== */
-const UI_VERSION='1.4';
+const UI_VERSION='1.5';
 function renderFatal(e){$('#app').innerHTML=`<div style="min-height:100vh;display:flex;align-items:center;justify-content:center"><div class="panel" style="max-width:420px;text-align:center">${ic('wifi-off','i22')}<div class="b" style="font-size:17px;margin:10px 0 6px">서버에 연결하지 못했어요</div><p class="sub sm" style="margin-bottom:18px">${esc(e.message)}</p><button class="btn" onclick="location.reload()">${ic('refresh-cw','i16')}다시 시도</button></div></div>`;icons()}
 
 /* ---------- 셸 ---------- */
@@ -1164,31 +1320,29 @@ function renderChooser(){
 /* ===== 공통 조각 ===== */
 /* 미션 행: 작성 주체가 본인이면 입력, 아니면 조회 전용 */
 function ownerChip(m){return m.type==='Action'?`<span class="owner n">${ic('user','i14')}입사자 작성</span>`:`<span class="owner b">${ic('users','i14')}버디 작성</span>`}
+/* 미션 행: 한 번 체크(버디) · 직접 수행은 '나의 미션'에서 작성 · 가이드는 펼쳐서 확인 */
 function missionRow(m,c,viewer){
-  const d=c.ck[m.id],mine=viewer&&ownerOf(m)===viewer&&c.phase!=='pre',x=A.data.checks.find(k=>k.missionId===m.id)||{};
+  const d=c.ck[m.id],mine=viewer&&ownerOf(m)===viewer&&c.phase!=='pre',x=A.data.checks.find(k=>k.missionId===m.id)||{},gk='m_'+m.id,open=isOpen(gk);
   const head=`<span class="meta"><span class="tag ${TYPE_CLS[m.type]}" title="${m.type}">${TYPE_KO[m.type]}</span>${ownerChip(m)}<span>${m.cat}</span>${d?`<span class="when">완료 ${md(d.date)}${d.by?' · '+esc(d.by):''}</span>`:''}</span>`;
-  if(!mine)return `<div class="mi ro ${d?'done':''}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span>${x.memo?`<span class="res">${esc(x.memo)}</span>`:''}</span></div>`;
-  if(m.type!=='Action')return `<div><button class="mi ${d?'done':''}" onclick="toggleM('${m.id}')" aria-pressed="${!!d}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span></span></button>${x.memo?`<div class="memo"><input class="inp" id="memo_${m.id}" value="${esc(x.memo)}" onkeydown="if(event.key==='Enter')this.blur()" onchange="memoM('${m.id}',this.value)"></div>`:''}</div>`;
-  const fi=FRESH.findIndex(s=>s.id===m.id);
-  if(fi>=0)return `<div class="mi act ${d?'done':''}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span>${x.memo?`<span class="res">${esc(x.memo)}</span>`:''}<span class="row" style="margin-top:8px"><button class="btn sm sec2" onclick="goFresh(${fi})">${ic('sparkles','i14')}Fresh Eyes ${fi+1}단계에서 ${d?'보기·수정':'작성하기'}</button></span></span></div>`;
-  return actionEditor(m,d,x,head);
+  const gb=`<button class="gbtn ${open?'on':''}" onclick="tg('${gk}')" aria-expanded="${open}">${ic('book-open','i14')}가이드${ic(open?'chevron-up':'chevron-down','i14')}</button>`;
+  let row;
+  if(m.type==='Action'){
+    const btn=viewer==='newbie'&&c.phase!=='pre'?`<span class="row" style="margin-top:8px"><button class="btn sm ${d?'ghost':'sec2'}" onclick="goMission('${m.id}')">${ic(d?'eye':'pencil-line','i14')}${d?'보기·수정':'작성하기'}</button></span>`:'';
+    row=`<div class="mi ${mine?'act':'ro'} ${d?'done':''}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span>${actSummary(x,m.id,true)}${btn}</span></div>`;
+  }else if(mine)row=`<button class="mi ${d?'done':''}" onclick="toggleM('${m.id}')" aria-pressed="${!!d}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span></span></button>`;
+  else row=`<div class="mi ro ${d?'done':''}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span>${x.memo?`<span class="res">${esc(x.memo)}</span>`:''}</span></div>`;
+  const memo=mine&&m.type!=='Action'&&(open||x.memo)?`<div class="memo"><label class="xs ter" for="memo_${m.id}">결과 메모 (필요할 때만)</label><input class="inp" id="memo_${m.id}" value="${esc(x.memo||'')}" placeholder="예: ERP 권한은 내일 IT팀에서 처리 예정" onkeydown="if(event.key==='Enter')this.blur()" onchange="memoM('${m.id}',this.value)"></div>`:'';
+  return `<div class="mrow">${row}${gb}${open?guideBody(m,viewer):''}${memo}</div>`;
 }
 /* Fresh Eyes 단계로 이동 (한 곳에서만 작성 → 중복 입력 없음) */
-function goFresh(i){A.v.fe=i;A.v.aedit=null;render();setTimeout(()=>{const el=document.querySelector('.fresh');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30)}
-/* 직접 수행(Action) 작성 — 입사자 */
-function actionEditor(m,d,x,head){
-  const f='act_'+m.id,dr=draft(f,{t:x.memo||''}),edit=!d||A.v.aedit===m.id;
-  return `<div class="mi act ${d?'done':''}"><span class="box">${d?ic('check'):''}</span><span class="t">${head}<span class="tt">${esc(m.txt)}</span>
-  ${edit?`<textarea class="inp" id="ai_${m.id}" rows="2" style="margin-top:8px" placeholder="수행 결과 한 줄 · ${ACTION_HINT[m.id]}" oninput="setDraft('${f}','t',this.value);const b=document.getElementById('ab_${m.id}');if(b)b.disabled=!this.value.trim()">${esc(dr.t||'')}</textarea>
-  <span class="row" style="margin-top:8px"><button class="btn sm" id="ab_${m.id}" ${String(dr.t||'').trim()?'':'disabled'} onclick="saveAction('${m.id}',true)">${ic('check','i14')}${d?'수정 저장':'완료하기'}</button>${d?`<button class="btn sm ghost" onclick="A.v.aedit=null;clearDraft('${f}');render()">취소</button>`:`<button class="btn sm ghost" ${String(dr.t||'').trim()?'':'disabled'} onclick="saveAction('${m.id}',false)">내용만 저장</button>`}<span class="xs ter" id="dmsg_${f}">${dr._dirty?'임시저장됨':''}</span></span>`
-  :`<span class="res">${esc(x.memo)}</span><span class="row" style="margin-top:6px;gap:12px"><button class="link" onclick="A.v.aedit='${m.id}';render()">${ic('pencil','i14')}수정</button><button class="link" style="color:var(--sub)" onclick="undoAction('${m.id}')">완료 취소</button></span>`}</span></div>`;
-}
-function saveAction(id,done){const f='act_'+id,t=String((A.v['dr_'+f]||{}).t||'').trim();if(!t)return toast('수행 결과를 한 줄 이상 적어 주세요','alert-triangle');
-  send('check',{missionId:id,done,memo:t},D=>{const x=D.checks.find(c=>c.missionId===id);if(x){x.memo=t;if(done){x.done='Y';x.date=x.date||todayStr()}}else D.checks.push({missionId:id,done:done?'Y':'',date:done?todayStr():'',memo:t,by:A.cur.pair.newbie.name})})
-  .then(ok=>{if(ok){clearDraft(f);A.v.aedit=null;toast(done?'완료했어요. 잘하셨어요!':'내용을 저장했어요')}})}
+function goFresh(i){goMission(FRESH[Math.max(0,Math.min(4,i))].id)}
+function saveAction(id,done){const f='act_'+id,dr=A.v['dr_'+f]||{},o={};(ACTION_FIELDS[id]||[]).forEach(([k])=>{if(String(dr[k]||'').trim())o[k]=String(dr[k]).trim()});
+  const cf=coreFields(id,o);if(done&&cf.miss.length)return toast(cf.miss[0]+'을(를) 적어 주세요','alert-triangle');if(!done&&!Object.keys(o).length)return toast('한 항목 이상 적어 주세요','alert-triangle');
+  const b=$('#ab_'+id);if(b){if(b.getAttribute('aria-busy'))return;b.setAttribute('aria-busy','true')}
+  send('check',{missionId:id,done,fields:o},D=>{const x=D.checks.find(c=>c.missionId===id),fj=JSON.stringify(cf.f);if(x){x.memo=cf.memo;x.fields=fj;if(done){x.done='Y';x.date=x.date||todayStr()}}else D.checks.push({missionId:id,done:done?'Y':'',date:done?todayStr():'',memo:cf.memo,fields:fj,by:A.cur.pair.newbie.name})})
+  .then(ok=>{if(ok){clearDraft(f);A.v.aedit=null;const fi=FRESH.findIndex(s=>s.id===id);toast(done?(fi===4?'Fresh Eyes Project를 마쳤어요. 정말 수고 많으셨어요!':'완료했어요. 잘하셨어요!'):'내용을 저장했어요');render()}else{const x=$('#ab_'+id);x&&x.removeAttribute('aria-busy')}})}
 function undoAction(id){send('check',{missionId:id,done:false},D=>{const x=D.checks.find(c=>c.missionId===id);if(x){x.done='';x.date=''}}).then(ok=>ok&&toast('완료를 취소했어요'))}
-const ACTION_HINT_={};
-function dayList(ms,c,viewer,start,hol){return [...new Set(ms.map(m=>m.day))].map(d=>`<div class="dayhead"><span class="${d===c.day?'today':''}">Day ${d}</span><span class="ter">${md(dayDateOf(start,d,hol))}${d===c.day?' · 오늘':''}</span></div><div class="list">${ms.filter(m=>m.day===d).map(m=>missionRow(m,c,viewer)).join('')}</div>`).join('')}
+function dayList(ms,c,viewer,start,hol){return [...new Set(ms.map(m=>m.day))].map(d=>`<div class="dayhead"><span class="${d===c.day?'today':''}">Day ${d}</span><span class="dt">${DAYS[d].t}</span><span class="ter">${md(dayDateOf(start,d,hol))}${d===c.day?' · 오늘':''}</span></div><div class="list">${ms.filter(m=>m.day===d).map(m=>missionRow(m,c,viewer)).join('')}</div>`).join('')}
 function meetTable(ms,del){return ms.length?`<table class="tbl"><thead><tr><th style="top:0">날짜</th><th style="top:0">형태</th><th style="top:0">시간</th><th style="top:0">메모</th>${del?'<th style="top:0"></th>':''}</tr></thead><tbody>${ms.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<tr><td class="num">${md(m.date)}</td><td>${esc(m.type||'데일리 미팅')}</td><td class="num">${m.min}분</td><td class="sub">${esc(m.memo)}</td>${del?`<td style="width:44px"><button class="iconbtn" title="삭제" onclick="delMeet('${m.id}')">${ic('trash-2','i16')}</button></td>`:''}</tr>`).join('')}</tbody></table>`:`<div class="empty">${ic('calendar-x')}<div>아직 미팅 기록이 없어요</div></div>`}
 
 /* ===== 버디 ===== */
@@ -1214,16 +1368,21 @@ function summaryBar(D,c,role){
 }
 function bHome(D,c,hol){
   const p=D.pair,T=c.T,sel=A.v.hd||Math.max(1,Math.min(c.day||1,10)),todays=MISSIONS.filter(m=>m.day===sel),metToday=D.meetings.filter(m=>m.date===T);
-  const mineT=todays.filter(m=>ownerOf(m)==='buddy'),theirs=todays.filter(m=>ownerOf(m)==='newbie');
+  const mineT=todays.filter(m=>ownerOf(m)==='buddy'),theirs=todays.filter(m=>ownerOf(m)==='newbie'),w=sel<=5?1:2,X=DAYS[sel];
+  const role=`<div class="wrole w${w}"><span class="wn">${w}주차</span><span><b>${WEEK[w].t} · 버디는 ${WEEK[w].role}</b><span class="sub"> — ${WEEK[w].rd}</span></span></div>`;
   let left=`<div class="panel"><div class="ph"><span class="tt">${c.phase==='pre'?'첫날 미리보기':sel===c.day?'오늘 내가 할 일':'Day '+sel+' 할 일'}</span><span class="meta">${md(dayDateOf(p.start,sel,hol))}</span><span class="sp"></span>${sel!==Math.max(1,Math.min(c.day||1,10))?`<button class="link" onclick="A.v.hd=null;render()">오늘로</button>`:''}</div>
-    <div class="daychips" style="margin:-6px 0 6px">${Array.from({length:10},(_,i)=>{const d=i+1,ms=MISSIONS.filter(m=>m.day===d),dn=ms.filter(m=>c.ck[m.id]).length;return `<button class="${d===sel?'on':''} ${dn===ms.length?'full':''} ${d===c.day?'today':''}" onclick="A.v.hd=${d};render()" title="${md(dayDateOf(p.start,d,hol))}">D${d}</button>`}).join('')}</div>
+    <div class="daychips" style="margin:-6px 0 10px">${Array.from({length:10},(_,i)=>{const d=i+1,ms=MISSIONS.filter(m=>m.day===d),dn=ms.filter(m=>c.ck[m.id]).length;return `<button class="${d===sel?'on':''} ${dn===ms.length?'full':''} ${d===c.day?'today':''}" onclick="A.v.hd=${d};render()" title="${md(dayDateOf(p.start,d,hol))} · ${DAYS[d].t}">D${d}</button>`}).join('')}</div>
     ${c.phase==='done'&&!A.v.hd?(c.complete?`<div class="empty">${ic('party-popper','i22')}<div class="b" style="color:var(--ink);margin-bottom:2px">필수 미션 19개를 모두 마쳤어요</div><div>입사 1년까지 편하게 물어볼 수 있는 선배가 되어 주세요.</div></div>`
       :`<div class="notice warn" style="margin-bottom:6px">${ic('alert-triangle')}<span>2주 기간이 끝났어요. 남은 필수 미션 ${c.reqTotal-c.reqDone}개 (버디 ${REQ.filter(m=>!c.ck[m.id]&&m.type!=='Action').length} · 입사자 ${REQ.filter(m=>!c.ck[m.id]&&m.type==='Action').length})</span></div><div class="list">${REQ.filter(m=>!c.ck[m.id]).map(m=>missionRow(m,c,'buddy')).join('')}</div>`)
-    :`<div class="list">${mineT.map(m=>missionRow(m,c,'buddy')).join('')||`<div class="sm ter" style="padding:10px 4px">버디가 작성할 미션이 없는 날이에요.</div>`}</div>
+    :`<div class="goal"><div class="l">Day ${sel} · ${esc(X.t)}</div><p>${esc(X.goal)}</p></div>
+      <div class="list">${mineT.map(m=>missionRow(m,c,'buddy')).join('')}</div>
+      <p class="xs ter" style="margin:4px 4px 0">미션을 누르면 한 번에 완료 체크돼요. 무엇을 안내할지는 <b>가이드</b>를 펼쳐 확인하세요.</p>
       ${c.phase==='pre'?`<div class="lock" style="margin-top:10px">${ic('calendar','i16')}입사일(${md(p.start)})부터 체크할 수 있어요</div>`:''}
-      ${theirs.length?`<div class="subhead">${ic('user','i14')}입사자가 직접 수행 · 조회만</div><div class="list">${theirs.map(m=>missionRow(m,c,'buddy')).join('')}</div>`:''}`}
+      ${X.extra?`<div class="gbox" style="margin-top:12px">${dayExtra(sel,'buddy')}</div>`:''}
+      ${theirs.length?`<div class="subhead">${ic('user','i14')}입사자가 직접 수행 · 조회와 코칭</div><div class="list">${theirs.map(m=>missionRow(m,c,'buddy')).join('')}</div>`:sel===6?`<div class="prev" style="margin-top:12px">${ic('eye','i14')}<span><b>Fresh Eyes · 관찰·준비</b> 입사자가 시간이 많이 드는 일·반복되는 일을 관찰하도록 도와주세요.</span></div>`:''}`}
     </div>`;
   if(c.phase!=='pre'&&c.overdueB.length&&c.phase==='active')left=`<div class="notice warn">${ic('alert-triangle')}<span>지난 버디 미션 ${c.overdueB.length}개 · ${c.overdueB.slice(0,3).map(m=>`Day${m.day} ${m.cat}`).join(', ')}${c.overdueB.length>3?' 외':''}</span><button class="link act" onclick="go('mission')">미션 보기</button></div>`+left;
+  left=role+left;
   left+=`<div class="panel"><div class="ph"><span class="tt">온보딩 여정</span><span class="meta">필수 ${c.reqDone}/${c.reqTotal}</span><span class="sp"></span><button class="link" onclick="go('cal')">${ic('calendar-days','i14')}캘린더로 보기</button></div>${journey(c,p.start)}</div>`;
   const mins=A.v.qm||60;
   let right=c.phase==='active'?`<div class="panel tight"><div class="ph"><span class="tt">오늘 미팅</span><span class="sp"></span>${metToday.length?`<span class="tag t-ok">${ic('check','i14')}${metToday.reduce((a,m)=>a+(+m.min||0),0)}분 기록됨</span>`:''}</div>
@@ -1232,9 +1391,11 @@ function bHome(D,c,hol){
     <input class="inp" id="qmMemo" placeholder="메모 (선택) · 예: ERP 실습" style="margin-top:10px" value="${esc(A.v.qmm||'')}" oninput="A.v.qmm=this.value" onkeydown="if(event.key==='Enter')quickMeet()">
     <button class="btn full" id="qmBtn" style="margin-top:10px" onclick="quickMeet()">${ic('plus','i16')}오늘 미팅 기록</button>`}</div>`:'';
   right+=buddyDaily(D,c);
+  const fd5=FRESH.filter(s=>c.ck[s.id]).length;
+  if(c.phase!=='pre')right+=`<div class="panel tight"><div class="ph"><span class="tt">Fresh Eyes Project</span><span class="meta num">${fd5}/5</span><span class="sp"></span><button class="link" onclick="go('mission')">자세히</button></div><div class="bar ${fd5===5?'ok':''}"><i style="width:${fd5*20}%"></i></div><p class="xs sub" style="margin-top:8px">입사자가 직접 수행해요. 버디는 주제 선정·피드백·검증을 도와주세요.</p></div>`;
   const nexts=[];
   if(c.phase==='pre')nexts.push(['calendar',`${md(dayDateOf(p.start,1,hol))} · Day 1 시작`,'커피챗으로 첫 만남을 열어 주세요']);
-  if(c.phase==='active'&&c.day<10){const nd=c.day+1;nexts.push(['calendar',`${md(dayDateOf(p.start,nd,hol))} · Day ${nd}`,MISSIONS.filter(m=>m.day===nd).map(m=>m.cat).join(' · ')])}
+  if(c.phase==='active'&&c.day<10){const nd=c.day+1;nexts.push(['calendar',`${md(dayDateOf(p.start,nd,hol))} · Day ${nd}`,DAYS[nd].t])}
   [1,2].forEach(w=>{const dd=w*5;if(c.phase!=='done'&&c.day<=dd&&!c.br[w])nexts.push(['notebook-pen',`${md(dayDateOf(p.start,dd,hol))} · ${w}주차 면담`,c.day===dd?'오늘 작성해 주세요':`Day ${dd}에 작성`])});
   if(nexts.length)right+=`<div class="panel tight"><div class="ph"><span class="tt">다음 일정</span><span class="meta">근무일 기준</span></div><div class="list">${nexts.slice(0,3).map(n=>`<div class="lrow"><span class="ic">${ic(n[0])}</span><span class="grow"><b class="sm">${n[1]}</b><div class="xs sub">${esc(n[2])}</div></span></div>`).join('')}</div></div>`;
   right+=`<div class="panel tight"><div class="ph"><span class="tt">주간 면담</span></div><div class="list">${[1,2].map(w=>{const b=c.br[w],ci=D.checkins.find(x=>String(x.week)===String(w));
@@ -1254,12 +1415,12 @@ function quickMeet(){const b=$('#qmBtn');if(b)b.setAttribute('aria-busy','true')
 function delMeet(id){openSheet(`<div class="b" style="font-size:17px;margin-bottom:6px">이 미팅 기록을 삭제할까요?</div><p class="sub sm" style="margin-bottom:20px">삭제하면 되돌릴 수 없어요.</p><div class="row"><button class="btn ghost grow" onclick="closeSheet()">취소</button><button class="btn danger grow" onclick="closeSheet();send('delMeeting',{id:'${id}'},D=>{D.meetings=D.meetings.filter(m=>m.id!=='${id}')}).then(ok=>ok&&toast('삭제했어요'))">삭제</button></div>`)}
 function bMission(D,c,hol){
   const p=D.pair,f=A.v.mf||(A.v.mf={date:todayStr(),min:60,type:'데일리 미팅',memo:''});
-  const wk=(w,t,dsc)=>{const ms=MISSIONS.filter(m=>Math.ceil(m.day/5)===w),rq=ms.filter(m=>m.type!=='Optional'),dn=rq.filter(m=>c.ck[m.id]).length;
-    return `<div class="panel"><div class="ph"><span class="tt">${w}주차 · ${t}</span><span class="sp"></span><span class="meta num">필수 ${dn}/${rq.length}</span></div><div class="sub xs" style="margin:-10px 0 4px">${dsc}</div><div class="bar ${dn===rq.length?'ok':''}" style="margin-bottom:6px"><i style="width:${dn/rq.length*100}%"></i></div>${dayList(ms,c,'buddy',p.start,hol)}</div>`};
+  const wk=(w)=>{const ms=MISSIONS.filter(m=>Math.ceil(m.day/5)===w),rq=ms.filter(m=>m.type!=='Optional'),dn=rq.filter(m=>c.ck[m.id]).length;
+    return `<div class="panel"><div class="ph"><span class="tt">${w}주차 · ${WEEK[w].t}</span><span class="sp"></span><span class="meta num">필수 ${dn}/${rq.length}</span></div><div class="sub xs" style="margin:-10px 0 4px">${WEEK[w].aim} · 버디는 <b>${WEEK[w].role}</b></div><div class="bar ${dn===rq.length?'ok':''}" style="margin-bottom:6px"><i style="width:${dn/rq.length*100}%"></i></div>${dayList(ms,c,'buddy',p.start,hol)}</div>`};
   return `<div class="stack">${holNote(p.start)}<div class="panel tight">${journey(c,p.start)}</div>
-  <div class="legend">${ic('info','i14')}<span><span class="tag t-core">필수 활동</span><span class="tag t-opt">선택 활동</span>은 버디가, <span class="tag t-action">직접 수행</span>은 입사자가 작성해요. 서로의 진행 상황은 함께 볼 수 있어요.</span></div>
-  ${c.phase==='pre'?`<div class="notice info">${ic('calendar')}입사일(${md(p.start)})부터 체크할 수 있어요. 미리 내용을 살펴 두세요.</div>`:''}
-  <div class="g-2">${wk(1,'연결','회사와 사람을 알아가는 주 · Welcome & Connect')}${wk(2,'성장','직접 해 보며 성장하는 주 · Learn & Grow')}</div>
+  <div class="legend">${ic('info','i14')}<span><span class="tag t-core">필수 활동</span><span class="tag t-opt">선택 활동</span>은 버디가 한 번에 체크, <span class="tag t-action">직접 수행</span>은 입사자가 작성해요. 각 미션의 <b>가이드</b>에 목적·안내할 내용·예시가 있어요 (세부 활동은 따로 체크하지 않아요).</span></div>
+  ${c.phase==='pre'?`<div class="notice info">${ic('calendar')}입사일(${md(p.start)})부터 체크할 수 있어요. 미리 가이드를 살펴 두세요.</div>`:''}
+  <div class="g-2">${wk(1)}${wk(2)}</div>
   ${freshPanel(D,c,hol,false,false)}
   <div class="panel"><div class="ph"><span class="tt">미팅 기록</span><span class="meta num">${c.mDays.length}일 · ${D.meetings.reduce((a,m)=>a+(+m.min||0),0)}분</span><span class="sp"></span><div class="daygrid" style="width:360px">${Array.from({length:10},(_,i)=>{const ds=dayDateOf(p.start,i+1,hol);return `<div class="${c.mDays.includes(ds)?'on':''} ${ds===c.T?'today':''}" title="Day ${i+1} · ${ds}">${i+1}</div>`}).join('')}</div></div>
   ${c.phase==='pre'?'':`<div class="mtform" style="margin-bottom:18px"><div class="field"><label for="mfd">날짜</label><input class="inp" type="date" id="mfd" value="${f.date}" max="${c.T}" onchange="A.v.mf.date=this.value"></div>
@@ -1274,13 +1435,15 @@ function addMeet(){const f=A.v.mf;if(!f.date)return toast('날짜를 선택해 �
 function bReview(D,c,hol){
   const w=A.v.rw||Math.max(1,c.week||1),f='rev'+w,saved=c.br[w]||{},dr=draft(f,{q1:saved.q1||'',q2:saved.q2||'',q3:saved.q3||'',faq:saved.faq||''});
   const sub=D.checkins.find(x=>String(x.week)===String(w)),other=c.br[w===1?2:1],dueD=dayDateOf(D.pair.start,w*5,hol);
+  const P1={1:['예: 첫날 커피챗에서 연구소 이야기를 나누며 금방 친해졌어요','예: 시스템 권한이 늦게 나와 실습이 밀렸어요 / 다음 주엔 실무를 더 맡겨 보고 싶어요'],2:['예: 첫 실무와 Fresh Eyes 프로젝트를 스스로 끝까지 해냈어요','예: 데이터 접근 권한이 없어 가상 데이터로만 테스트했어요 / 장비 교육 추가 지원 필요']}[w];
   const fld=(k,l,ph,opt,rows)=>`<div class="field"><label for="rv_${k}">${l}${opt?' <span class="opt">(선택)</span>':''}</label><textarea class="inp" id="rv_${k}" rows="${rows||3}" placeholder="${ph}" oninput="setDraft('${f}','${k}',this.value)">${esc(dr[k]||'')}</textarea></div>`;
   return `<div class="g-main"><div class="panel"><div class="ph"><div class="seg">${[1,2].map(x=>`<button class="${x===w?'on':''}" onclick="A.v.rw=${x};render()">${x}주차 ${c.br[x]?'✓':''}</button>`).join('')}</div><span class="sp"></span><span class="xs ter" id="dmsg_${f}">${dr._dirty?'임시저장됨':saved.ts?'마지막 저장 '+saved.ts:''}</span></div>
+  <div class="wrole w${w}" style="margin-bottom:16px"><span class="wn">${w}주차</span><span><b>${WEEK[w].t} 면담</b><span class="sub"> — ${WEEK[w].rv}</span></span></div>
   ${dr._restored&&dr._dirty?`<div class="notice info" style="margin-bottom:14px">${ic('history')}작성 중이던 내용을 불러왔어요.</div>`:''}
-  ${fld('q1','기억에 남았던 것','예: 첫날 커피챗에서 연구소 이야기를 나눈 것',0,3)}${fld('q2','아쉬웠던 것 / 기대하는 것','예: 시스템 권한이 늦게 나와 실습이 밀렸어요',1,3)}
-  <div class="formgrid">${fld('q3','기타 의견','',1,3)}${fld('faq','입사자가 자주 물어본 질문','한 줄에 하나씩',1,3)}</div>
+  ${fld('q1','1. 기억에 남았던 것',P1[0],0,3)}${fld('q2','2. 아쉬웠던 것 / 기대하는 것',P1[1],1,3)}
+  <div class="formgrid">${fld('q3','3. 기타 의견','',1,3)}${fld('faq','입사자가 자주 물어본 질문 (FAQ)','한 줄에 하나씩',1,3)}</div>
   <div class="row"><span class="grow xs ter">FAQ는 인재문화팀이 온보딩 자료로 모아요</span><button class="btn lg" id="rvBtn" onclick="saveRev(${w})">${saved.ts?'수정 저장':'저장하기'}</button></div></div>
-  <div class="stack sticky"><div class="panel tight"><div class="ph"><span class="tt">작성 가이드</span></div><ul class="sm sub" style="padding-left:18px;line-height:1.9"><li>한 주를 돌아보며 <b>사실 위주로 짧게</b></li><li>${md(dueD)}(Day ${w*5}, 근무일 기준) 작성을 권장해요</li><li>작성 중 내용은 이 PC에 임시저장돼요</li></ul></div>
+  <div class="stack sticky"><div class="panel tight"><div class="ph"><span class="tt">작성 가이드</span></div><ul class="sm sub" style="padding-left:18px;line-height:1.9"><li>${w===1?'<b>회사 생활 적응 · 관계 형성 · 시스템·제도 이해</b> 중심':'<b>실무 경험 · 업무 역량 · 개선 프로젝트 · 추가 지원 필요사항</b> 중심'}</li><li>한 주를 돌아보며 <b>사실 위주로 짧게</b></li><li>${md(dueD)}(Day ${w*5}, 근무일 기준) 작성을 권장해요</li><li>입사자의 체크인 내용을 대신 쓰거나 추측해 적지 않아요</li></ul></div>
   <div class="panel tight"><div class="ph"><span class="tt">입사자 체크인</span>${ic('lock','i14')}</div><span class="tag ${sub?'t-ok':'t-gray'}">${w}주차 ${sub?'제출됨':'미제출'}</span><p class="xs sub" style="margin-top:8px">솔직한 응답을 위해 내용은 인재문화팀만 봐요.</p></div>
   ${other?`<div class="panel tight"><div class="ph"><span class="tt">${w===1?2:1}주차 기록</span></div><p class="sm">${esc(other.q1)}</p>${other.q2?`<p class="sm sub" style="margin-top:4px">아쉬움·기대: ${esc(other.q2)}</p>`:''}</div>`:''}</div></div>`;
 }
@@ -1337,13 +1500,24 @@ function nHome(D,c,hol){
     <div class="row" style="margin-top:12px"><button class="btn sec2 grow" onclick="go('ask')">${ic('message-circle-question','i16')}문의</button><button class="btn ghost grow" onclick="go('cal')">${ic('calendar-days','i16')}전체 캘린더</button></div></div>`;
   return `<div class="stack">${holNote(p.start)}${hero}<div class="todo">${head}${steps}</div><div class="g-3">${bt}${nextP}${ask}</div></div>`;
 }
+/* 나의 미션: 첫 실무 경험과 Fresh Eyes Project를 구분, 오른쪽에서 작성 */
 function nJourney(D,c,hol){
-  const p=D.pair;const wk=(w,t,d)=>{const ms=MISSIONS.filter(m=>Math.ceil(m.day/5)===w),rq=ms.filter(m=>m.type!=='Optional'),dn=rq.filter(m=>c.ck[m.id]).length;
-    return `<div class="panel"><div class="eyebrow">${w}주차</div><div class="row" style="margin:2px 0 2px"><span class="b grow" style="font-size:17px">${t}</span><span class="ter sm num">필수 ${dn}/${rq.length}</span></div><div class="sub sm" style="margin-bottom:6px">${d}</div>${dayList(ms,c,'newbie',p.start,hol)}</div>`};
+  const p=D.pair,acts=MISSIONS.filter(m=>m.type==='Action');
+  if(!A.v.am||!acts.some(m=>m.id===A.v.am)){const t=acts.find(m=>m.day===c.todayDay);A.v.am=t?t.id:(acts.find(m=>!c.ck[m.id]&&m.day<=Math.max(c.day||0,4))||acts.find(m=>!c.ck[m.id])||acts[0]).id}
+  const sel=A.v.am,d4=D.checks.find(k=>k.missionId==='d4b'),x4=c.ck.d4b;
+  const first=`<div class="panel tight ${sel==='d4b'?'selp':''}"><div class="ph"><div><div class="eyebrow">Day 4 · ${md(dayDateOf(p.start,4,hol))} · 별도 미션</div><span class="tt" style="font-size:17px">나의 첫 번째 실무 경험</span></div><span class="sp"></span>${x4?'<span class="tag t-ok">완료</span>':d4&&d4.memo?'<span class="tag t-gray">작성 중</span>':''}${c.phase!=='pre'?`<button class="btn sm ${sel==='d4b'?'':'ghost'}" onclick="A.v.am='d4b';A.v.aedit=null;render()">${x4||(d4&&d4.memo)?'보기':'작성'}</button>`:''}</div>
+    ${d4&&d4.memo?`<div class="sm sub">${esc(actFirst(d4,'d4b'))}</div>`:`<p class="sm sub">${esc(GUIDE.d4b.why)}</p>`}</div>`;
+  const wk=(w)=>{const ms=MISSIONS.filter(m=>Math.ceil(m.day/5)===w),rq=ms.filter(m=>m.type!=='Optional'),dn=rq.filter(m=>c.ck[m.id]).length;
+    return `<div class="panel"><div class="eyebrow">${w}주차 · ${WEEK[w].t}</div><div class="row" style="margin:2px 0 2px"><span class="b grow" style="font-size:17px">${WEEK[w].ko}</span><span class="ter sm num">필수 ${dn}/${rq.length}</span></div><div class="sub sm" style="margin-bottom:6px">${WEEK[w].aim}</div>${dayList(ms,c,'newbie',p.start,hol)}</div>`};
+  const aiK='j_ai',exK='j_ex';
+  const tips=`<div class="panel tight"><button class="gbtn inline ${isOpen(exK)?'on':''}" onclick="tg('${exK}')">${ic('lightbulb','i14')}직무별 개선 프로젝트 예시${ic(isOpen(exK)?'chevron-up':'chevron-down','i14')}</button>
+    ${isOpen(exK)?`<div class="jobex">${JOB_EX.map(([j,l])=>`<div><b class="sm">${j}</b><div class="chips2">${l.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')}</div><p class="xs ter" style="margin-top:10px">참고용 예시예요. 거창한 결과물보다 실제 업무에 쓸 수 있는 작은 개선을 권장해요.</p>`:''}
+    <div class="divider" style="margin:10px 0"></div><button class="gbtn inline ${isOpen(aiK)?'on':''}" onclick="tg('${aiK}')">${ic('shield-check','i14')}AI 활용 및 보안 가이드${ic(isOpen(aiK)?'chevron-up':'chevron-down','i14')}</button>
+    ${isOpen(aiK)?`<ul class="aisafe">${AI_SAFE.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="xs ter">AI를 처음 써 봐도 괜찮아요. AI 활용은 권장 사항이고 필수 평가 항목이 아니에요.</p>`:''}</div>`;
   return `<div class="stack">${holNote(p.start)}<div class="panel tight">${journey(c,p.start)}</div>
-  <div class="legend">${ic('info','i14')}<span><span class="tag t-action">직접 수행</span>은 내가 결과를 적고 완료해요. <span class="tag t-core">필수 활동</span><span class="tag t-opt">선택 활동</span>은 버디가 체크하고, 나는 진행 상황을 볼 수 있어요.</span></div>
-  ${freshPanel(D,c,hol,true,false)}
-  <div class="g-2">${wk(1,'연결','회사와 사람을 알아가는 주 · Welcome & Connect')}${wk(2,'성장','직접 해 보며 성장하는 주 · Learn & Grow')}</div></div>`;
+  <div class="g-main"><div class="stack">${first}${freshPanel(D,c,hol,true,false)}${tips}</div><div class="stack sticky">${actEditor(D,c,hol,sel)}</div></div>
+  <div class="legend">${ic('info','i14')}<span><span class="tag t-action">직접 수행</span>은 내가 작성해요. <span class="tag t-core">필수 활동</span><span class="tag t-opt">선택 활동</span>은 버디가 체크하고, 나는 진행 상황과 가이드를 볼 수 있어요.</span></div>
+  <div class="g-2">${wk(1)}${wk(2)}</div></div>`;
 }
 /* 주간 체크인: 5개 정량 문항 중심 + 주간 의견(선택). 서술형은 데일리 체크인 기록을 날짜별로 보여 줌(재작성 없음) */
 function nCheckin(D,c,hol){
@@ -1389,24 +1563,24 @@ function holNote(start){const hol=HOL(),end=dayDateOf(start,10,hol),pend=HOL_PEN
   return pend.length?`<div class="notice info">${ic('calendar-clock')}<span>일정은 회사 근무일 기준이에요. ${pend.slice(0,2).map(h=>md(h.date)+' '+esc(h.name)).join(', ')}${pend.length>2?' 외':''}의 휴무 여부가 아직 확정되지 않아 일정이 하루씩 밀릴 수 있어요.</span></div>`:''}
 
 /* Fresh Eyes Project — 기존 직접 수행 미션 5개(d5b·d7a·d8a·d9a·d10b)를 프로젝트로 묶어 표시 */
+/* Fresh Eyes Project 타임라인 — 버디·관리자는 조회(입사자 작성 결과), 입사자는 '나의 미션'에서 선택 후 오른쪽에서 작성 */
 function freshPanel(D,c,hol,editable,compact){
-  const p=D.pair,done=FRESH.filter(s=>c.ck[s.id]).length,cur=FRESH.findIndex(s=>!c.ck[s.id]);
-  const open=A.v.fe!=null?A.v.fe:(cur<0?-1:cur);
-  return `<div class="panel fresh"><div class="ph"><span class="tt">Fresh Eyes Project</span><span class="tag t-action">직접 수행</span><span class="sp"></span><span class="meta num">${done} / 5 단계</span></div>
-  <p class="sub sm" style="margin:-8px 0 16px">신입의 눈으로 업무 하나를 골라 문제를 찾고, 개선하고, 공유하는 2주 프로젝트예요.${editable?'':' 작성은 입사자가 해요.'}</p>
-  <div class="fsteps">${FRESH.map((s,i)=>{const d=c.ck[s.id],m=MISSIONS.find(x=>x.id===s.id),day=m.day;return `<button class="fs ${d?'done':i===cur?'cur':''} ${i===open?'open':''}" onclick="A.v.fe=${i===open?-1:i};render()"><span class="n">${d?ic('check','i14'):i+1}</span><span class="st">${s.step}</span><span class="dd">Day ${day} · ${md(dayDateOf(p.start,day,hol))}</span></button>`}).join('')}</div>
-  ${compact?'':`<div class="fbody">${FRESH.map((s,i)=>{const d=c.ck[s.id],x=D.checks.find(k=>k.missionId===s.id)||{},m=MISSIONS.find(k=>k.id===s.id);
-    if(i!==open&&!(x.memo&&!compact))return '';
-    const head=`<div class="row" style="margin-bottom:6px"><b>${i+1}. ${s.step}</b><span class="xs ter">Day ${m.day}</span><span class="sp" style="flex:1"></span>${d?`<span class="tag t-ok">완료 ${md(d.date)}</span>`:x.memo?'<span class="tag t-gray">작성 중</span>':''}</div>`;
-    if(i===open&&editable&&c.phase!=='pre'&&(!d||A.v.aedit===s.id)){const f='act_'+s.id,dr=draft(f,{t:x.memo||''});
-      return `<div class="fitem open">${head}<p class="sm sub" style="margin-bottom:8px">${s.q}</p><textarea class="inp" id="ai_${s.id}" rows="3" placeholder="${esc(s.ph)}" oninput="setDraft('${f}','t',this.value);document.getElementById('ab_${s.id}').disabled=!this.value.trim()">${esc(dr.t||'')}</textarea>
-      ${s.note?`<div class="lock" style="margin-top:8px">${ic('shield-check','i16')}<span>${s.note}</span></div>`:''}
-      <div class="row" style="margin-top:10px"><button class="btn" id="ab_${s.id}" ${String(dr.t||'').trim()?'':'disabled'} onclick="saveAction('${s.id}',true)">${ic('check','i16')}${d?'수정 저장':'이 단계 완료'}</button>${d?`<button class="btn ghost" onclick="A.v.aedit=null;render()">취소</button>`:`<button class="btn ghost" onclick="saveAction('${s.id}',false)">내용만 저장</button>`}<span class="xs ter" id="dmsg_${f}">${dr._dirty?'임시저장됨':''}</span></div></div>`}
-    return x.memo?`<div class="fitem ${i===open?'open':''}">${head}<div class="sm" style="white-space:pre-wrap">${esc(x.memo)}</div>${editable&&c.phase!=='pre'&&i===open?`<div class="row" style="margin-top:8px;gap:12px"><button class="link" onclick="A.v.aedit='${s.id}';render()">${ic('pencil','i14')}수정</button>${d?`<button class="link" style="color:var(--sub)" onclick="undoAction('${s.id}')">완료 취소</button>`:''}</div>`:''}</div>`
-      :`<div class="fitem open">${head}<div class="sm ter">${editable?(c.phase==='pre'?'입사 후 Day 5부터 작성해요.':'아직 작성 전이에요.'):'입사자가 아직 작성하지 않았어요.'}</div></div>`}).join('')}</div>`}
-  </div>`;
+  const p=D.pair,done=FRESH.filter(s=>c.ck[s.id]).length,sel=A.v.am,role=editable?'newbie':A.cur&&A.cur.role==='buddy'?'buddy':'admin';
+  const x5=D.checks.find(k=>k.missionId==='d5b'),topic=x5?actFirst(x5,'d5b'):'';
+  const x10f=fieldsOf(D.checks.find(k=>k.missionId==='d10b'));
+  const step=(s,i)=>{const d=c.ck[s.id],x=D.checks.find(k=>k.missionId===s.id),m=MISSIONS.find(k=>k.id===s.id),has=x&&x.memo,G=GUIDE[s.id];
+    const st=d?'done':has?'wip':'';
+    return `<div class="tl ${st} ${editable&&sel===s.id?'sel':''}"><span class="dotn">${d?ic('check','i14'):i+1}</span><div class="tlb"><div class="row"><b>${s.step}</b><span class="xs ter">Day ${m.day} · ${md(dayDateOf(p.start,m.day,hol))}</span><span class="sp" style="flex:1"></span>${d?`<span class="tag t-ok">완료</span>`:has?'<span class="tag t-gray">작성 중</span>':''}${editable&&c.phase!=='pre'?`<button class="btn sm ${sel===s.id?'':'ghost'}" onclick="A.v.am='${s.id}';A.v.aedit=null;render()">${d||has?'보기':'작성'}</button>`:''}</div>
+      ${has&&!editable?actSummary(x,s.id):has?`<div class="sm sub" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(actFirst(x,s.id))}</div>`:`<div class="xs ter" style="margin-top:2px">${esc(G.why)}</div>`}
+      ${role==='buddy'&&!d?`<div class="bsup">${ic('users','i14')}버디 지원: ${esc(G.buddy.join(' · '))}</div>`:''}</div></div>${i===0?`<div class="tl obs"><span class="dotn">${ic('eye','i14')}</span><div class="tlb"><b class="sm">Day 6 · 관찰·준비</b><div class="xs ter">${esc(DAYS[6].fresh)}</div></div></div>`:''}`};
+  const d4=D.checks.find(k=>k.missionId==='d4b');
+  return `<div class="panel fresh"><div class="ph"><div><div class="eyebrow" style="color:#8A5A1F">${ic('sparkles','i14')} ${FRESH_SLOGAN}</div><span class="tt" style="font-size:18px">Fresh Eyes Project</span></div><span class="sp"></span><div style="text-align:right"><div class="meta num">${done} / 5 단계</div><div class="bar ${done===5?'ok':''}" style="width:140px;margin-top:6px"><i style="width:${done*20}%"></i></div></div></div>
+  <p class="sub sm" style="margin:-6px 0 14px">신입의 눈으로 업무 속 작은 불편을 찾아 AI 등으로 개선 결과물을 만들어 보는 프로젝트예요. <b>결과물의 완성도보다 개선해 본 경험이 중요해요.</b>${editable?'':' 작성은 입사자가 해요.'}</p>
+  ${topic&&!editable?`<div class="ftopic">${ic('flag','i14')}<span><b>주제</b> ${esc(topic)}</span></div>`:''}
+  ${!editable&&x10f.topic?`<div class="fresult"><div class="row" style="margin-bottom:8px"><b>${ic('trophy','i16')} 프로젝트 결과</b><span class="sp" style="flex:1"></span>${c.ck.d10b?'<span class="tag t-ok">공유 완료</span>':'<span class="tag t-gray">작성 중</span>'}</div><dl class="fres">${[['ai','개선 방법 및 AI 활용',1],['final','최종 결과물'],['link','결과물 링크·경로'],['effActual','실제 효과 (확인된 것)'],['effExpected','기대효과 (예상)'],['learned','배운 점',1]].filter(([k])=>x10f[k]).map(([k,l,w])=>`<div class="${w?'wide':''} ${k==='effActual'?'eff a':k==='effExpected'?'eff e':''}"><dt>${l}</dt><dd>${k==='link'?linkHtml(x10f[k]):esc(x10f[k])}</dd></div>`).join('')}</dl></div>`:''}
+  <div class="tline">${FRESH.map(step).join('')}</div>
+  ${!editable&&!compact?`<div class="divider"></div><div class="row"><b class="sm">첫 실무 경험 (Day 4 · 별도 미션)</b><span class="sp" style="flex:1"></span>${c.ck.d4b?'<span class="tag t-ok">완료</span>':d4&&d4.memo?'<span class="tag t-gray">작성 중</span>':'<span class="tag t-gray">작성 전</span>'}</div>${d4&&d4.memo?actSummary(d4,'d4b'):''}`:''}</div>`;
 }
-
 /* 버디: 입사자 데일리 체크인은 '제출 여부'만 (서버에서 내용 필터링) */
 function buddyDaily(D,c){
   if(c.phase==='pre')return '';
@@ -1425,27 +1599,24 @@ function dailyStrip(c,onclick){
 const tagSt=st=>st==='해결 완료'?'t-ok':st==='확인 중'?'t-pri':'t-gray';
 
 function stepMission(D,c,hol,todayAct){
-  const p=D.pair,hd=(st,tagH)=>`<div class="sh"><span class="no">STEP 01</span><span class="tt">오늘의 미션</span><span class="tag t-action">직접 수행</span><span class="sp"></span>${tagH||''}</div>`;
+  const p=D.pair,hd=(tagH)=>`<div class="sh"><span class="no">STEP 01</span><span class="tt">오늘의 미션</span><span class="tag t-action">직접 수행</span><span class="sp"></span>${tagH||''}</div>`;
   const overdue=c.phase!=='pre'?MISSIONS.filter(m=>m.type==='Action'&&m.day<(c.todayDay||c.day+1)&&m.day<=10&&!c.ck[m.id]):[];
-  const od=overdue.length?`<button class="link" style="margin-top:12px" onclick="go('journey')">${ic('history','i14')}지난 직접 수행 미션 ${overdue.length}개도 나의 미션에서 작성할 수 있어요</button>`:'';
-  if(c.phase==='pre')return `<div class="step off">${hd()}<p class="sm sub">입사 후 Day 4부터 업무를 직접 해 보고 결과를 한 줄 남겨요. 첫 주는 버디와 회사·사람을 알아가는 데 집중하면 돼요.</p></div>`;
+  const od=overdue.length?`<button class="link" style="margin-top:12px" onclick="goMission('${overdue[0].id}')">${ic('history','i14')}지난 직접 수행 미션 ${overdue.length}개도 나의 미션에서 작성할 수 있어요</button>`:'';
+  if(c.phase==='pre')return `<div class="step off">${hd()}<p class="sm sub">Day 4에 첫 실무 경험을, Day 5부터는 Fresh Eyes Project를 직접 해 봐요. 첫 주는 버디와 회사·사람을 알아가는 데 집중하면 돼요.</p></div>`;
   if(!todayAct.length){
     const na=MISSIONS.find(m=>m.type==='Action'&&m.day>(c.todayDay||c.day)&&!c.ck[m.id]);
-    return `<div class="step none">${hd()}<div class="nomis">${ic('coffee','i22')}<div><b>오늘 직접 수행할 미션은 없어요</b><p class="sm sub">${c.phase==='done'?(c.complete?'직접 수행 미션 6개를 모두 마쳤어요.':'2주 일정이 끝났어요.'):na?`다음 미션은 <b>${md(dayDateOf(p.start,na.day,hol))} Day ${na.day} · ${na.cat}</b>이에요.`:'남은 직접 수행 미션이 없어요.'}</p></div></div>${od}</div>`;
+    const obs=c.todayDay===6?`<div class="prev" style="margin-top:10px">${ic('eye','i14')}<span><b>Fresh Eyes · 관찰·준비</b> ${esc(DAYS[6].fresh)}</span></div>`:'';
+    return `<div class="step none">${hd()}<div class="nomis">${ic('coffee','i22')}<div><b>오늘 직접 수행할 미션은 없어요</b><p class="sm sub">${c.phase==='done'?(c.complete?'직접 수행 미션 6개를 모두 마쳤어요.':'2주 일정이 끝났어요.'):na?`다음 미션은 <b>${md(dayDateOf(p.start,na.day,hol))} Day ${na.day} · ${na.cat}</b>이에요.`:'남은 직접 수행 미션이 없어요.'}</p></div></div>${obs}${od}</div>`;
   }
-  const m=todayAct[0],d=c.ck[m.id],x=D.checks.find(k=>k.missionId===m.id)||{},fi=FRESH.findIndex(s=>s.id===m.id),fs=fi>=0?FRESH[fi]:null;
+  const m=todayAct[0],d=c.ck[m.id],x=D.checks.find(k=>k.missionId===m.id)||{},fi=FRESH.findIndex(s=>s.id===m.id),G=GUIDE[m.id],gk='h_'+m.id;
   const prev=fi>0?D.checks.find(k=>k.missionId===FRESH[fi-1].id):null;
-  const f='act_'+m.id,dr=draft(f,{t:x.memo||''}),edit=!d||A.v.aedit===m.id;
-  return `<div class="step ${d?'ok':'go'}">${hd(0,d?`<span class="tag t-ok">${ic('check','i14')}완료</span>`:`<span class="tag t-warn">할 일</span>`)}
-    <div class="mt">${fs?`<span class="xs" style="color:#8A5A1F;font-weight:700">Fresh Eyes ${fi+1}단계 · ${fs.step}</span>`:`<span class="xs" style="color:#8A5A1F;font-weight:700">${m.cat}</span>`}<div class="b" style="font-size:15.5px">${esc(m.txt)}</div></div>
-    ${prev&&prev.memo?`<div class="prev">${ic('corner-down-right','i14')}<span><b>이전 단계 · ${FRESH[fi-1].step}</b> ${esc(prev.memo)}</span></div>`:''}
-    ${edit?`<textarea class="inp" id="ai_${m.id}" rows="2" placeholder="${esc(fs?fs.ph:'수행 결과 한 줄 · '+ACTION_HINT[m.id])}" oninput="setDraft('${f}','t',this.value);const b=document.getElementById('ab_${m.id}');if(b)b.disabled=!this.value.trim()">${esc(dr.t||'')}</textarea>
-      ${fs&&fs.note?`<div class="xs ter" style="margin-top:6px">${ic('shield-check','i14')} ${fs.note}</div>`:''}
-      <div class="row" style="margin-top:10px"><button class="btn" id="ab_${m.id}" ${String(dr.t||'').trim()?'':'disabled'} onclick="saveAction('${m.id}',true)">${ic('check','i16')}${d?'수정 저장':'완료하기'}</button>${d?`<button class="btn ghost" onclick="A.v.aedit=null;clearDraft('${f}');render()">취소</button>`:''}<span class="xs ter grow" id="dmsg_${f}">${dr._dirty?'임시저장됨':fs?fs.q:''}</span></div>`
-    :`<div class="res">${esc(x.memo)}</div><div class="row" style="margin-top:8px;gap:14px"><button class="link" onclick="A.v.aedit='${m.id}';render()">${ic('pencil','i14')}수정</button>${fs?`<button class="link" style="color:var(--sub)" onclick="A.v.fe=${fi};go('journey')">Fresh Eyes 전체 보기</button>`:''}</div>`}
-    ${od}</div>`;
+  return `<div class="step ${d?'ok':'go'}">${hd(d?`<span class="tag t-ok">${ic('check','i14')}완료</span>`:`<span class="tag t-warn">할 일</span>`)}
+    <div class="mt"><span class="xs" style="color:#8A5A1F;font-weight:700">${fi>=0?`Fresh Eyes ${fi+1}단계 · ${FRESH[fi].step}`:'나의 첫 번째 실무 경험'}</span><div class="b" style="font-size:15.5px">${esc(m.txt.replace(/^Fresh Eyes — /,''))}</div></div>
+    ${prev&&prev.memo?`<div class="prev">${ic('corner-down-right','i14')}<span><b>이전 단계 · ${FRESH[fi-1].step}</b> ${esc(actFirst(prev,FRESH[fi-1].id))}</span></div>`:''}
+    ${d?`<div class="res">${esc(actFirst(x,m.id))}</div>`:`<div class="xs sub" style="margin-bottom:4px">${esc(G.why)}</div>`}
+    <div class="row" style="margin-top:12px;gap:12px"><button class="btn ${d?'ghost':''}" id="stepBtn" onclick="goMission('${m.id}')">${ic(d?'eye':'pencil-line','i16')}${d?'보기·수정':'작성하기'}</button><button class="gbtn inline ${isOpen(gk)?'on':''}" onclick="tg('${gk}')">${ic('book-open','i14')}수행 방법·예시${ic(isOpen(gk)?'chevron-up':'chevron-down','i14')}</button></div>
+    ${isOpen(gk)?guideBody(m,'newbie'):''}${od}</div>`;
 }
-
 function stepCheckin(D,c,hol){
   const T=c.T,x=c.dl[T],hd=tagH=>`<div class="sh"><span class="no">STEP 02</span><span class="tt">데일리 체크인</span><span class="sp"></span>${tagH||''}</div>`;
   const missed=c.dPast.filter(d=>!c.dl[d]);
@@ -1535,17 +1706,18 @@ function calSel(d){A.v.cs=d;render()}
 function calView(D,c,hol,role){
   const p=D.pair,mode=A.v.cm||'2w';let sel=A.v.cs||(c.pdates.includes(c.T)?c.T:c.phase==='pre'?c.pdates[0]:c.pdates.filter(d=>d<=c.T).pop()||c.pdates[0]);A.v.cs=sel;
   const allH=(A.me&&A.me.holidays)||[],hmap={};allH.forEach(h=>hmap[h.date]=h);
-  const legend=`<div class="calleg">${['today','plan','done','need'].map(k=>`<span class="tag ${CST[k][2]}">${ic(CST[k][1],'i14')}${CST[k][0]}</span>`).join('')}<span class="tag t-gray">${ic('moon','i14')}주말·휴무</span><span class="sep"></span><span class="xs ter"><i class="dot b"></i>버디 활동 <i class="dot n"></i>입사자 직접 수행</span></div>`;
+  const legend=`<div class="calleg">${['today','plan','done','need'].map(k=>`<span class="tag ${CST[k][2]}">${ic(CST[k][1],'i14')}${CST[k][0]}</span>`).join('')}<span class="tag t-gray">${ic('moon','i14')}주말·휴무</span></div>`;
   const tools=`<div class="row" style="margin-bottom:14px"><div class="seg">${[['2w','2주 온보딩'],['month','월간']].map(([k,l])=>`<button class="${mode===k?'on':''}" onclick="A.v.cm='${k}';render()">${l}</button>`).join('')}</div><span class="sp" style="flex:1"></span>${legend}</div>`;
   let grid;
   if(mode==='2w'){
-    const cell=d=>{const f=dayInfo(D,c,d),s=CST[f.st];return `<button class="cc st-${f.st} ${d===sel?'sel':''}" onclick="calSel('${d}')" aria-pressed="${d===sel}">
+    const cell=d=>{const f=dayInfo(D,c,d),s=CST[f.st],a=f.am[0];return `<button class="cc st-${f.st} ${d===sel?'sel':''}" onclick="calSel('${d}')" aria-pressed="${d===sel}">
       <div class="ch"><span class="dy">Day ${f.day}</span><span class="dn">${md(d)}</span></div><span class="stt ${s[2]}">${ic(s[1],'i14')}${s[0]}</span>
-      <ul class="acts">${f.bm.map(m=>`<li class="b ${c.ck[m.id]?'ok':''}">${m.cat}</li>`).join('')}${f.am.map(m=>`<li class="n ${c.ck[m.id]?'ok':''}">${m.cat}</li>`).join('')}</ul>
+      <div class="ctitle">${DAYS[f.day].t}</div>
+      ${a?`<div class="cact ${c.ck[a.id]?'ok':''}">${ic(c.ck[a.id]?'circle-check':'user','i14')}<span>${a.id==='d4b'?'첫 실무 경험':'Fresh Eyes · '+FRESH.find(s=>s.id===a.id).step}</span></div>`:f.day===6?`<div class="cact obs">${ic('eye','i14')}<span>Fresh Eyes · 관찰</span></div>`:''}
       <div class="cf"><span class="${f.actDone?'ok':''}">${ic(f.actDone?'circle-check':'list-checks','i14')}활동 ${f.reqDone}/${f.req.length}</span><span class="${f.ciDone?'ok':''}">${ic(f.ciDone?'circle-check':'smile','i14')}체크인${f.ciDone?'':d>c.T?'':' 전'}</span></div>
       ${f.wk?`<div class="wk" title="${f.wk}주차 면담 · 주간 체크인">${ic('notebook-pen','i14')}주간 면담·체크인</div>`:''}</button>`};
     const span=c.pdates[0]&&c.pdates[9]?allH.filter(h=>h.date>=c.pdates[0]&&h.date<=c.pdates[9]&&!isOff(pd(h.date),new Set())):[];
-    grid=`${[1,2].map(w=>`<div class="wkl"><b>${w}주차</b> · ${w===1?'연결 · Welcome & Connect':'성장 · Learn & Grow'}</div><div class="cal2">${c.pdates.slice((w-1)*5,w*5).map(cell).join('')}</div>`).join('')}
+    grid=`${[1,2].map(w=>`<div class="wkl"><b>${w}주차 · ${WEEK[w].t}</b> <span class="ter">— ${WEEK[w].aim}</span></div><div class="cal2">${c.pdates.slice((w-1)*5,w*5).map(cell).join('')}</div>`).join('')}
     ${span.length?`<div class="lock" style="margin-top:12px">${ic('calendar-clock','i16')}<span>이 기간의 휴무일: ${span.map(h=>`${md(h.date)} ${esc(h.name)} (${h.status==='확정'?'일정에서 제외':'미확정 · 근무일로 계산 중'})`).join(', ')}</span></div>`:''}`;
   }else{
     const ym=A.v.cym||sel.slice(0,7),[y,mo]=ym.split('-').map(Number),first=new Date(y,mo-1,1),startD=new Date(first);startD.setDate(1-first.getDay());
@@ -1553,32 +1725,39 @@ function calView(D,c,hol,role){
     const rowsN=days[35].getMonth()===mo-1?6:5;
     grid=`<div class="row" style="margin-bottom:10px"><button class="iconbtn" aria-label="이전 달" onclick="A.v.cym='${prev}';render()">${ic('chevron-left')}</button><b style="font-size:17px">${y}년 ${mo}월</b><button class="iconbtn" aria-label="다음 달" onclick="A.v.cym='${next}';render()">${ic('chevron-right')}</button><span class="sp" style="flex:1"></span><button class="link" onclick="A.v.cym=null;A.v.cs=null;render()">오늘</button></div>
     <div class="calm"><div class="wh">${[...WD].map((w,k)=>`<span class="${k===0?'sun':k===6?'sat':''}">${w}</span>`).join('')}</div><div class="mg">${days.slice(0,rowsN*7).map(d=>{const s=fd(d),f=dayInfo(D,c,s),h=hmap[s],we=d.getDay()===0||d.getDay()===6,off=we||(h&&h.status==='확정'),other=d.getMonth()!==mo-1;
-      return `<button class="mc ${other?'other':''} ${off?'off':''} ${s===c.T?'today':''} ${s===sel?'sel':''} ${f?'prog st-'+f.st:''}" onclick="calSel('${s}')"><span class="n">${d.getDate()}</span>${f?`<span class="dy">${ic(CST[f.st][1],'i14')}Day ${f.day}</span><span class="mi2">${f.ms.length}개 활동${f.am.length?' · 직접 수행':''}</span>`:''}${h&&!we?`<span class="hn ${h.status==='확정'?'':'pend'}">${esc(h.name)}${h.status==='확정'?'':' (미확정)'}</span>`:''}</button>`}).join('')}</div></div>`;
+      return `<button class="mc ${other?'other':''} ${off?'off':''} ${s===c.T?'today':''} ${s===sel?'sel':''} ${f?'prog st-'+f.st:''}" onclick="calSel('${s}')"><span class="n">${d.getDate()}</span>${f?`<span class="dy">${ic(CST[f.st][1],'i14')}Day ${f.day}</span><span class="mi2">${DAYS[f.day].t}</span>`:''}${h&&!we?`<span class="hn ${h.status==='확정'?'':'pend'}">${esc(h.name)}${h.status==='확정'?'':' (미확정)'}</span>`:''}</button>`}).join('')}</div></div>`;
   }
   return `<div class="stack">${holNote(p.start)}<div class="g-main"><div class="panel">${tools}${grid}</div><div class="stack sticky">${calDetail(D,c,hol,role,sel,hmap)}</div></div></div>`;
 }
+/* 날짜 상세: ① 목표 ② 버디와 함께하는 핵심 미션 ③ 세부 활동 가이드(접기) ④ 직접 수행 미션 ⑤ 수행 방법·예시(접기) ⑥ 데일리 ⑦ 주간 ⑧ 미팅 */
 function calDetail(D,c,hol,role,date,hmap){
   const dt=pd(date),f=dayInfo(D,c,date),h=hmap[date],we=dt.getDay()===0||dt.getDay()===6;
   const head=`<div class="ph"><div><div class="eyebrow">${f?`Day ${f.day} · ${Math.ceil(f.day/5)}주차`:we?'주말':h?'휴무일':'온보딩 일정 밖'}</div><div class="b" style="font-size:18px;margin-top:2px">${dt.getMonth()+1}월 ${dt.getDate()}일 ${WD[dt.getDay()]}요일</div></div><span class="sp"></span>${f?`<span class="tag ${CST[f.st][2]}">${ic(CST[f.st][1],'i14')}${CST[f.st][0]}</span>`:''}</div>`;
   if(!f)return `<div class="panel tight caldet">${head}<p class="sm sub">${h?`${esc(h.name)} · ${h.status==='확정'?'회사 휴무일이라 일정에서 빠져요.':'휴무 여부가 확정되지 않아 지금은 근무일로 계산돼요.'}`:we?'주말에는 온보딩 일정이 없어요.':'2주 온보딩(Day 1~10) 기간이 아니에요.'}</p></div>`;
-  const row=m=>`<div class="cm ${c.ck[m.id]?'done':''}"><span class="box">${c.ck[m.id]?ic('check','i14'):''}</span><span class="grow"><span class="xs ter">${TYPE_KO[m.type]} · ${m.cat}</span><div class="sm">${esc(m.txt)}</div></span></div>`;
+  const X=DAYS[f.day],gk='cg_'+f.day,ak='ca_'+f.day;
+  const row=m=>{const k='cm_'+m.id;return `<div class="cm ${c.ck[m.id]?'done':''}"><span class="box">${c.ck[m.id]?ic('check','i14'):''}</span><span class="grow"><span class="xs ter">${TYPE_KO[m.type]} · ${m.cat}</span><div class="sm">${esc(m.txt)}</div><button class="link xs" onclick="tg('${k}')">${isOpen(k)?'가이드 접기':'목적·안내 내용·예시'} ${ic(isOpen(k)?'chevron-up':'chevron-down','i14')}</button>${isOpen(k)?guideBody(m,role):''}</span></div>`};
   const mt=D.meetings.filter(m=>m.date===date),x=f.x;
   let ci;
   if(role==='newbie')ci=x?`<div class="row" style="gap:10px"><span class="mface sm m${x.mood}">${ic(moodOf(x.mood).i,'i16')}</span><span class="grow sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.note)}</span><button class="btn sm ghost" onclick="goDaily('${date}')">보기·수정</button></div>`
     :date>c.T?`<p class="sm ter">그날 작성할 수 있어요.</p>`:`<button class="btn sm full" onclick="goDaily('${date}')">${ic('pencil-line','i14')}${date===c.T?'오늘의 체크인 작성':'지난 체크인 작성'}</button>`;
   else ci=`<div class="row"><span class="tag ${x?'t-ok':'t-gray'}">${x?'제출됨':date>c.T?'예정':'아직 제출 전'}</span><span class="xs ter grow">${ic('lock','i14')} 내용은 입사자와 인재문화팀만 봐요</span></div>`;
-  const wk=f.wk?`<div class="sec"><div class="l">주간 일정</div><div class="row wrap" style="gap:6px"><span class="tag ${c.br[f.wk]?'t-ok':'t-gray'}">${f.wk}주차 면담 ${c.br[f.wk]?'작성':'예정'}</span><span class="tag ${c.ci[f.wk]?'t-ok':'t-gray'}">${f.wk}주차 주간 체크인 ${c.ci[f.wk]?'제출':'예정'}</span></div>
+  const a=f.am[0],ax=a&&D.checks.find(k=>k.missionId===a.id);
+  const wk=f.wk?`<div class="sec"><div class="l">⑦ 주간 면담 · 주간 체크인</div><div class="row wrap" style="gap:6px"><span class="tag ${c.br[f.wk]?'t-ok':'t-gray'}">${f.wk}주차 면담 ${c.br[f.wk]?'작성':'예정'}</span><span class="tag ${c.ci[f.wk]?'t-ok':'t-gray'}">${f.wk}주차 주간 체크인 ${c.ci[f.wk]?'제출':'예정'}</span></div>
     ${role==='newbie'&&date<=c.T?`<button class="link" style="margin-top:8px" onclick="A.v.cw=${f.wk};go('checkin')">주간 체크인 ${c.ci[f.wk]?'보기':'작성'} ${ic('chevron-right','i14')}</button>`:''}${role==='buddy'&&date<=c.T?`<button class="link" style="margin-top:8px" onclick="A.v.rw=${f.wk};go('review')">주간 면담 ${c.br[f.wk]?'보기':'작성'} ${ic('chevron-right','i14')}</button>`:''}</div>`:'';
   return `<div class="panel tight caldet">${head}
-    <div class="sec"><div class="l"><i class="dot b"></i>버디와 함께 · 버디 작성</div><div class="list">${f.bm.map(row).join('')||'<p class="sm ter">없음</p>'}</div></div>
-    <div class="sec"><div class="l"><i class="dot n"></i>입사자 직접 수행</div>${f.am.length?`<div class="list">${f.am.map(row).join('')}</div>`:'<p class="sm ter">이날은 직접 수행 미션이 없어요</p>'}
-      ${role==='newbie'&&f.am.length&&date<=c.T&&c.phase!=='pre'?`<button class="link" style="margin-top:6px" onclick="go('journey')">나의 미션에서 작성 ${ic('chevron-right','i14')}</button>`:''}</div>
-    <div class="sec"><div class="l">데일리 체크인</div>${ci}</div>
+    <div class="goal"><div class="l">① 오늘의 목표 · ${esc(X.t)}</div><p>${esc(X.goal)}</p></div>
+    <div class="sec"><div class="l"><i class="dot b"></i>② 버디와 함께하는 핵심 미션 · 버디 작성</div><div class="list">${f.bm.map(row).join('')}</div></div>
+    <div class="sec"><button class="gbtn inline ${isOpen(gk)?'on':''}" onclick="tg('${gk}')" aria-expanded="${isOpen(gk)}">${ic('book-open','i14')}③ 세부 활동 가이드 (${f.bm.reduce((n,m)=>n+((GUIDE[m.id].g||[]).length),0)+((X.extra||[]).length)}개)${ic(isOpen(gk)?'chevron-up':'chevron-down','i14')}</button>
+      ${isOpen(gk)?`<div class="gbox">${f.bm.map(m=>`<div class="gsec"><div class="gl">${m.cat}</div><ul>${(GUIDE[m.id].g||[]).map(g=>`<li>${esc(g.t)}${srcChip(g.s)}</li>`).join('')}</ul></div>`).join('')}${dayExtra(f.day,role)}<div class="xs ter">세부 활동은 따로 체크하지 않아요. 핵심 미션 체크 한 번이면 돼요.</div></div>`:''}</div>
+    <div class="sec"><div class="l"><i class="dot n"></i>④ 신규입사자 직접 수행 미션</div>${a?`<div class="cm ${c.ck[a.id]?'done':''}"><span class="box">${c.ck[a.id]?ic('check','i14'):''}</span><span class="grow"><span class="xs ter">${a.id==='d4b'?'첫 실무 경험':'Fresh Eyes · '+FRESH.find(s=>s.id===a.id).step}</span><div class="sm">${esc(a.txt.replace(/^Fresh Eyes — /,''))}</div>${ax&&ax.memo?`<div class="xs sub" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(actFirst(ax,a.id))}</div>`:''}</span></div>
+      <button class="gbtn inline ${isOpen(ak)?'on':''}" onclick="tg('${ak}')">${ic('book-open','i14')}⑤ 수행 방법 · 작성 예시${ic(isOpen(ak)?'chevron-up':'chevron-down','i14')}</button>${isOpen(ak)?guideBody(a,role):''}
+      ${role==='newbie'&&date<=c.T&&c.phase!=='pre'?`<button class="btn sm sec2" style="margin-top:8px" onclick="goMission('${a.id}')">${ic('pencil-line','i14')}${c.ck[a.id]?'보기·수정':'작성하기'}</button>`:''}`
+      :`<p class="sm ter">${f.day===6?esc(DAYS[6].fresh):'이날은 직접 수행 미션이 없어요'}</p>`}</div>
+    <div class="sec"><div class="l">⑥ 데일리 체크인</div>${ci}</div>
     ${wk}
-    <div class="sec"><div class="l">미팅 기록</div>${mt.length?mt.map(m=>`<div class="sm">${esc(m.type)} · ${m.min}분${m.memo?` <span class="sub">— ${esc(m.memo)}</span>`:''}</div>`).join(''):`<p class="sm ter">${date>c.T?'예정':'기록 없음'}</p>`}
+    <div class="sec"><div class="l">⑧ 미팅 기록</div>${mt.length?mt.map(m=>`<div class="sm">${esc(m.type)} · ${m.min}분${m.memo?` <span class="sub">— ${esc(m.memo)}</span>`:''}</div>`).join(''):`<p class="sm ter">${date>c.T?'예정':'기록 없음'}</p>`}
       ${role==='buddy'&&c.phase!=='pre'&&date<=c.T?`<button class="link" style="margin-top:6px" onclick="go('mission')">미션·미팅 기록 ${ic('chevron-right','i14')}</button>`:''}</div></div>`;
 }
-
 const flagTag=f=>`<span class="tag t-${f[0]}">${f[2]==='d'?ic('smile','i14'):f[2]==='w'?ic('clipboard-list','i14'):''}${f[1]}</span>`;
 
 function dashList(all){
@@ -1618,6 +1797,80 @@ function dailyMatrix(post){
   :`<div class="empty">${ic('calendar','i22')}<div>입사 후 진행 중인 대상자가 없어요</div></div>`}
   <div class="xs ter" style="padding:12px 22px 16px">미작성은 결근이나 불성실이 아니에요. 적응 상태가 낮거나 문의가 있으면 인재문화팀이 먼저 도움을 드릴 수 있도록 표시해요. 이 기록은 근태·인사평가에 쓰지 않아요.</div></div>`;
 }
+
+/* 접기·펼치기 상태 (가이드·예시는 처음엔 접힌 상태) */
+function tg(k){A.v.g=A.v.g||{};A.v.g[k]=!A.v.g[k];render()}
+
+const isOpen=k=>!!(A.v.g&&A.v.g[k]);
+
+const srcChip=s=>s?`<span class="src" title="기존 엑셀 상세 활동 ${s}: ${esc(EXCEL20[s])}">${s}</span>`:'';
+
+/* 미션 가이드 본문 — 목적 / 오늘 안내할 내용(세부 활동) / 활동 예시 / (직접 수행) 수행 방법·작성 예시·버디 지원 */
+function guideBody(m,role){
+  const G=GUIDE[m.id]||{},act=m.type==='Action',smp=G.sample?ACTION_FIELDS[m.id].filter(f=>G.sample[f[0]]).map(f=>`<div><span class="xs ter">${f[1]}</span><div class="sm">${esc(G.sample[f[0]])}</div></div>`).join(''):'';
+  return `<div class="gbox">${G.why?`<div class="gwhy">${ic('target','i14')}<span><b>목적</b> ${esc(G.why)}</span></div>`:''}
+  ${G.g?`<div class="gsec"><div class="gl">${role==='newbie'?'버디와 함께 하는 내용':'오늘 안내할 내용'}</div><ul>${G.g.map(x=>`<li>${esc(x.t)}${srcChip(x.s)}</li>`).join('')}</ul></div>`:''}
+  ${G.how?`<div class="gsec"><div class="gl">수행 방법</div><ol>${G.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}
+  ${G.ex?`<div class="gsec"><div class="gl">${act?(m.id==='d9a'?'결과물 예시':'수행 예시'):'활동 예시'}</div><div class="chips2">${G.ex.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:''}
+  ${smp?`<div class="gsec"><div class="gl">작성 예시</div><div class="sample">${smp}</div></div>`:''}
+  ${act&&G.buddy?`<div class="gsec"><div class="gl">버디 지원</div><ul>${G.buddy.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${m.t0?`<div class="xs ter" style="margin-top:8px">기존 양식 문구(v1.0~v1.4): ${esc(m.t0)}</div>`:''}</div>`;
+}
+
+/* 직접 수행 결과 보기: 항목형(v1.5) 또는 이전 한 줄 기록 */
+function actSummary(x,id,short){
+  const f=fieldsOf(x),def=ACTION_FIELDS[id]||[],keys=def.filter(d=>f[d[0]]);
+  if(!keys.length)return x&&x.memo?`<div class="res">${esc(x.memo)}</div>`:'';
+  if(short)return `<div class="res">${esc(f[keys[0][0]])}</div>`;
+  return `<dl class="fres">${keys.map(d=>`<div class="${d[0]==='effActual'?'eff a':d[0]==='effExpected'?'eff e':''}"><dt>${d[1]}</dt><dd>${d[0]==='link'?linkHtml(f.link):esc(f[d[0]])}</dd></div>`).join('')}</dl>`;
+}
+
+const linkHtml=v=>/^https?:\/\/[^\s"'<>]+$/i.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v);
+
+function goMission(id){A.v.am=id;A.v.aedit=null;go('journey');setTimeout(()=>{const el=document.querySelector('.aedit');if(el)el.scrollIntoView({block:'nearest'})},30)}
+
+/* Day 10 결과 공유: 앞 단계 내용을 불러와 초안으로 (같은 내용 재작성 없음) */
+function d10Prefill(D){const F=id=>{const x=D.checks.find(k=>k.missionId===id);return x?{f:fieldsOf(x),m:x.memo||''}:{f:{},m:''}};
+  const a=F('d5b'),b=F('d7a'),c=F('d8a'),d=F('d9a');
+  return {topic:a.f.topic||(a.f.topic===undefined&&!Object.keys(a.f).length?a.m:''),problem:b.f.problem||(!Object.keys(b.f).length?b.m:''),
+    ai:[c.f.method,c.f.tool?'도구·AI: '+c.f.tool:''].filter(Boolean).join(' / ')||(!Object.keys(c.f).length?c.m:''),final:d.f.made||(!Object.keys(d.f).length?d.m:'')}}
+
+/* 직접 수행 미션 작성 (입사자) — 항목형 입력, 필수 항목은 서버도 검증 */
+function actEditor(D,c,hol,id){
+  const m=MISSIONS.find(x=>x.id===id),G=GUIDE[id],d=c.ck[id],x=D.checks.find(k=>k.missionId===id)||{},saved=fieldsOf(x),def=ACTION_FIELDS[id],fi=FRESH.findIndex(s=>s.id===id),f='act_'+id;
+  const legacy=!Object.keys(saved).length&&x.memo;
+  const pre=id==='d10b'&&!Object.keys(saved).length?d10Prefill(D):{};
+  const init=Object.assign({},pre,saved);if(legacy&&def[0])init[def[0][0]]=init[def[0][0]]||x.memo;
+  const edit=c.phase!=='pre'&&(!d||A.v.aedit===id),dr=edit?draft(f,init):init,miss=coreFields(id,dr).miss;
+  const title=fi>=0?`Fresh Eyes ${fi+1}단계 · ${FRESH[fi].step}`:'첫 실무 경험';
+  const prevs=fi>0?FRESH.slice(0,fi).map(s=>({s,x:D.checks.find(k=>k.missionId===s.id)})).filter(o=>o.x&&o.x.memo):[];
+  const head=`<div class="ph"><div><div class="eyebrow">${title} · Day ${m.day} · ${md(dayDateOf(D.pair.start,m.day,hol))}</div><div class="b" style="font-size:17px;margin-top:2px">${esc(m.txt.replace(/^Fresh Eyes — /,''))}</div></div><span class="sp"></span>${d?`<span class="tag t-ok">${ic('check','i14')}완료 ${md(d.date)}</span>`:Object.keys(saved).length||x.memo?'<span class="tag t-gray">작성 중</span>':''}</div>`;
+  const gk='ag_'+id;
+  const guide=`<div class="gwhy" style="margin-bottom:10px">${ic('target','i14')}<span>${esc(G.why)}</span></div><button class="gbtn inline ${isOpen(gk)?'on':''}" onclick="tg('${gk}')" aria-expanded="${isOpen(gk)}">${ic('book-open','i14')}수행 방법 · 작성 예시${ic(isOpen(gk)?'chevron-up':'chevron-down','i14')}</button>${isOpen(gk)?guideBody(m,'newbie'):''}`;
+  const prevH=prevs.length&&id!=='d10b'?`<div class="prev">${ic('corner-down-right','i14')}<span><b>이전 단계 · ${prevs[prevs.length-1].s.step}</b> ${esc(actFirst(prevs[prevs.length-1].x,prevs[prevs.length-1].s.id))}</span></div>`:'';
+  if(c.phase==='pre')return `<div class="panel aedit">${head}${guide}<div class="lock" style="margin-top:12px">${ic('calendar','i16')}입사 후 Day ${m.day}부터 작성할 수 있어요</div></div>`;
+  if(!edit)return `<div class="panel aedit">${head}${guide}<div style="margin-top:14px">${actSummary(x,id)}</div>${legacy?'<p class="xs ter" style="margin-top:6px">이전 버전에서 한 줄로 작성한 기록이에요. 수정하면 새 항목형으로 저장돼요.</p>':''}
+    <div class="row" style="margin-top:14px;gap:14px"><button class="btn ghost" onclick="A.v.aedit='${id}';render()">${ic('pencil','i16')}수정</button><button class="link" style="color:var(--sub)" onclick="undoAction('${id}')">완료 취소</button></div></div>`;
+  const ph=k=>G.sample&&G.sample[k]?'예: '+G.sample[k]:'';
+  return `<div class="panel aedit">${head}${guide}${prevH}
+  ${id==='d10b'&&Object.keys(pre).some(k=>pre[k])?`<div class="notice info" style="margin:12px 0 0">${ic('history')}<span>앞 단계에서 쓴 내용을 불러왔어요. 처음부터 다시 쓰지 말고 다듬기만 하세요.</span></div>`:''}
+  ${dr._restored&&dr._dirty?`<div class="notice info" style="margin:12px 0 0">${ic('history')}작성 중이던 내용을 불러왔어요.</div>`:''}
+  <div class="aform">${def.map(([k,l,req],i)=>{const eff=k==='effActual'||k==='effExpected';
+    return `${k==='effActual'?`<div class="effhead">${ic('scale','i14')}<span>효과는 <b>실제로 확인된 것</b>과 <b>예상</b>을 나눠 적어요 · 둘 중 하나 이상 필수</span></div>`:''}<div class="field ${eff?'half':''}"><label for="af_${id}_${k}">${i+1}. ${l} ${req?'<span class="req">필수</span>':`<span class="opt">(선택)</span>`}</label>
+    ${k==='link'?`<input class="inp" id="af_${id}_${k}" placeholder="https://… 또는 사내 공용폴더 경로" value="${esc(dr[k]||'')}" oninput="setDraft('${f}','${k}',this.value);actBtn('${id}')">`
+    :`<textarea class="inp" id="af_${id}_${k}" rows="2" placeholder="${esc(ph(k))}" oninput="setDraft('${f}','${k}',this.value);actBtn('${id}')">${esc(dr[k]||'')}</textarea>`}</div>`}).join('')}</div>
+  ${fi>=2?`<div class="lock" style="margin-top:4px">${ic('shield-check','i16')}<span>회사에서 승인한 AI·데이터만 써요. 만든 결과물은 운영 시스템에 바로 적용하지 않아도 돼요 — 프로토타입·제안만으로 완료할 수 있어요.</span></div>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn" id="ab_${id}" ${miss.length?'disabled':''} onclick="saveAction('${id}',true)">${ic('check','i16')}${d?'수정 저장':fi>=0?'이 단계 완료':'완료하기'}</button>
+  ${d?`<button class="btn ghost" onclick="A.v.aedit=null;clearDraft('${f}');render()">취소</button>`:`<button class="btn ghost" onclick="saveAction('${id}',false)">내용만 저장</button>`}<span class="xs ter grow" id="am_${id}">${miss.length?'필수: '+miss.join(', '):''}</span><span class="xs ter" id="dmsg_${f}">${dr._dirty?'임시저장됨':''}</span></div></div>`;
+}
+
+const actFirst=(x,id)=>{const f=fieldsOf(x),d=(ACTION_FIELDS[id]||[]).find(k=>f[k[0]]);return d?f[d[0]]:x.memo||''};
+
+function actBtn(id){const miss=coreFields(id,A.v['dr_act_'+id]||{}).miss,b=$('#ab_'+id),h=$('#am_'+id);if(b)b.disabled=!!miss.length;if(h)h.textContent=miss.length?'필수: '+miss.join(', '):''}
+
+/* 이날 함께 안내할 생활·제도 (세부 활동 가이드, 체크 강제 없음) */
+function dayExtra(day,role){const X=DAYS[day];if(!X||!X.extra)return '';
+  return `<div class="gsec"><div class="gl">${role==='newbie'?'이날 버디가 함께 안내해 줄 생활·제도':'이날 함께 안내할 생활·제도'} <span class="xs ter" style="font-weight:500">· 체크 없이 참고만</span></div><ul>${X.extra.map(x=>`<li>${esc(x.t)}${srcChip(x.s)}</li>`).join('')}</ul>${X.ex?`<div class="chips2" style="margin-top:6px">${X.ex.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<p class="xs ter" style="margin-top:6px">사업장·직무에 맞지 않으면 생략하고, 이날 어려우면 다른 날 진행해도 돼요.</p></div>`}
 
 /* ===== 관리자 ===== */
 function renderAdminLogin(){
@@ -1813,7 +2066,12 @@ function exportAll(){
     ...all.dailies.filter(x=>{const c=PD[x.pairId];return !c||!c.pdates.includes(x.date)}).map(x=>{const p=P[x.pairId]||{};return [p.newbieName||x.pairId,p.newbieTeam||'',p.buddyName||'',x.date,+x.day||'','제출(휴무 확정 전 작성)',+x.mood,x.note,x.hard,x.ask,x.created,x.ts]})],[10,14,10,11,5,10,10,40,30,30,16,16]);
   add('주간체크인',[['대상','주차','버전','업무환경','역할 이해','조직문화','관계 형성','심리적 안정감','주간 의견','[v1.0] 업무 이해','[v1.0] 물어볼 사람','[v1.0] 생활 적응','[~v1.3] 좋았던 점','[~v1.3] 어려운 점','[~v1.3] 궁금한 점','작성시각'],...all.checkins.map(c=>[who(c.pairId),c.week,c.v==='5'?'5문항':'3문항(v1.0)',...['a1','a2','a3','a4','a5'].map(k=>c[k]?+c[k]:''),c.opinion||'',...['p1','p2','p3'].map(k=>c[k]?+c[k]:''),c.good,c.hard,c.ask,c.ts])],[20,5,10,8,8,8,8,10,30,10,10,10,30,30,30,16]);
   add('문의조치',[['문의 작성자','소속 팀','작성 날짜(활동 대상일)','Day','주차','문의 유형','출처','문의 내용','처리 상태','재확인 필요','처리 당시 원문','담당자','공개 답변','내부 메모','조치 완료일','등록','수정'],...all.tickets.map(t=>{const p=P[t.pairId]||{};return [p.newbieName||t.pairId,p.newbieTeam||'',t.date||String(t.ts).slice(0,10),t.day||'',t.week,KIND_KO[t.kind]||t.kind,t.date?'데일리 체크인':t.kind==='direct'?'직접 문의':'주간 체크인',t.text,t.status,t.recheck||'',t.prevText||'',t.owner,t.reply,t.memo,t.doneDate,t.ts,t.updated]})],[10,14,12,5,5,9,11,40,8,8,30,8,40,30,11,16,16]);
-  add('미션체크',[['대상','Day','구분','유형','활동 내용','완료','완료일','결과/메모','유형(한글)','작성 주체','작성자'],...all.checks.map(c=>{const m=MT[c.missionId]||{};return [who(c.pairId),m.day,m.cat,m.type,m.txt,c.done,c.date,c.memo,TYPE_KO[m.type]||'',m.type==='Action'?'입사자':'버디',c.by]})],[20,5,10,8,50,5,11,30,10,8,10]);
+  const FX=(pid,id)=>{const x=all.checks.find(c=>c.pairId===pid&&c.missionId===id);return {x,f:fieldsOf(x),done:x&&x.done==='Y'}};
+  add('FreshEyes',[['신규입사자','소속 팀','버디','입사일','진행 단계(5)','첫 실무 경험','첫 실무 · 배운 점','프로젝트 주제','선정 이유','발견한 문제','개선이 필요한 이유','개선 방법','사용 도구·AI','만들 결과물','제작한 결과물','테스트·검토 내용','개선할 부분','[결과 공유] 기존 문제점','[결과 공유] 개선 방법 및 AI 활용','[결과 공유] 최종 결과물','실제 효과(확인)','기대효과(예상)','배운 점','결과물 링크·경로','이전 형식 기록(한 줄)'],
+    ...all.pairs.filter(p=>p.status!=='종료'||all.checks.some(c=>c.pairId===p.pairId&&ACTION_FIELDS[c.missionId])).map(p=>{const g=id=>FX(p.pairId,id),a=g('d4b'),b=g('d5b'),c=g('d7a'),d=g('d8a'),e=g('d9a'),f=g('d10b');
+      const legacy=[['d4b',a],['d5b',b],['d7a',c],['d8a',d],['d9a',e],['d10b',f]].filter(([k,o])=>o.x&&o.x.memo&&!Object.keys(o.f).length).map(([k,o])=>`${MT[k].cat}: ${o.x.memo}`).join(' / ');
+      return [p.newbieName,p.newbieTeam,p.buddyName,p.start,FRESH.filter(s=>FX(p.pairId,s.id).done).length,a.f.work||'',a.f.learned||'',f.f.topic||b.f.topic||'',b.f.reason||'',c.f.problem||'',c.f.why||'',d.f.method||'',d.f.tool||'',d.f.output||'',e.f.made||'',e.f.test||'',e.f.next||'',f.f.problem||'',f.f.ai||'',f.f.final||'',f.f.effActual||'',f.f.effExpected||'',f.f.learned||'',f.f.link||'',legacy]})],[10,14,10,11,8,30,30,30,30,30,30,30,20,20,30,30,30,30,30,30,30,30,30,30,40]);
+  add('미션체크',[['대상','Day','구분','유형','활동 내용(v1.5)','완료','완료일','결과/메모','유형(한글)','작성 주체','작성자','기존 양식 문구(v1.0~v1.4)'],...all.checks.map(c=>{const m=MT[c.missionId]||{};return [who(c.pairId),m.day,m.cat,m.type,m.txt,c.done,c.date,c.memo,TYPE_KO[m.type]||'',m.type==='Action'?'입사자':'버디',c.by,m.t0||'']})],[20,5,10,8,50,5,11,30,10,8,10,40]);
   add('미팅기록',[['대상','날짜','형태','시간(분)','메모'],...all.meetings.map(m=>[who(m.pairId),m.date,m.type,+m.min,m.memo])],[20,11,12,8,40]);
   add('버디면담',[['대상','주차','기억에 남았던 것','아쉬움/기대','기타','FAQ'],...all.breviews.map(b=>[who(b.pairId),b.week,b.q1,b.q2,b.q3,b.faq])],[20,5,40,40,30,40]);
   XLSX.writeFile(wb,`${T.replace(/-/g,'').slice(2)}_인재문화팀_버디현황_${String(all.config.cohort).replace(/\s/g,'')}.xlsx`);
