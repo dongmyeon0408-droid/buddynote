@@ -638,6 +638,11 @@ button.lrow:hover .grow b{color:var(--pri)}
 .gbtn.em:hover{background:var(--pri-100)}
 .gbtn.em.on{color:#fff;background:var(--pri);border-color:var(--pri)}
 .mrow.emr .mi{padding-right:128px}
+
+/* v1.7 관리자 상세: 미팅 메모 표시 */
+.mtrow{padding:8px 0;border-bottom:1px solid var(--line)}
+.mtrow:last-child{border-bottom:0}
+.mtmemo{margin:4px 0 0 72px;font-size:13px;color:var(--ink);background:var(--bg);border-radius:8px;padding:7px 10px;white-space:pre-wrap;line-height:1.55}
 </style>
 </head>
 <body>
@@ -654,7 +659,7 @@ button.lrow:hover .grow b{color:var(--pri)}
 const API_URL = 'https://script.google.com/macros/s/AKfycbygGF14iTcMqrb2iYI5nTwIgCpGqi4xgIFnS0Sv-uW00_bULJeE8PFm9qLZfitzTuKI/exec';
 
 /* ===== CORE v1.1 : 공용 로직 (Apps Script · index.html 데모모드 공용) ===== */
-var CORE_VERSION = '1.5';
+var CORE_VERSION = '1.7';
 /* 컬럼은 '뒤에만' 추가 — v1.0 시트와 하위호환 */
 var TABLES = {
   config:   ['key','value','note'],
@@ -839,17 +844,21 @@ function coreHandle(store,req){
       if(!nm||!/^\d{4}$/.test(pin))return coreErr('이름과 PIN 4자리를 입력해 주세요','INPUT');
       var key='u:'+nm,lk=coreLockedMin(store,key);
       if(lk)return coreErr('로그인 시도가 많아 잠시 잠겼어요. '+lk+'분 후 다시 시도해 주세요.','LOCK');
-      var scope=[];
-      store.all('pairs').forEach(function(p){if(!p.pairId||p.status==='종료')return;
+      var scope=[],tryPairs=function(){scope=[];store.all('pairs').forEach(function(p){if(!p.pairId||p.status==='종료')return;
         if(coreName(p.buddyName)===nm&&coreNorm(p.buddyPin)===pin)scope.push(p.pairId+':buddy:'+corePairFp(p,'buddy'));
-        if(coreName(p.newbieName)===nm&&coreNorm(p.newbiePin)===pin)scope.push(p.pairId+':newbie:'+corePairFp(p,'newbie'))});
+        if(coreName(p.newbieName)===nm&&coreNorm(p.newbiePin)===pin)scope.push(p.pairId+':newbie:'+corePairFp(p,'newbie'))})};
+      if(store.refresh)store.refresh('pairs');tryPairs(); // v1.7: 로그인은 항상 시트 최신 명단으로 확인 (시트에서 바꾼 PIN 즉시 반영, 이전 PIN 즉시 차단)
       if(!scope.length){var left=coreFail(store,key);
         if(left<0)return coreErr('로그인 시도가 많아 잠시 잠겼어요. '+LOCK_MIN+'분 후 다시 시도해 주세요.','LOCK');
         return coreErr(left>0&&left<LOCK_FAILS?'이름 또는 PIN이 맞지 않아요. ('+left+'회 남음)':'이름 또는 PIN이 맞지 않아요.','AUTH')}
       coreClearFail(store,key);
       var ttl=req.remember?Math.max(1,Math.min(30,+cfg.sessionDays||14))*864e5:USER_SHORT_TTL;
       var ss=coreNewSession(store,'user',scope.join(','),ttl);
-      return {ok:true,token:ss.token,exp:ss.exp,me:coreMe(store,coreScope({scope:scope.join(',')}),cfg)};
+      var lres={ok:true,token:ss.token,exp:ss.exp,me:coreMe(store,coreScope({scope:scope.join(',')}),cfg)};
+      /* v1.7 속도: 첫 화면 데이터를 로그인 응답에 함께 담아 왕복 1회 절약 (요청한 프로그램 또는 담당 1개일 때만) */
+      var sc1=coreScope({scope:scope.join(',')}),want=String(req.want||''),hit=sc1.filter(function(x){return x.pairId+':'+x.role===want})[0]||(sc1.length===1?sc1[0]:null);
+      if(hit){var pr1=coreFind(store,hit.pairId);if(pr1&&pr1.status!=='종료')lres.first={pairId:hit.pairId,role:hit.role,data:coreView(store,pr1,hit.role)}}
+      return lres;
     }
     if(a==='logout'){if(req.token)store.remove('sessions',function(r){return r.token===req.token});return {ok:true}}
     if(a==='session'){var s0=coreGetSession(store,req.token,'user');if(!s0)return coreErr('로그인이 만료되었어요. 다시 로그인해 주세요.','SESSION');
@@ -858,6 +867,7 @@ function coreHandle(store,req){
 
     /* ===== 관리자 ===== */
     if(a==='adminLogin'){
+      if(store.refresh&&String(req.code||'')!==String(cfg.adminPin)){store.refresh('config');cfg=coreConfig(store)} // v1.7: 시트에서 막 바꾼 관리자 코드도 바로 인식
       if(!coreAdminCodeOk(cfg.adminPin))return coreErr('관리자 코드가 설정되지 않았거나 너무 짧아요. 구글 시트 [설정] 탭 adminPin에 영문·숫자 6자리 이상을 입력해 주세요.','ADMIN_SETUP');
       var lk2=coreLockedMin(store,'admin');if(lk2)return coreErr('로그인 시도가 많아 잠겼어요. '+lk2+'분 후 다시 시도해 주세요.','LOCK');
       if(String(req.code||'')!==String(cfg.adminPin)){var l2=coreFail(store,'admin');if(l2<0)return coreErr('로그인 시도가 많아 잠겼어요. '+LOCK_MIN+'분 후 다시 시도해 주세요.','LOCK');return coreErr('관리자 코드가 맞지 않아요.'+(l2>0&&l2<LOCK_FAILS?' ('+l2+'회 남음)':''),'AUTH')}
@@ -1210,14 +1220,25 @@ const HOL_PENDING=()=>((A.admin?A.admin.all.holidays:A.me&&A.me.holidays)||[]).f
 async function boot(){
   try{['buddynote_auth','bn11_session','bn13_session'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('bn13_admin'); // 이전 버전이 남긴 로그인 정보 정리
     if(DEMO&&!localStorage.getItem(DEMO_KEY))seedDemo();
-    A.meta=await api('meta');
+    /* v1.7 속도: 지난번 설정으로 화면을 먼저 띄우고, 최신 설정은 뒤에서 받아 갱신 */
+    const MK=PFX+'meta';let cm=null;if(!DEMO){try{cm=JSON.parse(localStorage.getItem(MK)||'null')}catch(e){}}
+    if(cm){A.meta=cm;api('meta').then(m=>{const ch=JSON.stringify(m)!==JSON.stringify(A.meta);A.meta=m;try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}
+      if(ch&&!A.sess&&!A.admin&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()}).catch(()=>{})}
+    else{A.meta=await api('meta');if(!DEMO)try{localStorage.setItem(MK,JSON.stringify(A.meta))}catch(e){}}
     const as=JSON.parse(sessionStorage.getItem(AK)||'null');
     if(location.hash==='#admin'&&as&&as.exp>Date.now()){A.v.adminLogin=true;return adminResume(as)}
     if(location.hash==='#admin'){A.v.adminLogin=true;return render()}
-    const s=loadSess();if(s){try{const r=await api('session',{token:s.token});A.sess=s;A.me=r.me;return pickInitial()}catch(e){clearSess();if(e.code==='SESSION'&&/바뀌었/.test(e.message))A.v.lerr=e.message}}
+    const s=loadSess();
+    /* v1.7 속도: 지난 로그인 정보로 바로 화면을 열고, 세션 확인은 동시에 진행 (왕복 대기 1회 절약) */
+    if(s&&s.me){A.sess=s;A.me=s.me;api('session',{token:s.token}).then(r=>{if(A.sess!==s)return;A.me=r.me;s.me=r.me;saveSess(s,s.remember);if(!A.cur)render()}).catch(e=>{if(A.sess!==s)return;if(e.code==='SESSION')sessFail(e)});return pickInitial()}
+    if(s){try{const r=await api('session',{token:s.token});A.sess=s;A.me=r.me;s.me=r.me;saveSess(s,s.remember);return pickInitial()}catch(e){clearSess();if(e.code==='SESSION'&&/바뀌었/.test(e.message))A.v.lerr=e.message}}
     render();
   }catch(e){renderFatal(e)}
 }
+function sessFail(e){clearSess();A.sess=null;A.me=null;A.cur=null;A.data=null;A.outbox=[];A.tab='home';A.v={};if(/바뀌었/.test(e.message))A.v.lerr=e.message;render();toast(e.message,'info')}
+/* 로그인 응답에 함께 온 첫 화면 데이터 (서버 v1.7 이상) */
+let PRE=null;
+function lastPick(){return localStorage.getItem(PFX+'last')||sessionStorage.getItem(PFX+'last')||''}
 function pickInitial(){
   const ps=A.me.pairs;if(!ps.length){logout('진행 중인 프로그램이 없어요.');return}
   const last=ST().getItem(PFX+'last');const hit=ps.find(p=>p.pairId+':'+p.role===last);
@@ -1231,6 +1252,8 @@ async function openPair(p){
   $('#toast').classList.remove('on');A.cur=p;A.tab='home';A.v={};ST().setItem(PFX+'last',p.pairId+':'+p.role);
   A.outbox=loadOutbox(curKey());A.data=null;render();
   const key=curKey();
+  if(PRE&&PRE.pairId===p.pairId&&PRE.role===p.role){A.data=PRE.data;PRE=null;render();if(A.outbox.length)flushOutbox();return}
+  PRE=null;
   try{const r=await api('get',{token:A.sess.token,pairId:p.pairId});if(key!==curKey())return;A.data=r.data;render();if(A.outbox.length)flushOutbox()}catch(e){onApiErr(e)}
 }
 async function toChooser(){await settle();A.cur=null;A.data=null;render()}
@@ -1336,7 +1359,7 @@ function journey(c,startStr){
 /* =====================================================================
    UI v1.5 — PC 중심 화면 · Day 1~10 활동 가이드 · Fresh Eyes Project · (신규입사자 '오늘 할 일 2가지' · 온보딩 캘린더 · 데일리 체크인) (사이드바 + 페이지 헤더 + 그리드 / 관리자 드로어·2분할)
    ===================================================================== */
-const UI_VERSION='1.6.2';
+const UI_VERSION='1.7';
 function renderFatal(e){$('#app').innerHTML=`<div style="min-height:100vh;display:flex;align-items:center;justify-content:center"><div class="panel" style="max-width:420px;text-align:center">${ic('wifi-off','i22')}<div class="b" style="font-size:17px;margin:10px 0 6px">서버에 연결하지 못했어요</div><p class="sub sm" style="margin-bottom:18px">${esc(e.message)}</p><button class="btn" onclick="location.reload()">${ic('refresh-cw','i16')}다시 시도</button></div></div>`;icons()}
 
 /* ---------- 셸 ---------- */
@@ -1407,7 +1430,7 @@ async function doLogin(){
   const n=$('#ln').value.trim(),p=$('#lp').value.trim(),r=$('#lr').checked;
   if(!n||p.length!==4){A.v.lerr='이름과 PIN 4자리를 입력해 주세요.';return render()}
   const b=$('#lbtn');b.setAttribute('aria-busy','true');b.innerHTML=`${ic('loader-circle','spin')}확인 중`;icons();
-  try{const res=await api('login',{name:n,pin:p,remember:r});A.sess={token:res.token,exp:res.exp};saveSess(A.sess,r);A.me=res.me;A.v={};pickInitial()}
+  try{const res=await api('login',{name:n,pin:p,remember:r,want:lastPick()});A.sess={token:res.token,exp:res.exp,me:res.me};saveSess(A.sess,r);A.me=res.me;PRE=res.first||null;A.v={};pickInitial()}
   catch(e){A.v.lerr=e.message;A.v.ln=n;render();$('#lp').focus()}
 }
 function renderChooser(){
@@ -2233,7 +2256,7 @@ function detailHtml(pid){
   ${[1,2].map(w=>{const x=c.ci[w];return x&&(x.opinion||x.good||x.hard||x.ask)?`<div class="divider"></div><div class="eyebrow">${w}주차 의견</div>${x.opinion?`<p class="sm" style="margin-top:4px"><b>주간 의견</b> ${esc(x.opinion)}</p>`:''}${x.good?`<p class="sm"><b>좋았던 점</b> ${esc(x.good)}</p>`:''}${x.hard?`<p class="sm"><b>어려운 점</b> ${esc(x.hard)}</p>`:''}${x.ask?`<p class="sm"><b>궁금한 점</b> ${esc(x.ask)}</p>`:''}`:''}).join('')}`:`<div class="empty">아직 제출된 주간 체크인이 없어요</div>`}</div>
   <div class="g-2"><div class="panel tight"><div class="ph"><span class="tt">버디 면담</span><span class="owner b">${ic('users','i14')}버디 작성</span></div>${[1,2].map(w=>{const b=c.br[w];return `<div style="margin-bottom:12px"><div class="eyebrow">${w}주차 ${b?'· '+esc(b.ts):''}</div>${b?`<p class="sm" style="margin-top:4px">${esc(b.q1)}</p>${b.q2?`<p class="sm sub">아쉬움·기대: ${esc(b.q2)}</p>`:''}${b.faq?`<p class="sm sub">FAQ: ${esc(b.faq).replace(/\n/g,' · ')}</p>`:''}`:'<p class="sm ter">미작성</p>'}</div>`}).join('')}</div>
   <div class="panel tight"><div class="ph"><span class="tt">미팅</span><span class="owner b">${ic('users','i14')}버디 작성</span><span class="meta">${D.meetings.length}건</span></div><div class="daygrid" style="margin-bottom:10px">${Array.from({length:10},(_,i)=>{const ds=dayDateOf(p.start,i+1,hol);return `<div class="${c.mDays.includes(ds)?'on':''}">${i+1}</div>`}).join('')}</div>
-  <div class="list">${D.meetings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(m=>`<div class="row sm" style="padding:7px 0"><span class="num sub" style="width:72px">${md(m.date)}</span><span class="grow">${esc(m.type)} · ${m.min}분</span></div>`).join('')||'<div class="sm ter">기록 없음</div>'}</div></div></div>
+  <div class="list">${D.meetings.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="mtrow"><div class="row sm"><span class="num sub" style="width:72px">${md(m.date)}</span><span class="grow"><b>${esc(m.type||'데일리 미팅')}</b> · ${m.min}분</span></div>${String(m.memo||'').trim()?`<div class="mtmemo">${esc(m.memo)}</div>`:''}</div>`).join('')||'<div class="sm ter">기록 없음</div>'}</div></div></div>
   ${freshPanel(D,c,hol,false,false)}<div class="panel tight"><div class="ph"><span class="tt">온보딩 여정</span><span class="meta">필수 ${c.reqDone}/19 · 버디 ${REQ.filter(m=>m.type!=='Action'&&c.ck[m.id]).length}/13 · 입사자 ${REQ.filter(m=>m.type==='Action'&&c.ck[m.id]).length}/6</span></div>${journey(c,p.start)}<div class="dlist1" style="margin-top:14px">${dayList(MISSIONS,c,false,p.start,hol)}</div></div>
   ${D.tickets.length?`<div class="panel tight"><div class="ph"><span class="tt">문의 · 조치</span><span class="sp"></span><button class="link" onclick="A.v.drawer=null;A.v.tsel='${D.tickets[0].id}';A.v.vs='all';go('voice')">의견·조치에서 처리 ${ic('chevron-right','i14')}</button></div><div class="list">${D.tickets.map(t=>`<div class="row" style="padding:9px 0"><span class="tag ${t.status==='해결 완료'?'t-ok':t.status==='확인 중'?'t-pri':'t-bad'}">${t.status}</span>${t.recheck?'<span class="tag t-warn">재확인</span>':''}<span class="grow sm">${esc(t.text)}</span><span class="xs ter">${srcLabel(t)}</span></div>`).join('')}</div></div>`:''}
   </div></div>`;
